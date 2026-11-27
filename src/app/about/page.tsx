@@ -102,20 +102,20 @@ export default function AboutPage() {
         <AnimateOnScroll direction="up" delay={400}>
           <div className={styles.statsRow}>
             <div className={styles.statItem}>
-              <div className={styles.statNum}><span className="sr-only">300+</span><CountUp end={300} suffix="+" /></div>
+              <div className={styles.statNum}><CountUp end={300} suffix="+" /></div>
               <div className={styles.statLabel}>Students Trained</div>
             </div>
             <div className={styles.statItem}>
-              <div className={styles.statNum} style={{ color: 'white' }}><span className="sr-only">100%</span><CountUp end={100} suffix="%" /></div>
-              <div className={styles.statLabel}>Internship Experience</div>
+              <div className={styles.statNum} style={{ color: 'white' }}><CountUp end={3} /></div>
+              <div className={styles.statLabel}>Live Programmes</div>
             </div>
             <div className={styles.statItem}>
-              <div className={styles.statNum} style={{ color: 'var(--color-verification)' }}><span className="sr-only">100%</span><CountUp end={100} suffix="%" /></div>
-              <div className={styles.statLabel}>Internship Experience</div>
+              <div className={styles.statNum} style={{ color: 'var(--color-verification)' }}><CountUp end={3} /></div>
+              <div className={styles.statLabel}>Academic Advisors</div>
             </div>
             <div className={styles.statItem}>
-              <div className={styles.statNum} style={{ color: '#3b82f6' }}><span className="sr-only">10+</span><CountUp end={10} suffix="+" /></div>
-              <div className={styles.statLabel}>Partner Companies</div>
+              <div className={styles.statNum} style={{ color: '#3b82f6' }}>2023</div>
+              <div className={styles.statLabel}>Founded</div>
             </div>
           </div>
         </AnimateOnScroll>
@@ -272,8 +272,8 @@ export default function AboutPage() {
         <div className={styles.advisorsGrid}>
           {[
             { 
-              slug: "olasunkanmi-kehinde", name: "Dr. Olasunkanmi J. Kehinde", role: "Ph.D., Educational Psychology",
-              location: "Norfolk State University", color: "#c3151c", img: "olasunkanmi-kehinde.png",
+              slug: "olasunkanmi-kehinde", name: "Dr. Olasunkanmi J. Kehinde", role: "Ph.D., Educational Psychology (Washington State University)",
+              location: "Assistant Professor, Norfolk State University", color: "#c3151c", img: "olasunkanmi-kehinde.png",
               desc: "Psychometrician and Assistant Professor of Psychology, using AI and data science to improve how learning is measured.",
               links: [
                 { icon: Mail, url: "mailto:ojkehinde@nsu.edu", label: "Email" },
@@ -281,9 +281,9 @@ export default function AboutPage() {
               ]
             },
             { 
-              slug: "ayodele-alonge", name: "Dr. Ayodele John Alonge", role: "Ph.D., Communication and Information Studies",
-              location: "University of Ibadan", color: "#3b82f6", img: "ayodele-alonge.png",
-              desc: "Lecturer researching digital libraries, publishing and health communication online, with past posts in the Netherlands and Kenya.",
+              slug: "ayodele-alonge", name: "Dr. Ayodele John Alonge", role: "Ph.D., Communication and Information Studies (University of Nairobi)",
+              location: "Lecturer, University of Ibadan", color: "#3b82f6", img: "ayodele-alonge.png",
+              desc: "Researches digital libraries, publishing and health communication. Formerly a Digital Transformation Researcher at the Amsterdam University of Applied Sciences.",
               links: [
                 { icon: Mail, url: "mailto:ayoalonge@gmail.com", label: "Email" },
                 { icon: LinkedinLogo, url: "https://www.linkedin.com/in/ayodele-john-alonge", label: "LinkedIn" },
@@ -291,8 +291,8 @@ export default function AboutPage() {
               ]
             },
             { 
-              slug: "yemi-adeyeye", name: "Yemi Adeyeye, Ph.D.", role: "Ph.D., Forestry",
-              location: "City of Windsor", color: "#10b981", img: "yemi-adeyeye.jpg",
+              slug: "yemi-adeyeye", name: "Yemi Adeyeye, Ph.D.", role: "Ph.D., Forestry (University of British Columbia)",
+              location: "City Forester, City of Windsor", color: "#10b981", img: "yemi-adeyeye.jpg",
               desc: "City Forester for Windsor, Ontario, and former Global Director of YPARD, working on environmental governance and urban forestry.",
               links: [
                 { icon: Mail, url: "mailto:adeyeye_yemi@yahoo.com", label: "Email" },
@@ -350,7 +350,7 @@ export default function AboutPage() {
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Partnering with Elitech Hub to deliver professional writing and documentation services.
               </p>
-              <Link href="#" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 600 }}>
+              <Link href="https://ceewriting.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 600 }}>
                 Visit Partner <ArrowRight size={16} />
               </Link>
             </div>

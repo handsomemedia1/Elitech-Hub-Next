@@ -62,6 +62,12 @@ export default async function ResearchPage() {
     }
   });
 
+  // Full list for the repository, rendered on the server so crawlers can read it.
+  const { data: repositoryPapers } = await supabase
+    .from('research')
+    .select('*')
+    .or('published.eq.true,publication_status.eq.published');
+
   const { data: featuredPaper } = await supabase
     .from('research')
     .select('title, slug, abstract, category, authors, author, published_at, created_at, keywords')
@@ -225,7 +231,7 @@ export default async function ResearchPage() {
 
           {/* ── RESEARCH LIST ── */}
           <div style={{ marginTop: '3rem' }}>
-            <ResearchList />
+            <ResearchList initialPapers={repositoryPapers || []} />
           </div>
 
           {/* ── EDITORIAL REVIEW ── */}

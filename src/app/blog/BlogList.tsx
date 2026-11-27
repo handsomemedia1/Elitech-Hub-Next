@@ -55,6 +55,12 @@ function estimateReadTime(wordCount: number | null): string {
   return `${Math.max(2, Math.ceil(wordCount / 200))} min read`;
 }
 
+/** Placeholder bylines ("Admin", "Writer") read as unfinished; show the team instead. */
+function displayAuthor(name: string | null | undefined): string {
+  const n = (name || '').trim();
+  return !n || /^(admin|writer|elitech hub)$/i.test(n) ? 'Elitech Hub Editorial' : n;
+}
+
 function getAuthorInitials(name: string): string {
   return name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
 }
@@ -198,9 +204,9 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                   <p className={styles.featuredExcerpt}>{featuredPost.excerpt}</p>
                   <div className={styles.featuredFooter}>
                     <div className={styles.authorInfo}>
-                      <div className={styles.authorAvatar}>{getAuthorInitials(featuredPost.author)}</div>
+                      <div className={styles.authorAvatar}>{getAuthorInitials(displayAuthor(featuredPost.author))}</div>
                       <div>
-                        <div className={styles.authorName}>{featuredPost.author}</div>
+                        <div className={styles.authorName}>{displayAuthor(featuredPost.author)}</div>
                         <div className={styles.authorRole}>Elitech Hub Writer</div>
                       </div>
                     </div>
@@ -253,6 +259,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                       </div>
                       <div className={styles.blogCardBody}>
                         <div className={styles.blogMeta}>
+                          <span className={styles.metaItem}>{formatDate(post.published_at || post.created_at)}</span>
                           <span className={styles.metaItem}><Clock size={14} /> {estimateReadTime(post.word_count)}</span>
                           <span className={styles.metaItem}><Eye size={14} /> {(post.views ?? 0).toLocaleString()} reads</span>
                         </div>
@@ -260,8 +267,8 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                         <p className={styles.blogCardExcerpt}>{post.excerpt}</p>
                         <div className={styles.blogCardFooter}>
                           <div className={styles.authorMini}>
-                            <div className={styles.authorAvatarMini}>{getAuthorInitials(post.author)}</div>
-                            <span>{post.author}</span>
+                            <div className={styles.authorAvatarMini}>{getAuthorInitials(displayAuthor(post.author))}</div>
+                            <span>{displayAuthor(post.author)}</span>
                           </div>
                           <span className={styles.readMoreLink}>Read <ArrowRight size={14} /></span>
                         </div>

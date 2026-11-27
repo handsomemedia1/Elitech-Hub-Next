@@ -10,8 +10,6 @@ import TestimonialsMarquee from "@/components/TestimonialsMarquee";
 import FAQAccordion from "@/components/FAQAccordion";
 import NewsletterForm from "@/components/NewsletterForm";
 import SmoothScroll from "@/components/SmoothScroll";
-import InitialLoader from "@/components/InitialLoader";
-import CountUp from "@/components/CountUp";
 import ParallaxWrapper from "@/components/ParallaxWrapper";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import PriceDisplay from "@/components/PriceDisplay";
@@ -25,6 +23,23 @@ import {
   FileText, Globe, Key, Calendar
 } from '@/components/icons';
 import { Flame as IconFlame, Star as IconStar } from '@/components/icons';
+
+/**
+ * True when the cohort start date set in admin settings (e.g. "January 12")
+ * is still ahead. Stale dates such as a June start shown in November are hidden.
+ */
+function upcomingCohort(month: string): boolean {
+  if (!month) return false;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  for (const year of [now.getFullYear(), now.getFullYear() + 1]) {
+    const d = new Date(`${month} ${year}`);
+    if (isNaN(d.getTime())) return false;
+    const days = (d.getTime() - today.getTime()) / 86400000;
+    if (days >= 0 && days <= 150) return true;
+  }
+  return false;
+}
 
 export default function Home() {
   const [latestPost, setLatestPost] = React.useState<any>(null);
@@ -84,7 +99,7 @@ export default function Home() {
         "@id": "https://www.elitechub.com/#website",
         "url": "https://www.elitechub.com/",
         "name": "Elitech Hub",
-        "description": "Nigeria's #1 AI Cybersecurity Training",
+        "description": "AI-powered cybersecurity training and digital solutions, based in Nigeria",
         "publisher": {
           "@id": "https://www.elitechub.com/#organization"
         },
@@ -122,7 +137,7 @@ export default function Home() {
                 <Lock size={13} /> SMEDAN Certified
               </span>
               <span className={styles.trustBadge}>
-                <Star size={13} /> Nigeria&apos;s #1 Cybersecurity Bootcamp
+                <Star size={13} /> Live, Instructor-Led Training
               </span>
             </div>
 
@@ -137,16 +152,16 @@ export default function Home() {
           <AnimateOnScroll direction="up" delay={350}>
             <div className={styles.heroStatsRow}>
               <div className={styles.heroStatCard}>
-                <div className={styles.heroStatNum}><span className="sr-only">16</span><CountUp end={16} /></div>
-                <div className={styles.heroStatLabel}>Weeks</div>
+                <div className={styles.heroStatNum}>6&ndash;16</div>
+                <div className={styles.heroStatLabel}>Week Programmes</div>
               </div>
               <div className={styles.heroStatCard}>
-                <div className={styles.heroStatNum}><span className="sr-only">100%</span><CountUp end={100} suffix="%" /></div>
-                <div className={styles.heroStatLabel}>Internship Rate</div>
+                <div className={styles.heroStatNum}>Live</div>
+                <div className={styles.heroStatLabel}>Instructor-Led Classes</div>
               </div>
               <div className={styles.heroStatCard}>
-                <div className={styles.heroStatNum}><span className="sr-only">₦200K</span>₦<CountUp end={200} suffix="K" /></div>
-                <div className={styles.heroStatLabel}>Total Cost</div>
+                <div className={styles.heroStatNum}>&#8358;100K</div>
+                <div className={styles.heroStatLabel}>Programmes From</div>
               </div>
             </div>
 
@@ -280,6 +295,27 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ─── FOUNDER ─── */}
+      <section className={styles.section} style={{ paddingTop: '1rem' }}>
+        <AnimateOnScroll direction="up">
+          <div className="glass-panel" style={{ maxWidth: '960px', margin: '0 auto', padding: '2.25rem', display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'center' }}>
+            <div style={{ position: 'relative', width: '140px', height: '140px', flexShrink: 0, borderRadius: '50%', overflow: 'hidden', border: '3px solid rgba(195, 21, 28, 0.5)' }}>
+              <Image src="/assets/images/official pic.png" alt="Elijah Adeyeye, founder of Elitech Hub" fill sizes="140px" style={{ objectFit: 'cover' }} />
+            </div>
+            <div style={{ flex: '1 1 320px' }}>
+              <span style={{ color: 'var(--color-accent-bright)', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Meet the founder</span>
+              <h2 style={{ margin: '0.5rem 0 0.25rem', fontSize: '1.6rem' }}>Elijah Adeyeye</h2>
+              <p style={{ margin: '0 0 0.9rem', color: 'var(--color-accent-bright)', fontWeight: 600 }}>Founder &amp; Lead Instructor</p>
+              <p style={{ margin: '0 0 1.25rem', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}>
+                Elijah studied Guidance and Counselling at the University of Ibadan and holds certifications in cybersecurity and data analysis.
+                He teaches security through a behavioural lens: how attackers study people, and how defenders can think the same way.
+              </p>
+              <Link href="/founder" className="premium-button-outline">Read Elijah&apos;s story <ChevronRight size={16} /></Link>
+            </div>
+          </div>
+        </AnimateOnScroll>
+      </section>
+
       {/* ─── 1-ON-1 ADVISORY & CONSULTATION ────────────────────── */}
       <section className={styles.section} style={{ paddingTop: '1rem' }}>
         <AnimateOnScroll direction="fade">
@@ -347,7 +383,7 @@ export default function Home() {
             { 
               icon: ShieldAlert, 
               title: 'PSEDS Framework', 
-              desc: 'Phishing & Social Engineering Detection System — our flagship research project protecting African enterprises.',
+              desc: 'Phishing & Social Engineering Detection System: our in-progress research into detecting phishing and social engineering attacks on African organisations.',
             },
             { 
               icon: Database, 
@@ -420,7 +456,9 @@ export default function Home() {
         <AnimateOnScroll direction="up" delay={200}>
           <div className="glass-panel" style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center', padding: '2.5rem' }}>
             <p style={{ fontSize: '1.1rem', color: 'var(--color-text-primary)', fontWeight: 500, marginBottom: '1.5rem' }}>
-              The next cohort starts {cohortData.month}. Only <strong>{cohortData.seats} seats</strong> available.
+              {upcomingCohort(cohortData.month)
+                ? <>The next cohort starts {cohortData.month}. Only <strong>{cohortData.seats} seats</strong> available.</>
+                : <>Enrolment is open for the next cohort. Apply now to reserve your seat.</>}
             </p>
             <Link href="/programs" className="premium-button">
               See the Full Programme

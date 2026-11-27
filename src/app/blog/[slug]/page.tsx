@@ -339,15 +339,15 @@ export default async function BlogPostPage({
               <div className="flex items-center gap-4">
                 <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '56px', height: '56px', flexShrink: 0, borderRadius: '50%' }}>
                   <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-raised)', fontSize: '1.2rem', fontWeight: 'bold' }}>
-                    {getAuthorInitials(post.author)}
+                    {getAuthorInitials(author.isPerson ? post.author : 'Elitech Hub')}
                   </div>
                 </div>
                 <div>
                   <div className={styles.authorName} style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
-                    {post.author}
+                    {author.isPerson ? post.author : 'Elitech Hub Editorial'}
                   </div>
                   <div className={styles.authorRole} style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>
-                    {post.author?.toLowerCase().includes('elijah') ? 'Founder & Lead Instructor at Elitech Hub' : 'Writer at Elitech Hub'}
+                    {post.author?.toLowerCase().includes('elijah') ? 'Founder & Lead Instructor at Elitech Hub' : author.isPerson ? 'Writer at Elitech Hub' : 'Reviewed by the Elitech Hub team'}
                   </div>
                 </div>
               </div>

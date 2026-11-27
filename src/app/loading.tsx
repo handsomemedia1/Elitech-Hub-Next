@@ -57,12 +57,13 @@ export default function Loading() {
         {/* Terminal body — lines shimmer in */}
         <div style={{ padding: '1.25rem', fontFamily: 'monospace', fontSize: '0.8rem' }}>
           {[
-            { label: '[BOOT]', text: 'Initializing secure kernel...', color: '#94a3b8', delay: '0s' },
-            { label: '[CRYPTO]', text: 'AES-256: ENABLED', color: '#6ee7b7', delay: '0.3s' },
-            { label: '[NET]', text: 'Ports 443, 22, 80... SECURE', color: '#6ee7b7', delay: '0.6s' },
-            { label: '[IDS]', text: 'Intrusion detection: ACTIVE', color: '#67e8f9', delay: '0.9s' },
-            { label: '[AUTH]', text: 'Certificate verified ✓', color: '#6ee7b7', delay: '1.2s' },
-            { label: '[SYS]', text: 'Loading Elitech Hub...', color: '#c3151c', delay: '1.5s' },
+            // Describes what the browser is actually doing. Earlier lines such as
+            // "AES-256: ENABLED" and "Intrusion detection: ACTIVE" read as real
+            // security status, which a security company should not imply.
+            { label: '[GET]', text: 'Requesting page...', color: '#94a3b8', delay: '0s' },
+            { label: '[READ]', text: 'Fetching content...', color: '#6ee7b7', delay: '0.3s' },
+            { label: '[RENDER]', text: 'Preparing layout...', color: '#67e8f9', delay: '0.6s' },
+            { label: '[SYS]', text: 'Loading Elitech Hub...', color: '#c3151c', delay: '0.9s' },
           ].map(({ label, text, color, delay }) => (
             <div
               key={label}
@@ -113,7 +114,7 @@ export default function Loading() {
             }} />
           </div>
           <div style={{ textAlign: 'center', marginTop: '0.75rem', fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', fontFamily: 'monospace' }}>
-            ACCESS GRANTED
+            LOADING
           </div>
         </div>
       </div>

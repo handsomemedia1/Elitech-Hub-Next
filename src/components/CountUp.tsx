@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface Props {
   end: number;
@@ -24,13 +24,23 @@ export default function CountUp({
   duration = 2000,
   className = "",
 }: Props) {
-  const [count, setCount] = useState(0);
+  // Start at the real value so the server-rendered HTML (what Google, AI
+  // crawlers and no-JS visitors read) shows the true number. Rendering 0 here
+  // made crawlers read "16" + "0" as "160 Weeks".
+  const [count, setCount] = useState(end);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
+
+  // Before the first paint, reset to 0 so the count-up animation can play.
+  useLayoutEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    setCount(0);
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -59,7 +69,7 @@ export default function CountUp({
   }, [end, duration]);
 
   return (
-    <span ref={ref} className={className} aria-hidden="true">
+    <span ref={ref} className={className}>
       {prefix}{count}{suffix}
     </span>
   );

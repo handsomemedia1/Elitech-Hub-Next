@@ -9,15 +9,21 @@ import styles from '@/app/research/research.module.css';
 import { RESEARCH_CATEGORIES } from '@/lib/constants';
 import { Search as IconSearch } from '@/components/icons';
 
-export default function ResearchList() {
-  const [papers, setPapers] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+/**
+ * initialPapers comes from the server so the list is in the page's HTML.
+ * Fetching only in the browser meant Google and AI crawlers saw just
+ * "Loading repository...".
+ */
+export default function ResearchList({ initialPapers }: { initialPapers?: any[] } = {}) {
+  const [papers, setPapers] = useState<any[]>(initialPapers || []);
+  const [loading, setLoading] = useState(!initialPapers);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
 
   const [sort, setSort] = useState('Newest');
 
   useEffect(() => {
+    if (initialPapers) return;
     async function fetchPapers() {
       const { data, error } = await supabase
         .from('research')
@@ -28,7 +34,7 @@ export default function ResearchList() {
       setLoading(false);
     }
     fetchPapers();
-  }, []);
+  }, [initialPapers]);
 
   const filteredPapers = papers
     .filter(p => {

@@ -29,7 +29,7 @@ export const ADVISORS: Advisor[] = [
     slug: 'olasunkanmi-kehinde',
     name: 'Dr. Olasunkanmi J. Kehinde',
     plainName: 'Olasunkanmi James Kehinde',
-    credential: 'Ph.D., Educational Psychology',
+    credential: 'Ph.D., Educational Psychology (Washington State University)',
     jobTitle: 'Assistant Professor of Psychology',
     organization: 'Norfolk State University',
     summary:
@@ -49,7 +49,7 @@ export const ADVISORS: Advisor[] = [
     slug: 'ayodele-alonge',
     name: 'Dr. Ayodele John Alonge',
     plainName: 'Ayodele John Alonge',
-    credential: 'Ph.D., Communication and Information Studies',
+    credential: 'Ph.D., Communication and Information Studies (University of Nairobi)',
     jobTitle: 'Lecturer, Library, Archival and Information Studies',
     organization: 'University of Ibadan',
     summary:
@@ -72,7 +72,7 @@ export const ADVISORS: Advisor[] = [
     slug: 'yemi-adeyeye',
     name: 'Yemi Adeyeye, Ph.D.',
     plainName: 'Yemi Adeyeye',
-    credential: 'Ph.D., Forestry',
+    credential: 'Ph.D., Forestry (University of British Columbia)',
     jobTitle: 'City Forester and Manager of Forestry and Natural Areas',
     organization: 'City of Windsor',
     summary:

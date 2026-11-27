@@ -24,11 +24,12 @@ export type BlogPost = {
   title: string;
   slug: string;
   excerpt: string | null;
-  content: string | null;
+  content?: string | null;
   category: string;
   author: string;
   thumbnail: string | null;
   published_at: string;
+  created_at?: string | null;
   views: number;
   tags: string[];
   word_count: number | null;
