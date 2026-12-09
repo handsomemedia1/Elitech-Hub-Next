@@ -14,7 +14,40 @@ import { ArrowLeft as IconArrowLeft, Clock as IconClock, Eye as IconEye, Faceboo
 
 export const revalidate = 60; // Revalidate every 60 seconds
 
-  export async function generateMetadata({
+  const BLOG_SEO_OVERRIDES: Record<string, { seoTitle: string; metaDescription: string }> = {
+  "best-laptops-for-cybersecurity-2026": {
+    seoTitle: "Best Laptops for Cybersecurity in 2026 (Beginner to Pro)",
+    metaDescription:
+      "The best laptops for cybersecurity in 2026 by budget, career path and OS: specs that matter, MacBook and gaming laptop verdicts, and what not to buy.",
+  },
+  "best-uk-used-laptops-for-cybersecurity-in-nigeria": {
+    seoTitle: "Best UK-Used Laptops for Cybersecurity in Nigeria (2026)",
+    metaDescription:
+      "The best UK-used ThinkPad, Latitude and EliteBook models for learning cybersecurity in Nigeria: naira prices, RAM upgrade traps and what to check first.",
+  },
+  "laptop-seller-tricks-in-nigeria": {
+    seoTitle: "8 Laptop Seller Tricks in Nigeria (and How to Spot Them)",
+    metaDescription:
+      'Fake batteries, swapped RAM, HDDs sold as SSDs, "OLED" screens that aren\'t: 8 real laptop seller tricks in Nigeria and the 2-minute checks that expose them.',
+  },
+  "fake-laptop-batteries-in-nigeria": {
+    seoTitle: "Fake Laptop Batteries in Nigeria: Is Replacing Worth It?",
+    metaDescription:
+      "A replacement battery that looked genuine had old cells inside. How fake laptop batteries work in Nigeria, how to check one, and when replacing is worth it.",
+  },
+  "can-you-use-a-laptop-without-a-battery": {
+    seoTitle: "Can You Use a Laptop Without a Battery? Yes, But Read This",
+    metaDescription:
+      "Yes, most laptops run without a battery, and I've done it for years. Here are the real risks (power cuts, surges, slowdowns) and how to do it safely.",
+  },
+  "how-to-keep-learning-through-power-cuts-in-nigeria": {
+    seoTitle: "How to Keep Learning Through Power Cuts in Nigeria",
+    metaDescription:
+      "NEPA shouldn't decide when you learn. How I keep my laptop running: power tanks like the EcoFlow River 2 Max, solar cafés, and how to size a setup.",
+  },
+};
+
+export async function generateMetadata({
     params,
   }: {
     params: Promise<{ slug: string }>;
@@ -35,6 +68,9 @@ export const revalidate = 60; // Revalidate every 60 seconds
     }
   
     const authorCanonicalUrl = resolveAuthor(post.author, post.writers).url;
+    const seoOverride = BLOG_SEO_OVERRIDES[slug];
+    const metaTitle = seoOverride?.seoTitle || post.title;
+    const metaDescription = seoOverride?.metaDescription || post.excerpt || "Cybersecurity insights from Elitech Hub.";
 
     const rawThumbnail = post.thumbnail || 'https://www.elitechub.com/images/og-default.jpg';
     const absoluteThumbnail = rawThumbnail.startsWith('http')
@@ -42,12 +78,12 @@ export const revalidate = 60; // Revalidate every 60 seconds
       : `https://www.elitechub.com${rawThumbnail.startsWith('/') ? '' : '/'}${rawThumbnail}`;
 
     return {
-      title: post.title,
-      description: post.excerpt || "Cybersecurity insights from Elitech Hub.",
+      title: metaTitle,
+      description: metaDescription,
       keywords: post.tags || ["cybersecurity", "tech", "elitech hub", "training", "Zero Trust"],
       openGraph: {
         title: post.title,
-        description: post.excerpt || "",
+        description: metaDescription,
         images: [
           {
             url: absoluteThumbnail,
@@ -65,8 +101,8 @@ export const revalidate = 60; // Revalidate every 60 seconds
       },
       twitter: {
         card: "summary_large_image",
-        title: post.title,
-        description: post.excerpt || "",
+        title: metaTitle,
+        description: metaDescription,
         images: [absoluteThumbnail],
       },
       alternates: { canonical: `https://www.elitechub.com/blog/${slug}` },
@@ -104,6 +140,60 @@ function resolveAuthor(byline: string | null | undefined, writers: unknown) {
 /** Escape "<" so a title like "</script>" can't break out of the JSON-LD tag. */
 function safeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+function stripHtmlText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractFaqJsonLd(html: string) {
+  if (!html) return null;
+  const faqHeaderMatch = html.match(/<h2[^>]*>\s*Frequently\s+asked\s+questions\s*<\/h2>/i);
+  if (!faqHeaderMatch || faqHeaderMatch.index === undefined) return null;
+
+  const afterHeader = html.slice(faqHeaderMatch.index + faqHeaderMatch[0].length);
+  const nextH2 = afterHeader.search(/<h2[\s>]/i);
+  const faqSection = nextH2 === -1 ? afterHeader : afterHeader.slice(0, nextH2);
+
+  const qRegex = /<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3[\s>]|$)/gi;
+  const mainEntity: Array<{
+    "@type": "Question";
+    name: string;
+    acceptedAnswer: { "@type": "Answer"; text: string };
+  }> = [];
+
+  let match: RegExpExecArray | null;
+  while ((match = qRegex.exec(faqSection)) !== null) {
+    const question = stripHtmlText(match[1]);
+    const answer = stripHtmlText(match[2]);
+    if (question && answer) {
+      mainEntity.push({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      });
+    }
+  }
+
+  if (mainEntity.length === 0) return null;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity,
+  };
 }
 
 function countWords(html: string | null | undefined): number {
@@ -229,6 +319,8 @@ export default async function BlogPostPage({
     ],
   };
 
+  const faqJsonLd = extractFaqJsonLd(cleanContent);
+
   return (
     <PageLayout>
       <ViewTracker postId={post.id} writerId={post.writer_id} />
@@ -240,6 +332,12 @@ export default async function BlogPostPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(faqJsonLd) }}
+        />
+      )}
 
       {/* ===== ARTICLE HERO ===== */}
       <section className={styles.articleHero}>
@@ -335,6 +433,26 @@ export default async function BlogPostPage({
                   </div>
                 </div>
               )
+            ) : author.url && author.isPerson ? (
+              <Link href={author.url.replace(SITE, "") || "/founder"} className="flex items-center gap-4 hover:opacity-90 transition" style={{ textDecoration: 'none' }}>
+                <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '56px', height: '56px', flexShrink: 0, borderRadius: '50%' }}>
+                  {post.author?.toLowerCase().includes('elijah') ? (
+                    <img src="/assets/images/official pic.png" alt="Elijah Adeyeye" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-raised)', fontSize: '1.2rem', fontWeight: 'bold' }}>
+                      {getAuthorInitials(post.author || 'Elijah Adeyeye')}
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <div className={styles.authorName} style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+                    {post.author}
+                  </div>
+                  <div className={styles.authorRole} style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 500 }}>
+                    {post.author?.toLowerCase().includes('elijah') ? 'Founder & Lead Instructor at Elitech Hub · View profile →' : 'Writer at Elitech Hub'}
+                  </div>
+                </div>
+              </Link>
             ) : (
               <div className="flex items-center gap-4">
                 <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '56px', height: '56px', flexShrink: 0, borderRadius: '50%' }}>
