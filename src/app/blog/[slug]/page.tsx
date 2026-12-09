@@ -434,7 +434,7 @@ export default async function BlogPostPage({
                 </div>
               )
             ) : author.url && author.isPerson ? (
-              <Link href={author.url.replace(SITE, "") || "/founder"} className="flex items-center gap-4 hover:opacity-90 transition" style={{ textDecoration: 'none' }}>
+              <Link href={author.url.replace(SITE, "") || "/founder"} style={{ display: 'flex', alignItems: 'center', gap: '1rem', textDecoration: 'none', textAlign: 'left', flexWrap: 'wrap' }}>
                 <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '56px', height: '56px', flexShrink: 0, borderRadius: '50%' }}>
                   {post.author?.toLowerCase().includes('elijah') ? (
                     <img src="/assets/images/official pic.png" alt="Elijah Adeyeye" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -444,11 +444,11 @@ export default async function BlogPostPage({
                     </div>
                   )}
                 </div>
-                <div>
+                <div style={{ minWidth: 0, flex: 1 }}>
                   <div className={styles.authorName} style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>
                     {post.author}
                   </div>
-                  <div className={styles.authorRole} style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 500 }}>
+                  <div className={styles.authorRole} style={{ color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 500, lineHeight: 1.4 }}>
                     {post.author?.toLowerCase().includes('elijah') ? 'Founder & Lead Instructor at Elitech Hub · View profile →' : 'Writer at Elitech Hub'}
                   </div>
                 </div>

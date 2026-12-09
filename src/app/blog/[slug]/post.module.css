@@ -31,7 +31,9 @@
 .articleHeroInner {
   position: relative;
   z-index: 1;
+  width: 100%;
   max-width: 800px;
+  min-width: 0;
   margin: 0 auto;
 }
 .backLink {
@@ -82,12 +84,13 @@
 }
 
 .articleTitle {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(1.85rem, 5vw, 4rem);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.15;
   color: white;
   letter-spacing: -0.03em;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  overflow-wrap: break-word;
   text-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 0 40px rgba(255, 42, 85, 0.3);
 }
 
@@ -109,19 +112,20 @@
 
 /* === ARTICLE BODY === */
 .articleBody {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 5rem 2rem 8rem;
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 4rem;
   align-items: start;
 }
 @media (max-width: 1000px) {
-  .articleBody { grid-template-columns: 1fr; }
+  .articleBody { grid-template-columns: minmax(0, 1fr); }
 }
 
-.articleInner { width: 100%; max-width: 850px; margin: 0 auto; }
+.articleInner { width: 100%; max-width: 850px; min-width: 0; margin: 0 auto; }
 .articleLead {
   font-size: 1.15rem;
   color: var(--color-text-secondary);
@@ -198,6 +202,7 @@
 .sidebar {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 .stickyWrapper {
   position: sticky;
@@ -328,11 +333,14 @@
 /* === RICH CONTENT (from Supabase HTML) === */
 .richContent {
   color: rgba(255, 255, 255, 0.85); /* Much brighter for contrast */
-  font-size: 1.25rem; /* Larger, premium reading size */
-  line-height: 2.0; /* Increased breathing room */
+  font-size: 1.2rem; /* Larger, premium reading size */
+  line-height: 1.9; /* Increased breathing room */
   font-family: var(--font-body);
   font-weight: 400;
   letter-spacing: 0.01em;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .richContent h1, .richContent h2, .richContent h3, .richContent h4 {
   color: white;
@@ -477,3 +485,57 @@
 .ctaSection { text-align: center; padding: 6rem 2rem; background: var(--color-bg-panel); border-top: 1px solid var(--color-border); }
 .ctaSection h2 { font-size: 1.75rem; font-weight: 800; color: white; margin-bottom: 0.75rem; }
 .ctaSection p { color: #94a3b8; margin-bottom: 2rem; }
+
+@media (max-width: 768px) {
+  .articleHero {
+    padding: 8.5rem 1.25rem 3.5rem;
+  }
+  .articleMeta {
+    gap: 0.75rem 1rem;
+  }
+  .articleExcerpt {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .articleBody {
+    padding: 2.5rem 1.25rem 4rem;
+    gap: 2.5rem;
+  }
+  .richContent {
+    font-size: 1.05rem;
+    line-height: 1.78;
+  }
+  .richContent h2 {
+    font-size: 1.35rem;
+    margin: 2.25rem 0 1rem;
+  }
+  .richContent h3 {
+    font-size: 1.125rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+  .richContent pre {
+    padding: 1rem;
+    font-size: 0.85rem;
+    margin: 1.5rem 0;
+  }
+  .richContent table {
+    font-size: 0.88rem;
+  }
+  .richContent th, .richContent td {
+    padding: 0.55rem 0.65rem;
+  }
+  .richContent blockquote {
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+  }
+  .shareSection {
+    padding: 1.25rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .relatedSection {
+    padding: 3.5rem 1.25rem;
+  }
+  .ctaSection {
+    padding: 4rem 1.25rem;
+  }
+}
