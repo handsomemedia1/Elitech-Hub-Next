@@ -1,4 +1,5 @@
 import { getSupabaseServerClient } from '@/lib/supabase';
+import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -7,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const supabase = getSupabaseServerClient();
   const [blogsRes, researchRes, labsRes, resourcesRes] = await Promise.all([
-    supabase.from('blog_posts').select('id').eq('published', true).eq('category', slug).limit(1),
+    supabase.from('blog_posts').select('id').or(getPublishedOrDueFilter()).eq('category', slug).limit(1),
     supabase.from('research').select('id').eq('published', true).eq('category', slug).limit(1),
     supabase.from('labs').select('id').eq('status', 'published').eq('category', slug).limit(1),
     supabase.from('resources').select('id').eq('status', 'published').eq('topic', slug).limit(1)
@@ -49,7 +50,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
   // 1. Fetch content directly matching the topic slug (via category or topic field)
   
   const [blogsRes, researchRes, labsRes, resourcesRes] = await Promise.all([
-    supabase.from('blog_posts').select('id, title, slug, excerpt').eq('published', true).eq('category', slug),
+    supabase.from('blog_posts').select('id, title, slug, excerpt').or(getPublishedOrDueFilter()).eq('category', slug),
     supabase.from('research').select('id, title, slug, summary').eq('published', true).eq('category', slug),
     supabase.from('labs').select('id, title, slug, short_description').eq('status', 'published').eq('category', slug),
     supabase.from('resources').select('id, title, slug, description').eq('status', 'published').eq('topic', slug)

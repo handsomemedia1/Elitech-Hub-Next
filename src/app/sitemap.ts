@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import { createServiceClient } from '@/lib/supabase-server';
+import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { ADVISORS } from '@/data/advisors';
 
 // Safely format and validate ISO modification timestamps from genuine database records.
@@ -268,7 +269,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { data: bPosts, error: bError } = await supabase
       .from('blog_posts')
       .select('slug, updated_at, published_at')
-      .eq('published', true);
+      .or(getPublishedOrDueFilter());
 
     if (bError) {
       console.warn('[sitemap] blog_posts query notice:', bError.message);

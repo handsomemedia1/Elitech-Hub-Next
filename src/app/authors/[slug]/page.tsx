@@ -1,4 +1,5 @@
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
@@ -58,7 +59,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
     .from("blog_posts")
     .select("id, slug, title, excerpt, published_at, thumbnail, views")
     .eq("writer_id", writer.id)
-    .eq("published", true)
+    .or(getPublishedOrDueFilter())
     .order("published_at", { ascending: false });
 
   const publishedCount = posts?.length || 0;

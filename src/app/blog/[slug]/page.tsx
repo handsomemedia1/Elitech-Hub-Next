@@ -9,10 +9,32 @@ import { Send, Briefcase, GraduationCap, MessageCircle, BookOpen } from '@/compo
 import { ArticleFeedback } from "@/components/ArticleFeedback";
 import { ViewTracker } from "@/components/ViewTracker";
 import { sanitizeArticleHtml } from "@/lib/sanitize-article";
+import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { ArticleNextStep } from "./ArticleNextStep";
+import { WhatsAppArticleCTA, WhatsAppLink } from "@/components/WhatsApp";
+import { blogWhatsAppMessage } from "@/lib/whatsapp";
 import { ArrowLeft as IconArrowLeft, Clock as IconClock, Eye as IconEye, FacebookLogo as IconFacebookLogo, InstagramLogo as IconInstagramLogo, LinkedinLogo as IconLinkedinLogo, ThreadsLogo as IconThreadsLogo, TiktokLogo as IconTiktokLogo, WhatsappLogo as IconWhatsappLogo, XLogo as IconXLogo } from '@/components/icons';
 
 export const revalidate = 60; // Revalidate every 60 seconds
+
+/**
+ * Splits article HTML just before a section heading about a third of the way
+ * in, so a CTA reaches readers once they're engaged but before most of them
+ * drop off. Only <h2>s between 20% and 60% of the article qualify; otherwise
+ * the article is left whole.
+ */
+function splitForInlineCta(html: string): [string, string | null] {
+  if (!html) return [html, null];
+  const target = html.length * 0.35;
+  let best = -1;
+  for (const m of html.matchAll(/<h2[\s>]/gi)) {
+    const i = m.index ?? -1;
+    if (i < html.length * 0.2 || i > html.length * 0.6) continue;
+    if (best === -1 || Math.abs(i - target) < Math.abs(best - target)) best = i;
+  }
+  if (best === -1) return [html, null];
+  return [html.slice(0, best), html.slice(best)];
+}
 
   const BLOG_SEO_OVERRIDES: Record<string, { seoTitle: string; metaDescription: string }> = {
   "best-laptops-for-cybersecurity-2026": {
@@ -45,6 +67,56 @@ export const revalidate = 60; // Revalidate every 60 seconds
     metaDescription:
       "NEPA shouldn't decide when you learn. How I keep my laptop running: power tanks like the EcoFlow River 2 Max, solar cafés, and how to size a setup.",
   },
+  "can-you-learn-cybersecurity-on-a-cheap-laptop": {
+    seoTitle: "Can You Learn Cybersecurity on a Cheap Laptop? My Story",
+    metaDescription:
+      "I started on an HP Stream with 32GB storage and under 4GB RAM, and still learned PowerShell and Python. What a cheap laptop can do and when to upgrade.",
+  },
+  "can-you-learn-cybersecurity-with-only-a-phone": {
+    seoTitle: "Can You Learn Cybersecurity With Only a Phone?",
+    metaDescription:
+      "Yes, you can start learning cybersecurity on a phone. What works, what doesn't, why a Pixel 9 or Galaxy Z Fold works best, and when you need a laptop.",
+  },
+  "is-a-macbook-good-for-cybersecurity": {
+    seoTitle: "Is a MacBook Good for Cybersecurity? A Real Student Case",
+    metaDescription:
+      "A MacBook can work for cybersecurity, but my student hit real walls with Windows, PowerShell and macOS security. Who a Mac suits, and who should avoid it.",
+  },
+  "what-laptops-my-students-use-for-cybersecurity": {
+    seoTitle: "What Laptops My Cybersecurity Students Use (Real Class)",
+    metaDescription:
+      "Mostly HPs, one 6th-gen that couldn't update, an Alienware running Linux, a MacBook. What my cybersecurity students bring to class and what works.",
+  },
+  "upgrading-laptop-ssd-and-ram-in-nigeria": {
+    seoTitle: "Laptop SSD and RAM Upgrade in Nigeria: Cost and Real Results",
+    metaDescription:
+      "I paid about ₦40,000 to replace a slow 64GB drive with a Samsung SSD, and the laptop came alive. How to upgrade SSD and RAM, and when you can't.",
+  },
+  "upgrading-from-thinkpad-t470s-next-cybersecurity-laptop": {
+    seoTitle: "Upgrading From a ThinkPad T470s: My Cybersecurity Shortlist",
+    metaDescription:
+      "My ThinkPad T470s has served me well, but I've outgrown it. My target specs (32GB RAM, 512GB SSD, newer CPU) and the laptops on my shortlist.",
+  },
+  "new-laptop-checks-powershell": {
+    seoTitle: "New Laptop Checks: The PowerShell Commands I Run First",
+    metaDescription:
+      "Before I trust a new or used laptop, I check the real RAM, SSD vs HDD, storage and system details in PowerShell. My commands, plus a copy-paste script.",
+  },
+  "laptop-stolen-backups-lost-nothing": {
+    seoTitle: "My Laptop Was Stolen and I Lost Nothing: How to Back Up",
+    metaDescription:
+      "A neighbour stole my Chromebook and I never got it back, but I lost no files. The backup habit that saved me, and what to do if your laptop is stolen.",
+  },
+  "cybersecurity-gear-i-actually-use": {
+    seoTitle: "Cybersecurity Gear I Actually Use (Beyond the Laptop)",
+    metaDescription:
+      "The gear I actually use alongside my laptop: USB 3.0+ flash drives, an external SSD, a USB Wi-Fi adapter and a Raspberry Pi. What each is for, and what to buy.",
+  },
+  "learning-tech-on-a-data-budget-in-nigeria": {
+    seoTitle: "Learning Tech on a Data Budget in Nigeria (₦40k → ₦30k)",
+    metaDescription:
+      "I used about 120GB a month and spent ₦40,000+ on MTN and Airtel bundles, then moved to unlimited MTN FlyX for ₦30,000. How to cut data costs while learning.",
+  },
 };
 
 export async function generateMetadata({
@@ -58,7 +130,7 @@ export async function generateMetadata({
       .from("blog_posts")
       .select("title, excerpt, thumbnail, category, author, published_at, created_at, updated_at, tags, writers(slug, is_public, status)")
       .eq("slug", slug)
-      .eq("published", true)
+      .or(getPublishedOrDueFilter())
       .single();
   
     if (!post) {
@@ -227,11 +299,13 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const supabase = getSupabaseServerClient();
 
+  const visibilityFilter = getPublishedOrDueFilter();
+
   const { data: post, error } = await supabase
     .from("blog_posts")
     .select("id, title, slug, excerpt, content, category, author, thumbnail, published_at, created_at, updated_at, views, tags, word_count, status, writer_id, writers(id, display_name, name, slug, avatar_url, professional_title, is_public, status, bio, full_bio)")
     .eq("slug", slug)
-    .eq("published", true)
+    .or(visibilityFilter)
     .single();
 
   if (!post || error) {
@@ -245,7 +319,7 @@ export default async function BlogPostPage({
   const { data: sameCategory } = await supabase
     .from("blog_posts")
     .select(RELATED_FIELDS)
-    .eq("published", true)
+    .or(visibilityFilter)
     .eq("category", post.category)
     .neq("slug", slug)
     .limit(3);
@@ -254,7 +328,7 @@ export default async function BlogPostPage({
     const { data: latest } = await supabase
       .from("blog_posts")
       .select(RELATED_FIELDS)
-      .eq("published", true)
+      .or(visibilityFilter)
       .neq("slug", slug)
       .order("published_at", { ascending: false })
       .limit(6);
@@ -268,6 +342,8 @@ export default async function BlogPostPage({
   const author = resolveAuthor(post.author, post.writers);
   const cleanContent = sanitizeArticleHtml(post.content);
   const wordCount = post.word_count || countWords(cleanContent);
+  const [contentFirstHalf, contentSecondHalf] = splitForInlineCta(cleanContent);
+  const whatsappMessage = blogWhatsAppMessage(post.title);
 
   const elitechHubOrg = {
     "@type": "Organization",
@@ -488,13 +564,33 @@ export default async function BlogPostPage({
       <div className={styles.articleBody}>
         <article className={styles.articleInner}>
           {post.content ? (
-            <div
-              className={styles.richContent}
-              dangerouslySetInnerHTML={{ __html: cleanContent }}
-            />
+            <>
+              <div
+                className={styles.richContent}
+                dangerouslySetInnerHTML={{ __html: contentFirstHalf }}
+              />
+              {contentSecondHalf && (
+                <>
+                  <WhatsAppArticleCTA message={whatsappMessage} source="blog_inline" />
+                  <div
+                    className={styles.richContent}
+                    dangerouslySetInnerHTML={{ __html: contentSecondHalf }}
+                  />
+                </>
+              )}
+            </>
           ) : (
             <p className={styles.articleLead}>{post.excerpt}</p>
           )}
+
+          <WhatsAppArticleCTA
+            message={whatsappMessage}
+            source="blog_end_article"
+            kicker="Before you go"
+            title="Have a question about this article?"
+            text="Ask the Elitech Hub team directly on WhatsApp. We help beginners, career changers and IT professionals plan their next step."
+            button="Ask us on WhatsApp"
+          />
 
           <ArticleNextStep post={post} />
 
@@ -644,7 +740,12 @@ export default async function BlogPostPage({
       <section className={styles.ctaSection}>
         <h2>Ready to start your cybersecurity journey?</h2>
         <p>Join 300+ students who have already transformed their careers with Elitech Hub.</p>
-        <Link href="/apply" className="btn btn-primary">Apply Now → </Link>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
+          <Link href="/apply" className="premium-button">Apply Now →</Link>
+          <WhatsAppLink message={whatsappMessage} source="blog_footer_cta" className="premium-button-outline">
+            <IconWhatsappLogo size="1em" aria-hidden="true" /> Ask us on WhatsApp
+          </WhatsAppLink>
+        </div>
       </section>
     </PageLayout>
   );

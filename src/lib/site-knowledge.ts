@@ -5,6 +5,7 @@
  */
 import { getSupabaseServerClient } from '@/lib/supabase';
 import { createServiceClient } from '@/lib/supabase-server';
+import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 
 export const SITE_URL = 'https://www.elitechub.com';
 
@@ -29,7 +30,7 @@ export async function getPublishedPosts(limit = 500): Promise<KnowledgePost[]> {
     const { data, error } = await client()
       .from('blog_posts')
       .select('title, slug, excerpt, author, category, published_at, updated_at')
-      .eq('published', true)
+      .or(getPublishedOrDueFilter())
       .order('published_at', { ascending: false })
       .limit(limit);
     if (error) {

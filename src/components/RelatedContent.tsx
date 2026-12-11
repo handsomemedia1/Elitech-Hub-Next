@@ -1,4 +1,5 @@
 import { getSupabaseServerClient } from '@/lib/supabase';
+import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import Link from 'next/link';
 
 interface RelatedContentProps {
@@ -34,7 +35,7 @@ export async function RelatedContent({ sourceId, sourceType }: RelatedContentPro
     const { data } = await supabase.from('blog_posts')
       .select('id, title, slug')
       .in('id', idsByType['blog'])
-      .eq('published', true);
+      .or(getPublishedOrDueFilter());
     if (data) blogs = data;
   }
 

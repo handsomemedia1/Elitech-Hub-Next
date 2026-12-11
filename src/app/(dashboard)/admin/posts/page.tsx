@@ -72,6 +72,7 @@ export default function AdminPosts() {
         <select className={styles.filterSelect} value={filter} onChange={e => setFilter(e.target.value)}>
           <option value="all">All Posts</option>
           <option value="pending">Pending Review</option>
+          <option value="scheduled">Scheduled</option>
           <option value="published">Published</option>
           <option value="draft">Drafts</option>
         </select>
@@ -107,17 +108,28 @@ export default function AdminPosts() {
                   <span className={`${styles.statusBadge} ${
                     post.status === 'published' ? styles.statusActive : 
                     post.status === 'pending' ? styles.statusInactive : ''
-                  }`} style={post.status === 'draft' ? { backgroundColor: '#e2e8f0', color: '#475569' } : {}}>
-                    {post.status === 'published' ? 'Published' : post.status === 'pending' ? 'Pending' : 'Draft'}
+                  }`} style={
+                    post.status === 'scheduled' ? { backgroundColor: 'rgba(6, 182, 212, 0.16)', color: '#22d3ee' } :
+                    post.status === 'draft' ? { backgroundColor: '#e2e8f0', color: '#475569' } : {}
+                  }>
+                    {post.status === 'published'
+                      ? 'Published'
+                      : post.status === 'scheduled'
+                      ? `Scheduled (${post.scheduled_at ? new Date(post.scheduled_at).toLocaleDateString() : 'TBD'})`
+                      : post.status === 'pending'
+                      ? 'Pending'
+                      : 'Draft'}
                   </span>
                 </td>
-                <td>{new Date(post.created_at).toLocaleDateString()}</td>
+                <td>{new Date(post.scheduled_at || post.published_at || post.created_at).toLocaleDateString()}</td>
                 <td>
                   <div className={styles.actionBtns}>
-                    {post.status === 'pending' && (
+                    {(post.status === 'pending' || post.status === 'scheduled') && (
                       <>
-                        <button className={styles.iconBtn} title="Approve & Publish" onClick={() => handleUpdateStatus(post.id, 'published')} style={{ color: '#10B981' }}><Check size={16} /></button>
-                        <button className={styles.iconBtn} title="Reject to Draft" onClick={() => handleUpdateStatus(post.id, 'draft')} style={{ color: '#EF4444' }}><X size={16} /></button>
+                        <button className={styles.iconBtn} title="Publish Now" onClick={() => handleUpdateStatus(post.id, 'published')} style={{ color: '#10B981' }}><Check size={16} /></button>
+                        {post.status === 'pending' && (
+                          <button className={styles.iconBtn} title="Reject to Draft" onClick={() => handleUpdateStatus(post.id, 'draft')} style={{ color: '#EF4444' }}><X size={16} /></button>
+                        )}
                       </>
                     )}
                     <Link href={`/writer/editor?id=${post.id}`} className={styles.iconBtn} title="Edit"><Edit2 size={16} /></Link>

@@ -3,6 +3,7 @@ import PageLayout from "@/components/PageLayout";
 import layoutStyles from "@/components/PageLayout.module.css";
 import styles from "./blog.module.css";
 import { getSupabaseServerClient, type BlogPost } from "@/lib/supabase";
+import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import BlogList from "./BlogList";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import { Mail, ArrowRight } from '@/components/icons';
@@ -47,7 +48,7 @@ export default async function BlogPage() {
   const { data: posts, error } = await supabase
     .from("blog_posts")
     .select("id, title, slug, excerpt, category, author, thumbnail, published_at, created_at, views, tags, word_count")
-    .eq("published", true)
+    .or(getPublishedOrDueFilter())
     .order("published_at", { ascending: false })
     // All published articles. A previous limit of 24 hid most of the archive,
     // because the list has no "load more" (filtering and search run in the browser).

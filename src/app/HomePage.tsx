@@ -15,6 +15,7 @@ import ScrollRevealText from "@/components/ScrollRevealText";
 import PriceDisplay from "@/components/PriceDisplay";
 import Footer from "@/components/Footer";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { motion } from "framer-motion";
 import { 
   ShieldAlert, Terminal, Lock, ChevronRight, CheckCircle2, 
@@ -53,7 +54,7 @@ export default function Home() {
       const { data: posts } = await supabase
         .from("blog_posts")
         .select("id, title, slug, excerpt, category, author, thumbnail, views")
-        .eq("published", true)
+        .or(getPublishedOrDueFilter())
         .order("views", { ascending: false })
         .limit(1);
 
