@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Before Cybersecurity: What to Know Before Learning',
   description:
-    'Understand what cybersecurity involves, explore possible career directions, assess your starting point, and plan your first steps with the Before Cybersecurity guide and assessment.',
+    'Not sure cybersecurity is for you? Take the free assessment, see which career path fits your background, and get a clear plan for your first steps.',
   alternates: {
     canonical: 'https://www.elitechub.com/before-cybersecurity',
   },

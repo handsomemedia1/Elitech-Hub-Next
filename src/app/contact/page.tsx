@@ -6,8 +6,8 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { MapPin, MessageCircle, Mail, Send, Clock } from '@/components/icons';
 
 export const metadata = {
-  title: 'Contact Us | Cybersecurity Training Enquiries in Nigeria',
-  description: 'Let\'s Build Secure, Intelligent and Scalable Digital Solutions Together.',
+  title: 'Contact Elitech Hub',
+  description: 'Reach Elitech Hub by WhatsApp, phone or email for cybersecurity training enquiries, corporate training and security services. Based in Ibadan, Nigeria.',
   keywords: ['contact Elitech Hub', 'cybersecurity training enquiry Nigeria', 'enroll cybersecurity Nigeria', 'Elitech Hub WhatsApp', 'cybersecurity school contact Lagos', 'cybersecurity Ibadan contact', 'pentesting Nigeria contact'],
   openGraph: {
     title: 'Contact Elitech Hub | Get in Touch',

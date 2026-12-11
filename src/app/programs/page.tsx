@@ -2,6 +2,10 @@ import React from 'react';
 import PageLayout from '@/components/PageLayout';
 import Link from 'next/link';
 import styles from './programs.module.css';
+import { WhatsAppLink } from '@/components/WhatsApp';
+import ProgramsApplyForm from './ProgramsApplyForm';
+import { WhatsappLogo } from '@/components/icons';
+
 import layoutStyles from '@/components/PageLayout.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
@@ -12,14 +16,16 @@ import {
   Database, Code, Brain, ChevronRight, Sparkles, Calendar,
   Globe, Clock, Users, Shield, BookOpen, UserPlus, Check, Send
 } from '@/components/icons';
-import CountUp from '@/components/CountUp';
 import { Crown as IconCrown, Zap as IconZap } from '@/components/icons';
 import { Check as IconCheck } from '@/components/icons';
 
+const ADMISSIONS_MESSAGE =
+  "Hi Elitech Hub, I'm interested in your cybersecurity programs. Can you tell me about the next cohort, fees and payment options?";
+
 export const metadata = {
-  title: 'Cybersecurity Programs & Training in Nigeria | Practical Experience',
+  title: 'Cybersecurity Programs & Training in Nigeria',
   description:
-    'Industry-Focused Training in Cybersecurity, Artificial Intelligence, Data Science and Emerging Technologies.',
+    "Compare Elitech Hub's 6-week and 16-week cybersecurity programs: live classes, hands-on labs, internship experience and flexible payment options.",
   keywords: [
     // LOCAL (high-intent, low competition)
     'cybersecurity training in Lagos',
@@ -281,19 +287,24 @@ export default function ProgramsPage() {
           <p className={layoutStyles.pageHeroSub}>
             Three programs. One goal: Get you a cybersecurity job.
           </p>
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '1.5rem 0 0.5rem' }}>
+            <WhatsAppLink message={ADMISSIONS_MESSAGE} source="programs_hero" className="premium-button-outline">
+              <WhatsappLogo size={18} aria-hidden="true" /> Not sure which program? Chat with admissions
+            </WhatsAppLink>
+          </div>
           <div className={styles.heroStats}>
             <div className={styles.statCard}>
               <div className={styles.statIcon} style={{ color: '#10b981' }}><ShieldCheck size={28} /></div>
               <div className={styles.statText}>
-                <div className={styles.statNumber}><CountUp end={100} suffix="%" /></div>
-                <div className={styles.statLabel}>Internship Experience</div>
+                <div className={styles.statNumber}>Internship</div>
+                <div className={styles.statLabel}>Experience included</div>
               </div>
             </div>
             <div className={styles.statCard}>
               <div className={styles.statIcon} style={{ color: '#3b82f6' }}><Briefcase size={28} /></div>
               <div className={styles.statText}>
-                <div className={styles.statNumber}><CountUp end={100} suffix="%" /></div>
-                <div className={styles.statLabel}>Hands-on Labs</div>
+                <div className={styles.statNumber}>Hands-on</div>
+                <div className={styles.statLabel}>Labs every week</div>
               </div>
             </div>
           </div>
@@ -1004,52 +1015,14 @@ export default function ProgramsPage() {
                 <h4 className={styles.applyPretitle}>START YOUR JOURNEY</h4>
                 <h2 className={styles.applyTitle}>Apply to Elitech Hub</h2>
                 <p>Take the first step towards your cybersecurity career. Fill out the form below and we&apos;ll get back to you within 48 hours.</p>
+                <p style={{ marginTop: '0.75rem' }}>
+                  Prefer a quick answer?{' '}
+                  <WhatsAppLink message={ADMISSIONS_MESSAGE} source="programs_apply_section" className={styles.whatsappInline}>
+                    <WhatsappLogo size={16} aria-hidden="true" /> Message admissions on WhatsApp
+                  </WhatsAppLink>
+                </p>
               </div>
-              <form className={styles.applyForm}>
-                <div className={styles.formRow}>
-                  <div className={styles.inputGroup}>
-                    <label>Full Name *</label>
-                    <input type="text" placeholder="Enter your full name" required />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label>Email *</label>
-                    <input type="email" placeholder="your@email.com" required />
-                  </div>
-                </div>
-                <div className={styles.formRow}>
-                  <div className={styles.inputGroup}>
-                    <label>Phone *</label>
-                    <input type="tel" placeholder="+234 XXX XXX XXXX" required />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label>Select Program *</label>
-                    <select required defaultValue="">
-                      <option value="" disabled>Choose a program...</option>
-                      <option value="ai6">Learn AI Powered Cybersecurity in 6 Weeks</option>
-                      <option value="ai_security">AI Security and Reverse Vulnerability</option>
-                      <option value="prof16">16-Week Professional Programme</option>
-                      <option value="corp">Corporate Training</option>
-                    </select>
-                  </div>
-                </div>
-                <div className={styles.inputGroup}>
-                  <label>Current Experience Level *</label>
-                  <select required defaultValue="">
-                    <option value="" disabled>Select your experience...</option>
-                    <option value="none">No IT experience (Complete Beginner)</option>
-                    <option value="some">Some IT experience, new to security</option>
-                    <option value="pro">IT Professional looking to specialize</option>
-                  </select>
-                </div>
-                <div className={styles.inputGroup}>
-                  <label>Why do you want to learn cybersecurity? *</label>
-                  <textarea rows={4} placeholder="Tell us about your goals and what motivates you to pursue a career in cybersecurity..." required></textarea>
-                </div>
-                <button type="submit" className={`premium-button w-full ${styles.submitBtn}`}>
-                  Submit Application <Send size={18} />
-                </button>
-                <p className={styles.secureText}><ShieldCheck size={14} /> Your information is secure and will never be shared.</p>
-              </form>
+              <ProgramsApplyForm whatsappMessage={ADMISSIONS_MESSAGE} />
             </div>
           </AnimateOnScroll>
         </section>
@@ -1114,7 +1087,7 @@ export default function ProgramsPage() {
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>Can I pay in installments? <ChevronDown size={20} /></summary>
                 <div className={styles.faqAnswer}>
-                  Yes! The 16-week program (<PriceDisplay courseId="professional" fallback="₦350,000" />) offers flexible payment plans. You can pay in a maximum of 2 installments. Contact our admissions team via WhatsApp to discuss payment options that work for your budget.
+                  Yes! The 16-week program (<PriceDisplay courseId="professional" fallback="₦350,000" />) offers flexible payment plans. You can pay in a maximum of 2 installments. Contact our admissions team <WhatsAppLink message={ADMISSIONS_MESSAGE} source="programs_faq_installments" className={styles.whatsappInline}>via WhatsApp</WhatsAppLink> to discuss payment options that work for your budget.
                 </div>
               </details>
               <details className={styles.faqItem}>

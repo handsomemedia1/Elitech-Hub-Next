@@ -35,7 +35,7 @@ export async function sendApplicationConfirmation({
     const result = await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: '✅ Application Received — Elitech Hub',
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
@@ -116,7 +116,7 @@ export async function sendContactConfirmation({ to, name }: { to: string; name: 
     await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: '✅ Message Received — Elitech Hub',
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
@@ -177,7 +177,7 @@ export async function sendNewsletterWelcome({ to }: { to: string }) {
     await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: '🛡️ Welcome to the Elitech Hub Newsletter!',
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
@@ -202,7 +202,7 @@ export async function sendVolunteerConfirmation({ to, name, role }: { to: string
     await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: '✅ Volunteer Application Received — Elitech Hub',
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
@@ -268,7 +268,7 @@ export async function sendPasswordResetEmail({
     await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: '🔐 Reset Your Elitech Hub Password',
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
@@ -378,7 +378,7 @@ export async function sendConsultationBookingConfirmation({
     const result = await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: `🗓️ Consultation Confirmed (${duration}) — Elitech Hub`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#1e293b;">
@@ -490,7 +490,7 @@ export async function sendBeforeCybersecurityConfirmation({
     const result = await resend.emails.send({
       from: FROM,
       to: [to],
-      reply_to: REPLY_TO,
+      replyTo: REPLY_TO,
       subject: `📘 Before Cybersecurity Access Confirmed — Elitech Hub`,
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#1e293b;">

@@ -10,9 +10,9 @@ import { Bot as IconBot, Globe as IconGlobe, Laptop as IconLaptop, ShieldCheck a
 
 
 export const metadata: Metadata = {
-  title: 'Cybersecurity, Web Development & AI Chatbot Services in Nigeria',
+  title: 'Cybersecurity, Web & AI Services in Nigeria',
   description:
-    'Professional Technology Solutions for Businesses, Institutions and Government Organizations.',
+    'Penetration testing, secure websites, AI chatbots and custom automation for businesses, schools and government bodies in Nigeria, from Elitech Hub.',
   keywords: [
     'cybersecurity services',
     'web development',

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface Props {
@@ -12,50 +12,53 @@ interface Props {
   style?: React.CSSProperties;
 }
 
+// Small, quick entrance: enough to feel finished, not enough to make readers
+// wait for content. Large slides and springy bounces read as template-made.
+const OFFSET = 12;
+const MAX_DELAY_MS = 150;
+
 /**
- * AnimateOnScroll - Framer Motion Engine
- * Upgraded from native Intersection Observer to Framer Motion's whileInView.
- * Provides butter-smooth, physics-based spring animations when elements scroll into view.
+ * Fades content in once as it scrolls into view. Honours the visitor's
+ * reduced-motion setting by rendering immediately with no animation.
  */
 export default function AnimateOnScroll({
   children,
   className = "",
   delay = 0,
   direction = "up",
-  threshold = 0.15,
   style,
 }: Props) {
-  const getVariants = () => {
-    const hidden = { opacity: 0 };
-    const visible = { opacity: 1, x: 0, y: 0 };
+  const reduceMotion = useReducedMotion();
 
-    switch (direction) {
-      case "up":
-        return { hidden: { ...hidden, y: 50 }, visible };
-      case "left":
-        return { hidden: { ...hidden, x: -50 }, visible };
-      case "right":
-        return { hidden: { ...hidden, x: 50 }, visible };
-      case "fade":
-      default:
-        return { hidden, visible };
-    }
-  };
+  if (reduceMotion) {
+    return (
+      <div className={className} style={style}>
+        {children}
+      </div>
+    );
+  }
+
+  const hidden =
+    direction === "up"
+      ? { opacity: 0, y: OFFSET }
+      : direction === "left"
+        ? { opacity: 0, x: -OFFSET }
+        : direction === "right"
+          ? { opacity: 0, x: OFFSET }
+          : { opacity: 0 };
 
   return (
     <motion.div
       className={className}
       style={style}
-      variants={getVariants()}
+      variants={{ hidden, visible: { opacity: 1, x: 0, y: 0 } }}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0, margin: "50px" }}
+      viewport={{ once: true, amount: 0, margin: "0px 0px -40px 0px" }}
       transition={{
-        type: "spring",
-        stiffness: 70,
-        damping: 15,
-        mass: 1,
-        delay: delay / 1000, // framer motion uses seconds
+        duration: 0.4,
+        ease: [0.25, 0.1, 0.25, 1],
+        delay: Math.min(delay, MAX_DELAY_MS) / 1000,
       }}
     >
       {children}

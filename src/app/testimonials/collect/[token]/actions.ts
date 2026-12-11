@@ -1,11 +1,11 @@
 'use server';
 
-import { createServiceClient } from '@/lib/supabase-server';
+import { requireServiceClient } from '@/lib/supabase-server';
 import { revalidatePath } from 'next/cache';
 
 export async function submitTestimonial(formData: FormData) {
   // We use the service client to bypass RLS since the token acts as auth
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   
   const token = formData.get('token') as string;
   if (!token) return { error: 'Invalid token' };
@@ -27,14 +27,15 @@ export async function submitTestimonial(formData: FormData) {
     }
 
     // 2. Parse form data
-    const name = (formData.get('name') as string) || request.recipient_name;
-    const email = formData.get('email') as string;
-    const role = formData.get('role') as string;
-    const organization = formData.get('organization') as string;
-    const quote = formData.get('quote') as string;
-    const rating = parseInt(formData.get('rating') as string) || 5;
-    const relationship_type = formData.get('relationship_type') as string;
-    
+    const field = (key: string, max: number) => String(formData.get(key) ?? '').trim().slice(0, max);
+    const name = field('name', 100) || request.recipient_name;
+    const email = field('email', 254);
+    const role = field('role', 100);
+    const organization = field('organization', 150);
+    const quote = String(formData.get('quote') ?? '').trim();
+    const rating = Math.min(5, Math.max(1, parseInt(field('rating', 2), 10) || 5));
+    const relationship_type = field('relationship_type', 50);
+
     // Consents
     const consent_to_publish = formData.get('consent_to_publish') === 'on';
     const consent_to_use_name = formData.get('consent_to_use_name') === 'on';
@@ -77,7 +78,7 @@ export async function submitTestimonial(formData: FormData) {
 
     if (insertError) {
       console.error('Insert Error:', insertError);
-      return { error: `Database Error: ${insertError.message}` };
+      return { error: 'We could not save your testimonial. Please try again.' };
     }
 
     // 4. Update the token request to "submitted"

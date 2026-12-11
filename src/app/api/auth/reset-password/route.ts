@@ -12,8 +12,13 @@ import bcrypt from 'bcryptjs';
 import { createServiceClient } from '@/lib/supabase-server';
 import { validatePassword } from '@/lib/validators';
 import { validateResetToken } from '@/lib/auth';
+import { authLimit, getClientIp } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
+  if (!authLimit(getClientIp(request)).allowed) {
+    return NextResponse.json({ error: 'Too many attempts. Please try again later.' }, { status: 429 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();

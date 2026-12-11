@@ -6,8 +6,8 @@ import styles from './corporate-training.module.css';
 import { Building2, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Shield, Users, Target, Award, Globe, Clock, Briefcase, FileSearch, Network, BookOpen } from '@/components/icons';
 
 export const metadata = {
-  title: 'Corporate Cybersecurity Training Nigeria | Security Awareness for Teams',
-  description: 'Elitech Hub delivers bespoke corporate cybersecurity training for organisations in Lagos, Ibadan, Abuja, and remotely across Nigeria. Security awareness training, custom curriculum, NDPR compliance training, and on-site delivery.',
+  title: 'Corporate Cybersecurity Training in Nigeria',
+  description: 'Security awareness and NDPA compliance training for teams in Lagos, Ibadan, Abuja or online. Custom curriculum and on-site delivery by Elitech Hub.',
   keywords: ['corporate cybersecurity training Nigeria', 'security awareness training Nigeria', 'corporate IT training Lagos', 'NDPR awareness training Nigeria', 'cybersecurity training for employees Nigeria', 'custom cybersecurity curriculum Nigeria', 'on-site cybersecurity training Nigeria', 'team security training Nigeria'],
   openGraph: {
     title: 'Corporate Cybersecurity Training Nigeria | Security Awareness for Teams | Elitech Hub',

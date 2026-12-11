@@ -233,9 +233,9 @@ export default function AdminWriters() {
         <WriterDetailPanel 
           writer={selectedWriter} 
           onClose={() => setSelectedWriter(null)} 
-          onDelete={(id, name) => { handleDeleteWriter(id, name); setSelectedWriter(null); }} 
-          onSuspend={(id, name) => { handleUpdateStatus(id, name, "suspended"); setSelectedWriter(null); }} 
-          onApprove={(id, name) => { handleUpdateStatus(id, name, "approved"); setSelectedWriter(null); }}
+          onDelete={(id: string, name: string) => { handleDeleteWriter(id, name); setSelectedWriter(null); }} 
+          onSuspend={(id: string, name: string) => { handleUpdateStatus(id, name, "suspended"); setSelectedWriter(null); }} 
+          onApprove={(id: string, name: string) => { handleUpdateStatus(id, name, "approved"); setSelectedWriter(null); }}
         />
       )}
     </div>

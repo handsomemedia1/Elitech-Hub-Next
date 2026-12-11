@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createServiceClient } from '@/lib/supabase-server';
+import { requireServiceClient } from '@/lib/supabase-server';
 import { verifyToken } from '@/lib/auth';
 
 export const runtime = 'nodejs';
@@ -25,7 +25,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Invalid token' }, { status: 401 });
   }
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { data: writer, error } = await supabase
     .from('writers')
     .select('id, name, display_name, email, slug, professional_title, bio, full_bio, expertise, location, linkedin_url, portfolio_url, website_url, avatar_url, status, is_public')
@@ -55,7 +55,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
 
   let slug = body.slug;
   if (!slug && (body.display_name || body.name)) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
-import { createServiceClient } from '@/lib/supabase-server';
+import { requireServiceClient } from '@/lib/supabase-server';
 import PageLayout from '@/components/PageLayout';
 import { MessageCircle, Shield, CheckCircle } from '@/components/icons';
 import TestimonialClientForm from './TestimonialClientForm';
@@ -27,7 +27,7 @@ export default async function TestimonialCollectPage({ params }: { params: Promi
     notFound();
   }
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { data: request, error } = await supabase
     .from('testimonial_collection_requests')
     .select('*')

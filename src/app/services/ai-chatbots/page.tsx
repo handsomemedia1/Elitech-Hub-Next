@@ -7,8 +7,8 @@ import { Brain, Bot, Code, Database, Globe, MessageSquare, TrendingUp, Users, Ar
 import { PricingTiers } from '@/components/PricingTiers';
 
 export const metadata = {
-  title: 'AI Chatbot & Agentic AI Development Nigeria | Custom LLM Apps',
-  description: 'Elitech Hub builds custom AI chatbots and agentic AI applications for Nigerian businesses. Powered by GPT-4, Claude, and Gemini. Customer support bots, sales agents, document analyzers, and more.',
+  title: 'AI Chatbot & AI Agent Development in Nigeria',
+  description: 'Custom AI chatbots and AI agents for Nigerian businesses: customer support bots, sales assistants and document analysis, built on leading AI models.',
   keywords: [
     'AI chatbot development',
     'agentic AI applications',

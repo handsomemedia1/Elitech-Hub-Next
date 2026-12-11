@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 /**
- * Next.js Edge Middleware
+ * Next.js Proxy (formerly Middleware)
  * - Bot/scanner user-agent blocking (production only)
  * - Security headers (CSP, CORS for API routes)
  * - Basic rate-limit signalling (enforced properly in route handlers)
@@ -19,7 +19,7 @@ const PROD_ONLY_BLOCKED = ['curl', 'postmanruntime'];
 
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const ua = request.headers.get('user-agent')?.toLowerCase() || '';
   const path = request.nextUrl.pathname;
 
@@ -59,7 +59,8 @@ export function middleware(request: NextRequest) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.paystack.com")');
+  response.headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
 
   if (IS_PROD) {
     response.headers.set(
@@ -81,6 +82,7 @@ export function middleware(request: NextRequest) {
       "frame-src https://www.youtube.com https://www.linkedin.com https://widget.senja.io https://www.trustpilot.com",
       "object-src 'none'",
       "base-uri 'self'",
+      "frame-ancestors 'none'",
       "form-action 'self'",
       "upgrade-insecure-requests",
     ].join('; ');
@@ -91,7 +93,7 @@ export function middleware(request: NextRequest) {
   if (path.startsWith('/api/')) {
     const origin = request.headers.get('origin') || '';
     const allowed = IS_PROD
-      ? ['https://www.elitechub.com', 'https://www.elitechub.com']
+      ? ['https://www.elitechub.com', 'https://elitechub.com']
       : ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
     if (!origin || allowed.includes(origin)) {

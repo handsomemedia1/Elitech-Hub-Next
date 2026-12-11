@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase-server';
+import { formLimit, getClientIp } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  if (!formLimit(ip).allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
+
   try {
     const body = await request.json();
     const { slug, is_helpful } = body;
 
-    if (!slug || typeof is_helpful !== 'boolean') {
+    if (typeof slug !== 'string' || !/^[a-z0-9-]{1,200}$/.test(slug) || typeof is_helpful !== 'boolean') {
       return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
     }
 
@@ -16,7 +22,6 @@ export async function POST(request: Request) {
     }
 
     // Attempt to get IP or simple session identifier for basic rate limiting/duplicate prevention
-    const ip = request.headers.get('x-forwarded-for') || 'unknown';
     // Simplified session identifier (just a combination of IP and user-agent in real scenario, here we just use what we get)
     const sessionId = ip;
 
@@ -47,6 +52,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   } catch (err: any) {
     console.error('Article feedback error:', err);
-    return NextResponse.json({ error: err.message || 'Submission failed' }, { status: 500 });
+    return NextResponse.json({ error: 'Submission failed' }, { status: 500 });
   }
 }

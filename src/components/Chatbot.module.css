@@ -10,7 +10,7 @@
   background: linear-gradient(135deg, #c3151c, #900f14);
   color: white;
   border: none;
-  box-shadow: 0 10px 25px rgba(195, 21, 28, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -27,7 +27,7 @@
   border-radius: 50%;
   background: rgba(195, 21, 28, 0.2);
   z-index: -1;
-  animation: pulse 2s infinite;
+  display: none; /* constant pulsing drew the eye away from content */
 }
 
 @keyframes pulse {

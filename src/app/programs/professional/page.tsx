@@ -7,8 +7,8 @@ import styles from './professional.module.css';
 import { Crown, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Award, Shield, Code, Target, Briefcase, Users, UserPlus, Network, FileSearch, Star, Clock, Calendar, BookOpen, Repeat } from '@/components/icons';
 
 export const metadata = {
-  title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience',
-  description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 16 weeks of intensive training, unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+  title: '16-Week Professional Cybersecurity Program',
+  description: 'A 16-week cybersecurity career program with internship experience, Security+ and CEH preparation, one-to-one mentorship and career support.',
   keywords: ['16 week cybersecurity program Nigeria', 'professional cybersecurity training Nigeria', 'cybersecurity career program Lagos', 'internship experience cybersecurity Nigeria', 'CompTIA Security+ training Nigeria', 'CEH certification Nigeria', 'cybersecurity mentorship Nigeria', 'cybersecurity career support Nigeria'],
   openGraph: {
     title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',

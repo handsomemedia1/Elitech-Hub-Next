@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createServiceClient } from '@/lib/supabase-server';
+import { requireServiceClient } from '@/lib/supabase-server';
 import { verifyToken } from '@/lib/auth';
 
 export const runtime = 'nodejs';
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid file type. Only JPG, PNG, and WebP are allowed.' }, { status: 400 });
   }
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   
   const ext = file.type.split('/')[1];
   const filename = `${decoded.userId}-${Date.now()}.${ext}`;

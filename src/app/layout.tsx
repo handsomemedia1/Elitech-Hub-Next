@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
-import { FloatingChatbot, TrustBadge } from "@/components/FloatingWidgets";
 import { PricingProvider } from "@/context/PricingContext";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import ScrollNavbar from "@/components/ScrollNavbar";

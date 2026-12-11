@@ -7,7 +7,7 @@ import { Globe as IconGlobe, Handshake as IconHandshake, Lock as IconLock } from
 export const metadata: Metadata = {
   title: 'Research Membership in Behavioral Cybersecurity',
   description:
-    'Join the Elitech Hub Research Membership. An exclusive ecosystem for pioneering researchers in Behavioral Cybersecurity. Limited to 30 researchers globally. Applications open for January 2027.',
+    'Join the Elitech Hub Research Membership in behavioral cybersecurity. Limited to 30 researchers worldwide. Applications open for January 2027.',
   keywords: 'behavioral cybersecurity, research membership, cybersecurity researchers, Elitech Hub research, cybersecurity ecosystem, January 2027 cohort',
   alternates: {
     canonical: 'https://www.elitechub.com/research/membership',

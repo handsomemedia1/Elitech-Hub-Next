@@ -11,9 +11,9 @@ import {
 import { CheckCircle as IconCheckCircle, XCircle as IconXCircle } from '@/components/icons';
 
 export const metadata = {
-  title: '6-Week Cybersecurity Bootcamp Nigeria | Fast-Track Career',
+  title: '6-Week Cybersecurity Bootcamp in Nigeria',
   description:
-    'Launch your cybersecurity career in 6 weeks. Elitech Hub\'s intensive bootcamp in Nigeria covers ethical hacking, network security, and hands-on labs. Weekend classes, ₦100,000, no experience needed.',
+    'Start a cybersecurity career in 6 weeks: ethical hacking, network security and hands-on labs. Weekend classes, ₦100,000, no experience needed.',
   keywords: [
     '6 week cybersecurity bootcamp Nigeria',
     'cybersecurity bootcamp Lagos',

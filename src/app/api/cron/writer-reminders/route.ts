@@ -41,7 +41,13 @@ export async function GET(request: Request) {
     
     await Promise.all(batch.map(async (w) => {
       processed++;
-      const settings = w.writer_productivity_settings;
+      // Supabase types a joined relation as an array; with a unique writer_id it
+      // arrives as a single object. Accept both shapes.
+      const rawSettings = w.writer_productivity_settings as unknown;
+      const settings = (Array.isArray(rawSettings) ? rawSettings[0] : rawSettings) as
+        | { weekly_target: number; preferred_days: string[]; reminder_time: string; timezone: string | null; last_reminder_sent_at: string | null }
+        | null
+        | undefined;
       
       // Writer Eligibility
       if (!settings || !Array.isArray(settings.preferred_days) || settings.preferred_days.length === 0 || !settings.reminder_time) {
@@ -150,7 +156,7 @@ export async function GET(request: Request) {
         });
 
         if (emailRes && emailRes.success === false) {
-           throw new Error(emailRes.error?.message || 'Email API failure');
+           throw new Error((emailRes.error as { message?: string } | undefined)?.message || 'Email API failure');
         }
 
         // 6. Commit Successful Send

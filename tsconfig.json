@@ -30,5 +30,14 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "check_schema.ts",
+    "email_snippet.ts",
+    "test-action.ts",
+    "test_db.ts",
+    "test_tables.ts",
+    "test_types.ts",
+    "test_views.ts"
+  ]
 }

@@ -19,4 +19,14 @@ export function createServiceClient() {
   });
 }
 
+/**
+ * Service client for code paths that cannot work without the database.
+ * Throws a clear error instead of failing later on a null client.
+ */
+export function requireServiceClient() {
+  const client = createServiceClient();
+  if (!client) throw new Error('Database is not configured (missing Supabase environment variables).');
+  return client;
+}
+
 export const supabaseAdmin = createServiceClient()!;

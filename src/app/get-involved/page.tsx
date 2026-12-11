@@ -10,7 +10,7 @@ import { Books as IconBooks, Briefcase as IconBriefcase, Building as IconBuildin
 export const metadata: Metadata = {
   title: 'Get Involved | Volunteer, Partner & Sponsor',
   description:
-    'Partner with Elitech Hub, Africa\'s fastest-growing cybersecurity training platform. Volunteer as a mentor, sponsor a cohort, or collaborate to secure Nigeria\'s digital future.',
+    'Volunteer as a mentor, sponsor a cohort or partner with Elitech Hub to train more cybersecurity professionals in Nigeria. See how you can help.',
   keywords: [
     'volunteer Elitech Hub Nigeria',
     'cybersecurity mentorship Nigeria',

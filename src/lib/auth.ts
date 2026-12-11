@@ -42,6 +42,8 @@ export function signToken(payload: {
   userId: string;
   email: string;
   tokenVersion?: number;
+  /** Informational only: authorization always re-reads the role from the DB. */
+  role?: string;
 }): string {
   return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 }
@@ -160,6 +162,16 @@ export function requireAdmin(
     return { error: 'Admin access required', status: 403 };
   }
   return null;
+}
+
+/** Authenticate the request and require the admin role in one step. */
+export async function requireAdminRequest(
+  request: Request
+): Promise<{ user: AuthUser } | { error: string; status: number }> {
+  const auth = await requireAuth(request);
+  if ('error' in auth) return auth;
+  const denied = requireAdmin(auth.user);
+  return denied ?? auth;
 }
 
 /** Check paid access — call after requireAuth */

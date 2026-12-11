@@ -5,22 +5,19 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./page.module.css";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
-import MagneticButton from "@/components/MagneticButton";
 import TestimonialsMarquee from "@/components/TestimonialsMarquee";
 import FAQAccordion from "@/components/FAQAccordion";
 import NewsletterForm from "@/components/NewsletterForm";
 import SmoothScroll from "@/components/SmoothScroll";
 import ParallaxWrapper from "@/components/ParallaxWrapper";
-import ScrollRevealText from "@/components/ScrollRevealText";
 import PriceDisplay from "@/components/PriceDisplay";
 import Footer from "@/components/Footer";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
-import { motion } from "framer-motion";
 import { 
   ShieldAlert, Terminal, Lock, ChevronRight, CheckCircle2, 
   BrainCircuit, Database, Network, Building2, Send, Zap,
-  ArrowDown, Star, QrCode, Award, Flame, User, Eye, Newspaper,
+  Star, QrCode, Award, Flame, User, Eye, Newspaper,
   FileText, Globe, Key, Calendar
 } from '@/components/icons';
 import { Flame as IconFlame, Star as IconStar } from '@/components/icons';
@@ -143,10 +140,10 @@ export default function Home() {
             </div>
 
             <h1 className={styles.heroTitle} style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', lineHeight: 1.2, maxWidth: '1000px', margin: '0 auto 1.5rem' }}>
-              Elite Cybersecurity Training & <span className="text-gradient-primary">Enterprise Digital Solutions.</span>
+              Practical cybersecurity training for Nigerians starting or growing a security career
             </h1>
             <p className={styles.heroSubtitle}>
-              We train individuals to become highly skilled cybersecurity professionals, and we partner with businesses to build secure, AI-driven, and future-ready digital solutions worldwide.
+              Live, instructor-led programmes with hands-on labs and internship experience. We also help Nigerian businesses test and secure their systems.
             </p>
           </AnimateOnScroll>
 
@@ -167,28 +164,15 @@ export default function Home() {
             </div>
 
             <div className={styles.heroActions}>
-              <MagneticButton strength={30}>
-                <Link href="#programs" className="premium-button">
-                  Start Your Journey <ChevronRight size={16} />
-                </Link>
-              </MagneticButton>
-              <Link href="/programs" className="premium-button-outline">
-                View All Programs
+              <Link href="/programs" className="premium-button">
+                See the programmes <ChevronRight size={16} />
               </Link>
               <Link href="/consultation" className="premium-button-outline">
-                Book Consultation
+                Book a consultation
               </Link>
             </div>
           </AnimateOnScroll>
 
-          {/* Scroll indicator */}
-          <motion.div
-            style={{ marginTop: '4rem', display: 'flex', justifyContent: 'center' }}
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          >
-            <ArrowDown size={20} style={{ color: 'rgba(255,255,255,0.2)' }} />
-          </motion.div>
         </div>
         </div>
       </div>
@@ -367,10 +351,7 @@ export default function Home() {
         <AnimateOnScroll direction="fade">
           <div className={styles.sectionHeader}>
             <p className={styles.sectionLabel}>Research & Development</p>
-            <ScrollRevealText 
-              text="Where Learning Meets Innovation" 
-              className={styles.sectionTitle} 
-            />
+            <h2 className={styles.sectionTitle}>What we research</h2>
           </div>
         </AnimateOnScroll>
 
@@ -431,9 +412,9 @@ export default function Home() {
         <AnimateOnScroll direction="fade">
           <div className={styles.sectionHeader}>
             <p className={styles.sectionLabel}>Student Work</p>
-            <h2 className={styles.sectionTitle}>Real Skills. Real Projects. <span className="text-gradient-primary">Real Results.</span></h2>
+            <h2 className={styles.sectionTitle}>Projects our students have built</h2>
             <p className={styles.sectionBody}>
-              In just 4 weeks, our students go from IT professionals to builders. Roy built a fully functioning cybersecurity dashboard with AI-powered threat detection — under live mentorship from our founder.
+              In just 4 weeks, our students go from IT professionals to builders. Roy built a fully functioning cybersecurity dashboard with AI-powered threat detection, under live mentorship from our founder.
             </p>
           </div>
         </AnimateOnScroll>
@@ -473,7 +454,7 @@ export default function Home() {
         <AnimateOnScroll direction="fade">
           <div className={styles.sectionHeader}>
             <p className={styles.sectionLabel} style={{ color: 'var(--color-success)', fontFamily: 'var(--font-mono)' }}>[AUTH] VERIFIABLE CREDENTIALS</p>
-            <h2 className={styles.sectionTitle}>Prove Your Skills with <span className="text-gradient-primary">Terminal-Grade</span> Certification</h2>
+            <h2 className={styles.sectionTitle}>Certificates employers can verify online</h2>
             <p className={styles.sectionBody}>
               Upon completion of our professional programs, you earn a unique, cryptographically-verifiable certificate. Scan the QR code or use the unique ID to instantly prove your credentials to employers globally.
             </p>
@@ -579,52 +560,52 @@ export default function Home() {
       </section>
 
       {/* ─── COMMUNITY / TELEGRAM BANNER ────────────────────────── */}
-      <section className={styles.section} style={{ background: 'linear-gradient(135deg, var(--color-bg-main) 0%, #0e1e38 40%, var(--color-bg-main) 100%)' }}>
+      <section className={styles.section} style={{ background: 'var(--color-bg-panel)' }}>
         <AnimateOnScroll direction="up">
           <div className="container" style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.2)', padding: '0.5rem 1.25rem', borderRadius: '2rem' }}>
-                <Send size={14} color="#38bdf8" />
-                <span style={{ color: '#38bdf8', fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Free Community</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(34, 158, 217, 0.1)', border: '1px solid rgba(34, 158, 217, 0.25)', padding: '0.5rem 1.25rem', borderRadius: '2rem' }}>
+                <Send size={14} color="#229ED9" />
+                <span style={{ color: '#229ED9', fontSize: '0.85rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Free Community</span>
               </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '2.5rem', alignItems: 'center' }}>
               <div>
                 <h2 className={styles.sectionTitle} style={{ marginBottom: '1.25rem', textAlign: 'left' }}>
-                  Don't Just Learn Cybersecurity — <span className="text-gradient-secondary">Live It Daily</span>
+                  Daily cybersecurity news, free on Telegram
                 </h2>
                 <p style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--color-text-secondary)', marginBottom: '2rem' }}>
-                  Our <strong>Cyber Pulse Telegram channel</strong> delivers the cybersecurity intelligence that most people pay for — for <strong style={{ color: '#38bdf8' }}>absolutely free</strong>. Wake up every morning to breaking threat alerts, trending CVE breakdowns, scholarships, and stories that make complex security topics actually fun to read.
+                  Our <strong>Cyber Pulse</strong> Telegram channel posts the security news worth knowing each day: new vulnerabilities explained in plain English, scholarships, job openings and beginner-friendly stories.
                 </p>
 
                 <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 2rem 0' }}>
                   <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1rem', color: 'var(--color-text-secondary)' }}>
-                    <Zap size={16} color="#f59e0b" style={{ marginTop: '4px' }} />
-                    <span><strong style={{ color: 'white' }}>Daily threat intel & CVE alerts</strong> — know what's happening before your colleagues do</span>
+                    <Zap size={16} color="#229ED9" style={{ marginTop: '4px' }} />
+                    <span><strong style={{ color: 'white' }}>Daily threat intel & CVE alerts</strong>: know what's happening before your colleagues do</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1rem', color: 'var(--color-text-secondary)' }}>
-                    <Award size={16} color="#10b981" style={{ marginTop: '4px' }} />
-                    <span><strong style={{ color: 'white' }}>Scholarship & job opportunities</strong> — exclusive posts you won't find anywhere else</span>
+                    <Award size={16} color="#229ED9" style={{ marginTop: '4px' }} />
+                    <span><strong style={{ color: 'white' }}>Scholarship & job opportunities</strong>: shared as soon as we find them</span>
                   </li>
                   <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1rem', color: 'var(--color-text-secondary)' }}>
-                    <FileText size={16} color="#a855f7" style={{ marginTop: '4px' }} />
-                    <span><strong style={{ color: 'white' }}>Beginner-friendly cyber stories</strong> — learn hacking concepts without the jargon</span>
+                    <FileText size={16} color="#229ED9" style={{ marginTop: '4px' }} />
+                    <span><strong style={{ color: 'white' }}>Beginner-friendly cyber stories</strong>: hacking concepts without the jargon</span>
                   </li>
                 </ul>
 
-                <a href="https://t.me/Elitechub" target="_blank" rel="noopener noreferrer" className="premium-button" style={{ background: 'linear-gradient(135deg, #0284c7, #38bdf8)' }}>
-                  <Send size={16} /> Join Cyber Pulse — It's Free
+                <a href="https://t.me/Elitechub" target="_blank" rel="noopener noreferrer" className="premium-button" style={{ background: '#229ED9' }}>
+                  <Send size={16} /> Join Cyber Pulse on Telegram
                 </a>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', marginTop: '1rem' }}>
-                  <Lock size={12} style={{ marginRight: '0.25rem', display: 'inline' }} /> No spam. Pure cybersecurity value. Leave anytime.
+                  <Lock size={12} style={{ marginRight: '0.25rem', display: 'inline' }} /> Free. No spam. Leave anytime.
                 </p>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 <div className="glass-panel" style={{ padding: '2rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-                    <div style={{ width: '48px', height: '48px', background: 'linear-gradient(135deg, #0284c7, #38bdf8)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: '48px', height: '48px', background: '#229ED9', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                       <Send size={24} color="white" />
                     </div>
                     <div>
@@ -632,29 +613,14 @@ export default function Home() {
                       <div style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>by Elitech Hub</div>
                     </div>
                   </div>
-                  <div style={{ background: 'rgba(56, 189, 248, 0.1)', borderRadius: '0.75rem', padding: '1rem 1.25rem', marginBottom: '1rem', borderLeft: '3px solid #38bdf8' }}>
-                    <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6, margin: 0, fontStyle: 'italic' }}>
-                      "BREAKING: Critical RCE vulnerability discovered in widely-used enterprise VPN software. CVSS 9.8. Patch immediately..."
+                  <div style={{ background: 'rgba(34, 158, 217, 0.1)', borderRadius: '0.75rem', padding: '1rem 1.25rem', marginBottom: '1rem', borderLeft: '3px solid #229ED9' }}>
+                    <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.85rem', lineHeight: 1.6, margin: 0 }}>
+                      A typical post: a newly disclosed vulnerability, who it affects, and the one thing you should do about it today.
                     </p>
                   </div>
                   <div style={{ display: 'flex', gap: '1.5rem', color: 'var(--color-text-muted)', fontSize: '0.8rem' }}>
-                    <span><Newspaper size={14} color="#38bdf8" style={{ marginRight: '0.3rem', display: 'inline' }} /> Daily Posts</span>
-                    <span><User size={14} color="#38bdf8" style={{ marginRight: '0.3rem', display: 'inline' }} /> Growing Community</span>
-                  </div>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
-                  <div className="glass-panel" style={{ padding: '1.25rem', textAlign: 'center' }}>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#38bdf8' }}>24/7</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.25rem' }}>Threat Alerts</div>
-                  </div>
-                  <div className="glass-panel" style={{ padding: '1.25rem', textAlign: 'center' }}>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#10b981' }}>100%</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.25rem' }}>Free Access</div>
-                  </div>
-                  <div className="glass-panel" style={{ padding: '1.25rem', textAlign: 'center' }}>
-                    <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f59e0b' }}>Daily</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '0.25rem' }}>Fresh Content</div>
+                    <span><Newspaper size={14} color="#229ED9" style={{ marginRight: '0.3rem', display: 'inline' }} /> Daily Posts</span>
+                    <span><User size={14} color="#229ED9" style={{ marginRight: '0.3rem', display: 'inline' }} /> Growing Community</span>
                   </div>
                 </div>
               </div>

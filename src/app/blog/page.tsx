@@ -12,9 +12,9 @@ import { HubCard } from "@/components/HubCard";
 export const revalidate = 60; // Revalidate every 60 seconds
 
 export const metadata: Metadata = {
-  title: 'Cybersecurity Blog Nigeria | Career Guides, Tutorials & Threat Intel',
+  title: 'Cybersecurity Blog: Careers, Guides & Tutorials',
   description:
-    'Expert Insights on AI, Cybersecurity, Technology, Digital Business and Innovation.',
+    'Practical cybersecurity guides from Nigeria: career advice, laptop buying guides, beginner tutorials and threat news, written by working practitioners.',
   keywords: [
     'cybersecurity blog',
     'ethical hacking tutorials',

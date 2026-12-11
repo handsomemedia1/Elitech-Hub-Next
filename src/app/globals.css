@@ -123,10 +123,10 @@ a {
   color: #fff;
   font-weight: 700;
   padding: 0.8rem 2rem;
-  border-radius: 50px;
+  border-radius: 8px;
   font-size: 1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(195, 21, 28, 0.3);
+  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: none;
   text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.1);
   position: relative;
@@ -134,8 +134,7 @@ a {
 }
 
 .premium-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(195, 21, 28, 0.5);
+  transform: translateY(-1px);
   background: #a31116;
 }
 
@@ -180,8 +179,8 @@ a {
 .premium-button-outline {
   background: transparent;
   color: var(--color-text-primary);
-  padding: 0.6rem 1.4rem;
-  border-radius: 6px;
+  padding: 0.8rem 1.6rem;
+  border-radius: 8px;
   font-weight: 600;
   border: 1px solid var(--color-border-light);
   cursor: pointer;
@@ -189,7 +188,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
 }
 
 .premium-button-outline:hover {

@@ -7,8 +7,8 @@ import { Terminal, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Code, Zap, 
 import { PricingTiers } from '@/components/PricingTiers';
 
 export const metadata = {
-  title: 'Custom Script Development for Organisations Nigeria | Python, PowerShell',
-  description: 'Elitech Hub writes bespoke Python, PowerShell, and Bash scripts for Nigerian organisations. Security automation, data pipelines, DevOps scripts, and custom tooling. Fast delivery, clean code.',
+  title: 'Custom Python & PowerShell Scripts',
+  description: 'Bespoke Python, PowerShell and Bash scripts for Nigerian organisations: security automation, data pipelines, DevOps tooling. Fast delivery, clean code.',
   keywords: [
     'custom script development',
     'Python scripting',

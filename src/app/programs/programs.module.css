@@ -1069,3 +1069,46 @@
     min-width: 700px;
   }
 }
+
+.whatsappInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #25d366;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.applyError {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  color: #fecaca;
+  font-size: 0.95rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 10px;
+}
+
+.applySuccess {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  color: #10b981;
+  text-align: center;
+}
+
+.applySuccess h3 {
+  margin: 0;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.applySuccess p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}

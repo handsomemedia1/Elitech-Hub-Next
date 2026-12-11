@@ -1,6 +1,6 @@
 'use server';
 
-import { createServiceClient } from '@/lib/supabase-server';
+import { requireServiceClient } from '@/lib/supabase-server';
 import { getServerWriter } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 
@@ -8,7 +8,7 @@ export async function getProductivitySettingsAction() {
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { data, error } = await supabase
     .from('writer_productivity_settings')
     .select('*')
@@ -26,7 +26,7 @@ export async function saveProductivitySettingsAction(settings: { weekly_target: 
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { error } = await supabase
     .from('writer_productivity_settings')
     .upsert({
@@ -50,7 +50,7 @@ export async function getWeeklyActivityAction() {
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   
   // Get timezone
   const { data: settings } = await supabase.from('writer_productivity_settings').select('timezone').eq('writer_id', writer.id).single();

@@ -157,7 +157,7 @@ export async function initializePaystackTransaction(
     throw new PaystackGatewayError(rawMessage, response.status, category, code);
   }
 
-  return data as PaystackInitializeResponse;
+  return data as unknown as PaystackInitializeResponse;
 }
 
 /**
@@ -221,7 +221,7 @@ export async function verifyPaystackTransaction(
     );
   }
 
-  return data as PaystackVerifyResponse;
+  return data as unknown as PaystackVerifyResponse;
 }
 
 /**

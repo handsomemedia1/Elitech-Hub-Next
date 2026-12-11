@@ -1,6 +1,6 @@
 'use server';
 
-import { createServiceClient } from '@/lib/supabase-server';
+import { requireServiceClient } from '@/lib/supabase-server';
 import { getServerWriter } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 
@@ -8,7 +8,7 @@ export async function getClustersAction() {
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { data, error } = await supabase
     .from('content_clusters')
     .select(`
@@ -29,7 +29,7 @@ export async function getClusterAction(id: string) {
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { data, error } = await supabase
     .from('content_clusters')
     .select(`
@@ -48,7 +48,7 @@ export async function createClusterAction(name: string, description: string) {
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   const { error } = await supabase
     .from('content_clusters')
     .insert({
@@ -67,7 +67,7 @@ export async function addClusterArticleAction(clusterId: string, title: string, 
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   
   // Verify ownership
   const { data: cluster } = await supabase.from('content_clusters').select('id').eq('id', clusterId).eq('writer_id', writer.id).single();
@@ -94,7 +94,7 @@ export async function updateClusterArticleStatusAction(articleId: string, cluste
   const writer = await getServerWriter();
   if (!writer) return { error: 'Unauthorized' };
 
-  const supabase = createServiceClient();
+  const supabase = requireServiceClient();
   
   // Verify ownership via cluster
   const { data: cluster } = await supabase.from('content_clusters').select('id').eq('id', clusterId).eq('writer_id', writer.id).single();

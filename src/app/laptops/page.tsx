@@ -10,7 +10,7 @@ import { Brain as IconBrain, Laptop as IconLaptop, Settings as IconSettings } fr
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Best Laptops for Cybersecurity & Programming in Nigeria',
+  title: 'Best Laptops for Cybersecurity in Nigeria',
   description: 'Find the right laptop for cybersecurity, programming, and technology. Brand new and UK-used laptops optimized for performance and actual use cases.',
   openGraph: {
     title: 'Best Laptops for Cybersecurity | Elitech Hub Nigeria',

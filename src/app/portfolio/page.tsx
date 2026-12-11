@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ExternalLink, Lock } from '@/components/icons';
 
 export const metadata = {
-  title: 'Portfolio: Websites, AI Chatbots & Security Projects',
+  title: 'Portfolio: Websites, AI & Security Projects',
   description:
     'Custom websites, AI chatbots and cybersecurity projects built by Elitech Hub for businesses in Nigeria and abroad. See the work and the results.',
   keywords: [

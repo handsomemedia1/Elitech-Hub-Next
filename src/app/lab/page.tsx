@@ -12,9 +12,9 @@ import {
 import CountUp from '@/components/CountUp';
 
 export const metadata = {
-  title: 'Cybersecurity R&D Lab | Threat Intelligence & Tactical Operations',
+  title: 'Cybersecurity R&D Lab',
   description:
-    'Explore the Elitech Hub Cybersecurity Lab. We conduct active research and development in detection engineering, threat analysis, defensive infrastructure, and secure development for Nigerian businesses.',
+    'Research from the Elitech Hub lab: detection engineering, threat analysis, defensive infrastructure and secure development work for Nigerian businesses.',
   keywords: [
     'cybersecurity lab Nigeria',
     'threat intelligence Nigeria',

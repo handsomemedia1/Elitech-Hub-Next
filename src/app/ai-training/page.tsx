@@ -12,9 +12,9 @@ import {
 } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'AI Powered Cybersecurity Training Nigeria | 6-Week Online Bootcamp',
+  title: 'AI-Powered Cybersecurity Course (6 Weeks)',
   description:
-    'Learn AI-powered cybersecurity in 6 weeks with Elitech Hub. Covers PowerShell, Python, Ubuntu, and AI Security Systems. 100% virtual, ₦100,000, starts June 2026. Join from anywhere in Nigeria.',
+    'Learn AI-powered cybersecurity online in 6 weeks: PowerShell, Python, Ubuntu and AI security systems. ₦100,000, fully virtual, open to learners across Nigeria.',
   keywords: [
     'AI cybersecurity training Nigeria',
     'AI powered cybersecurity course',

@@ -15,7 +15,7 @@ import {
 export const metadata = {
   title: 'Apply Now | Start Your Cybersecurity Career',
   description:
-    'Apply to Elitech Hub\'s cybersecurity bootcamp or 16-week professional program in Nigeria. 300+ trained. 100% internship rate. Weekend classes available. No experience required. Enroll today.',
+    "Apply to Elitech Hub's 6-week or 16-week cybersecurity program. Live classes, hands-on labs and internship experience. No prior IT experience needed.",
   keywords: [
     'apply cybersecurity bootcamp Nigeria',
     'enroll cybersecurity training Lagos',

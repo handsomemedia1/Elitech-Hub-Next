@@ -7,7 +7,7 @@ import { Bug as IconBug, Database as IconDatabase, Eye as IconEye, Lock as IconL
 
 export const metadata: Metadata = {
   title: 'Security & Trust | Verified Certifications',
-  description: 'Security and Trust at Elitech Hub - Responsible Disclosure Policy, Security Practices, Accessibility Statement, and our commitment to cybersecurity excellence in Nigeria.',
+  description: 'How Elitech Hub protects your data: our responsible disclosure policy, security practices, verified registrations and accessibility statement.',
   keywords: ['security policy Elitech Hub', 'responsible disclosure Nigeria', 'cybersecurity trust', 'Elitech Hub security practices', 'vulnerability reporting', 'WCAG accessibility Nigeria', 'data protection Elitech Hub'],
   openGraph: {
     title: 'Security & Trust | Elitech Hub',
