@@ -157,6 +157,36 @@ function splitForInlineCta(html: string): [string, string | null] {
     metaDescription:
       "The security tools a cybersecurity founder uses daily: Bitwarden, Proton VPN, Firefox, authenticator apps and passkeys. What each does, what's free.",
   },
+  "cybersecurity-salary-in-nigeria": {
+    seoTitle: "Cybersecurity Salary in Nigeria (2026): The Real Numbers",
+    metaDescription:
+      "Entry-level cybersecurity jobs in Nigeria can pay as little as ₦80k–₦150k a month. Real entry, mid and senior salaries, which sector pays best, and the remote gap.",
+  },
+  "best-cybersecurity-certifications-for-beginners": {
+    seoTitle: "Best Cybersecurity Certifications for Beginners (2026)",
+    metaDescription:
+      "Certifications didn't get me my jobs; projects and free learning did. Which beginner cybersecurity certifications are worth paying for, and what to do first.",
+  },
+  "how-to-land-a-remote-cybersecurity-job-from-nigeria": {
+    seoTitle: "How to Land a Remote Cybersecurity Job From Nigeria",
+    metaDescription:
+      "Remote cybersecurity roles can pay $750–$1,000 a month at entry level, in stable dollars. Where to find them, how to stand out from Nigeria, how to get paid, and scams to avoid.",
+  },
+  "soc-analyst-roadmap-for-beginners": {
+    seoTitle: "SOC Analyst Roadmap for Beginners (2026): Step by Step",
+    metaDescription:
+      "A step-by-step SOC analyst roadmap: the networking, Windows and log skills, SIEM tools like Splunk and Wazuh, free labs, certifications and how to land a first SOC role.",
+  },
+  "entry-level-cybersecurity-interview-questions": {
+    seoTitle: "20 Entry-Level Cybersecurity Interview Questions + Answers",
+    metaDescription:
+      "20 entry-level cybersecurity interview questions with sample answers, from the CIA triad to \"investigate this alert\", plus the mistakes that quietly cost candidates the job.",
+  },
+  "tryhackme-vs-hack-the-box-for-beginners": {
+    seoTitle: "TryHackMe vs Hack The Box: Which Should Beginners Start With?",
+    metaDescription:
+      "TryHackMe holds your hand; Hack The Box makes you think. How they differ, free vs paid, which suits SOC or pentesting, and the order I'd use them in.",
+  },
 };
 
 export async function generateMetadata({
