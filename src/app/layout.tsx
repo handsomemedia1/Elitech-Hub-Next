@@ -267,6 +267,8 @@ export default function RootLayout({
               '@id': 'https://www.elitechub.com/#website',
               url: 'https://www.elitechub.com',
               name: 'Elitech Hub',
+              // Common misspellings people search for (Search Console, Dec 2026).
+              alternateName: ['Elite Tech Hub', 'EliteTech Hub', 'Elitech'],
               description:
                 "Nigeria's Leading AI, Cybersecurity, Research & Digital Innovation Hub for Businesses and Professionals.",
               publisher: {

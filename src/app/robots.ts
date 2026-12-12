@@ -25,6 +25,8 @@ const PRIVATE_PATHS = [
   '/before-cybersecurity/results',
   '/testimonials/collect/',
   '/certificate/',
+  // Outbound product/affiliate hops (see src/data/goLinks.ts).
+  '/go/',
 ];
 
 const PUBLIC_ALLOW = ['/', '/research/', '/lab/', '/authors/', '/writers/', '/api/research/download'];
