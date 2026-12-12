@@ -117,6 +117,16 @@ function splitForInlineCta(html: string): [string, string | null] {
     metaDescription:
       "I used about 120GB a month and spent ₦40,000+ on MTN and Airtel bundles, then moved to unlimited MTN FlyX for ₦30,000. How to cut data costs while learning.",
   },
+  "detty-december-scams": {
+    seoTitle: "Detty December Scams: 9 to Watch Out For This Season",
+    metaDescription:
+      "Fake concert tickets, fake shortlets, POS tricks and AI giveaways: the 9 Detty December scams to watch for in Nigeria, and how to enjoy the season safely.",
+  },
+  "fake-online-stores": {
+    seoTitle: "How to Spot a Fake Online Store in 30 Seconds",
+    metaDescription:
+      "Fake online stores copy real brands and vanish with your money. 8 quick checks (website age, payment method, photos, reviews) before you pay.",
+  },
 };
 
 export async function generateMetadata({
