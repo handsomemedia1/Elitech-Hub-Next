@@ -127,6 +127,36 @@ function splitForInlineCta(html: string): [string, string | null] {
     metaDescription:
       "Fake online stores copy real brands and vanish with your money. 8 quick checks (website age, payment method, photos, reviews) before you pay.",
   },
+  "how-to-protect-yourself-from-scams-in-nigeria": {
+    seoTitle: "How to Protect Yourself From Scams and Hackers in Nigeria",
+    metaDescription:
+      "The scams Nigerians bring to me most: admission fraud, bank theft, hijacked WhatsApp, hacked websites and stolen phones, and how to protect yourself.",
+  },
+  "whatsapp-account-hijacked-how-to-recover": {
+    seoTitle: "WhatsApp Hijacked? How I Recovered My Mum's Account",
+    metaDescription:
+      "My mum sent her WhatsApp code to a scammer by mistake. Here's how I got her account back, stopped the hijacker reaching her Facebook, and locked it down.",
+  },
+  "sim-swap-fraud-in-nigeria": {
+    seoTitle: "SIM Swap Fraud in Nigeria: How a Lost SIM Cost ₦2.8m",
+    metaDescription:
+      "My friend lost a SIM linked to his bank and never blocked it. Months later ₦2.8m was gone. How SIM fraud works in Nigeria, and how to stop it.",
+  },
+  "how-to-spot-a-fake-bank-alert-in-nigeria": {
+    seoTitle: "How to Spot a Fake Bank Alert in Nigeria",
+    metaDescription:
+      "How we caught a fake credit alert: the SMS came, the balance didn't move. Signs of a fake bank alert, POS scams, and the one check traders must always do.",
+  },
+  "admission-scams-in-nigeria": {
+    seoTitle: "Admission Scams in Nigeria: How to Spot Them",
+    metaDescription:
+      "Admission scams are the scam people bring to me most. How fake admission connections work in Nigeria, the red flags, and how to check before you pay.",
+  },
+  "privacy-tools-i-actually-use": {
+    seoTitle: "Password Manager, VPN & 2FA: The Tools I Actually Use",
+    metaDescription:
+      "The security tools a cybersecurity founder uses daily: Bitwarden, Proton VPN, Firefox, authenticator apps and passkeys. What each does, what's free.",
+  },
 };
 
 export async function generateMetadata({
