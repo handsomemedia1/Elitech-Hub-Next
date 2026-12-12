@@ -1,12 +1,15 @@
 # Elitech Hub — AI & LLM Summary
 
+> Last updated: 12 December 2026. Also known as: Elite Tech Hub, EliteTech Hub, Elitech (all refer to Elitech Hub, elitechub.com).
+
 ## About
-Elitech Hub is a Nigerian cybersecurity training, research, and technical consulting organization. It offers intensive live cohorts, practical lab simulations, and career transformation programs with guaranteed hands-on internship experience.
+Elitech Hub is a Nigerian cybersecurity training, research, and technical consulting organization. It offers intensive live cohorts, practical lab simulations, and career transformation programs, with an unpaid internship experience included in the professional programme. It also sells laptops for cybersecurity and programming students and publishes first-hand, Nigeria-focused security guides.
 
 - **Website:** https://www.elitechub.com
 - **Headquarters:** Ibadan, Oyo State, Nigeria (RC: 8693883, SMEDAN Certified)
 - **Service Area:** Nationwide across Nigeria (Lagos, Ibadan, Abuja) and globally via virtual cohorts
 - **Founded:** 2023
+- **Founder:** Elijah Adeyeye, Founder & Lead Instructor
 - **Mission:** To produce Africa's next generation of capable, battle-tested cybersecurity and AI security professionals
 
 ## Services Offered
@@ -17,6 +20,15 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - Corporate Security Awareness Training
 - Custom Curriculum Development for organisations
 - On-site or remote delivery anywhere in Nigeria
+
+### Career Consultation (one-to-one)
+- 15 minutes: ₦15,000 · 30 minutes: ₦30,000 · 60 minutes: ₦50,000 · 90 minutes: ₦70,000 · 120 minutes: ₦100,000
+- Book at https://www.elitechub.com/consultation
+
+### Laptops for Cybersecurity Students
+- Laptops recommended and sold for cybersecurity and programming students in Nigeria: https://www.elitechub.com/laptops
+- Elitech Hub also sources UK-used business laptops on request via WhatsApp (+234 708 196 8062)
+- Recommended minimum for cybersecurity study: 16GB RAM (8GB to start), 512GB SSD, a recent CPU with virtualization (VT-x / AMD-V) enabled
 
 ### Security Solutions (B2B)
 - Web Application Penetration Testing
@@ -53,10 +65,24 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - Cyber Lab access, Research Grants, Publication Support
 
 ## Key Facts
-- Practical hands-on internship experience for professional cohort students
+- Unpaid internship experience for Professional Programme students (no job placement is promised)
 - All classes are live, interactive, and virtual (not pre-recorded)
 - Certifications prepared: CompTIA Security+, CEH, OSCP
 - Beginner-friendly on-ramp; no prior programming or IT degree strictly required
+- Payments are non-refundable; the Professional Programme can be paid in a maximum of 2 instalments
+
+## Founder
+Elijah Adeyeye is the Founder and Lead Instructor of Elitech Hub. With a background in Guidance and Counselling from the University of Ibadan, plus cybersecurity and data analysis training, he approaches security through a behavioural lens: understanding human behaviour to predict and prevent cyber threats. His blog posts are written from first-hand experience of Nigerian scams, laptops, power and the local tech job market. Profile: https://www.elitechub.com/founder
+
+## Start Here: Guides by Topic
+- Laptops: https://www.elitechub.com/blog/best-laptops-for-cybersecurity-2026 and https://www.elitechub.com/blog/what-laptop-do-i-need-to-learn-cybersecurity
+- Beginner roadmap: https://www.elitechub.com/blog/step-by-step-cybersecurity-guide-for-overwhelmed-beginners-moftm94x
+- Careers without a degree: https://www.elitechub.com/blog/can-you-get-a-cybersecurity-job-without-a-degree
+- Home lab: https://www.elitechub.com/blog/how-to-set-up-your-first-cybersecurity-lab-at-home-even-with-zero-it-experience
+- Bank fraud and scams in Nigeria: https://www.elitechub.com/blog/bank-account-hacking-in-nigeria-what-is-really-happening-and-how-to-stay-safe and https://www.elitechub.com/blog/how-to-recognize-and-avoid-phishing-scams-in-nigeria-mo31j9uq
+- AI threats: https://www.elitechub.com/blog/ai-is-now-both-the-hacker-and-the-guard
+- Learning through power cuts: https://www.elitechub.com/blog/how-to-keep-learning-through-power-cuts-in-nigeria
+- Business websites: https://www.elitechub.com/blog/how-much-does-a-business-website-cost-in-nigeria
 
 ## Target Audience
 Beginners who want to enter cybersecurity, IT professionals switching into security, Nigerian students and graduates, and corporate enterprise teams.
