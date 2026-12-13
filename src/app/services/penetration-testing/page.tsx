@@ -180,6 +180,11 @@ export default function PenetrationTestingPage() {
           <AnimateOnScroll direction="up">
             <h2 className={styles.sectionTitle}>Penetration Testing Pricing</h2>
             <p className={styles.sectionSubtitle}>Clear deliverables. Maintainable code. Predictable costs.</p>
+            <p style={{ textAlign: 'center', marginTop: '-1rem', marginBottom: '2rem', fontSize: '0.95rem' }}>
+              <Link href="/blog/penetration-testing-cost-in-nigeria" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
+                See what a pentest costs in Nigeria and what you get →
+              </Link>
+            </p>
             <PricingTiers tiers={[
               {
                 id: "pentest-basic",

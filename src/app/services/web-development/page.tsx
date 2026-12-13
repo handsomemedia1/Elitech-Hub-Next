@@ -300,7 +300,10 @@ export default function WebDevelopmentPage() {
           <AnimateOnScroll direction="fade">
             <h2 className={styles.sectionTitle}>Why Security-First?</h2>
             <p className={styles.securityIntro}>
-              Our cybersecurity background means security is built into your digital infrastructure from day 1, not bolted on as an afterthought.
+              Our cybersecurity background means security is built into your digital infrastructure from day 1, not bolted on as an afterthought.{' '}
+              <Link href="/blog/how-to-secure-your-business-website" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
+                Read how to secure your business website (even if AI built it) →
+              </Link>
             </p>
             <div className={styles.securityPoints}>
               <div className={styles.securityPoint}>

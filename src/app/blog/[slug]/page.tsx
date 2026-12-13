@@ -232,6 +232,37 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "Build a free home SOC lab with Wazuh, a Windows VM with Sysmon and Kali. Detect a brute-force attack, investigate it, and write it up for your portfolio.",
   },
+  // Cluster D: Small Business Cybersecurity in Nigeria
+  "cybersecurity-checklist-for-small-businesses-in-nigeria": {
+    seoTitle: "Cybersecurity Checklist for Small Businesses in Nigeria",
+    metaDescription:
+      "A cybersecurity checklist for Nigerian SMEs: databases, backups, passwords, website, staff, email and NDPA. 15 fixes, most cheap or free.",
+  },
+  "ndpa-compliance-guide-for-small-businesses": {
+    seoTitle: "NDPA Compliance for Small Businesses: Plain-English Guide",
+    metaDescription:
+      "The Nigeria Data Protection Act (NDPA) in plain English for small businesses: who it covers, what to do, 72-hour breach reporting and fines.",
+  },
+  "penetration-testing-cost-in-nigeria": {
+    seoTitle: "Penetration Testing Cost in Nigeria (2026 Prices)",
+    metaDescription:
+      "What a penetration test costs in Nigeria in 2026, from ₦300,000: what changes the price, scan vs real pentest, timelines and the report.",
+  },
+  "business-email-compromise-in-nigeria": {
+    seoTitle: "Business Email Compromise in Nigeria: How to Stop It",
+    metaDescription:
+      "How business email compromise works in Nigeria (fake invoices, changed account numbers, CEO fraud) and the simple rules that stop it.",
+  },
+  "how-to-secure-your-business-website": {
+    seoTitle: "How to Secure Your Business Website (Even If AI Built It)",
+    metaDescription:
+      "Most business websites I check have no security headers, no access control and exposed databases. How to fix yours, even if AI built it.",
+  },
+  "staff-cybersecurity-awareness-training": {
+    seoTitle: "Staff Cybersecurity Awareness Training for Businesses",
+    metaDescription:
+      "What staff security awareness training should cover for Nigerian businesses: phishing, fake payments, USBs, passwords and data, and how to run it.",
+  },
 };
 
 export async function generateMetadata({
