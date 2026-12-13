@@ -12,6 +12,7 @@ import { sanitizeArticleHtml } from "@/lib/sanitize-article";
 import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { ArticleNextStep } from "./ArticleNextStep";
 import { WhatsAppArticleCTA, WhatsAppLink } from "@/components/WhatsApp";
+import { ChannelButtons, ChannelJoinBox } from "@/components/ChannelJoin";
 import { blogWhatsAppMessage } from "@/lib/whatsapp";
 import { ArrowLeft as IconArrowLeft, Clock as IconClock, Eye as IconEye, FacebookLogo as IconFacebookLogo, InstagramLogo as IconInstagramLogo, LinkedinLogo as IconLinkedinLogo, ThreadsLogo as IconThreadsLogo, TiktokLogo as IconTiktokLogo, WhatsappLogo as IconWhatsappLogo, XLogo as IconXLogo } from '@/components/icons';
 
@@ -30,6 +31,20 @@ function splitForInlineCta(html: string): [string, string | null] {
   for (const m of html.matchAll(/<h2[\s>]/gi)) {
     const i = m.index ?? -1;
     if (i < html.length * 0.2 || i > html.length * 0.6) continue;
+    if (best === -1 || Math.abs(i - target) < Math.abs(best - target)) best = i;
+  }
+  if (best === -1) return [html, null];
+  return [html.slice(0, best), html.slice(best)];
+}
+
+/** Splits the rest of the article at an H2 about halfway through it, for the channel join box. */
+function splitForChannelCta(html: string | null): [string | null, string | null] {
+  if (!html) return [html, null];
+  const target = html.length * 0.5;
+  let best = -1;
+  for (const m of html.matchAll(/<h2[\s>]/gi)) {
+    const i = m.index ?? -1;
+    if (i < html.length * 0.3 || i > html.length * 0.8) continue;
     if (best === -1 || Math.abs(i - target) < Math.abs(best - target)) best = i;
   }
   if (best === -1) return [html, null];
@@ -186,6 +201,36 @@ function splitForInlineCta(html: string): [string, string | null] {
     seoTitle: "TryHackMe vs Hack The Box: Which Should Beginners Start With?",
     metaDescription:
       "TryHackMe holds your hand; Hack The Box makes you think. How they differ, free vs paid, which suits SOC or pentesting, and the order I'd use them in.",
+  },
+  "cybersecurity-projects-for-beginners": {
+    seoTitle: "10 Cybersecurity Projects for Beginners (Hands-On Labs)",
+    metaDescription:
+      "10 hands-on cybersecurity projects for beginners, from PowerShell and Nmap to a Wazuh home SOC: what each teaches and how to show it off.",
+  },
+  "how-to-install-kali-linux-in-virtualbox": {
+    seoTitle: "How to Install Kali Linux in VirtualBox (2026 Guide)",
+    metaDescription:
+      "Install Kali Linux in VirtualBox on Windows the easy way with Kali's ready-made image. Settings, first steps, snapshots and common errors fixed.",
+  },
+  "powershell-for-cybersecurity-beginners": {
+    seoTitle: "PowerShell for Cybersecurity: 12 Beginner Commands",
+    metaDescription:
+      "12 read-only PowerShell commands for cybersecurity beginners: open ports, suspicious processes, startup items, failed logins and file hashes.",
+  },
+  "wireshark-for-beginners": {
+    seoTitle: "Wireshark for Beginners: Capture and Read Your First Packets",
+    metaDescription:
+      "A beginner's Wireshark guide: install it on Windows, capture traffic, use 10 essential filters, follow a TCP stream and see why HTTP logins are dangerous.",
+  },
+  "nmap-for-beginners": {
+    seoTitle: "Nmap for Beginners: Scan Your Home Network Legally",
+    metaDescription:
+      "A beginner's Nmap guide: what it does, how to scan legally, 8 essential commands, how to read the results, and what to do about open ports on your network.",
+  },
+  "build-a-home-soc-lab-with-wazuh": {
+    seoTitle: "Build a Free Home SOC Lab With Wazuh (Step by Step)",
+    metaDescription:
+      "Build a free home SOC lab with Wazuh, a Windows VM with Sysmon and Kali. Detect a brute-force attack, investigate it, and write it up for your portfolio.",
   },
 };
 
@@ -413,6 +458,7 @@ export default async function BlogPostPage({
   const cleanContent = sanitizeArticleHtml(post.content);
   const wordCount = post.word_count || countWords(cleanContent);
   const [contentFirstHalf, contentSecondHalf] = splitForInlineCta(cleanContent);
+  const [contentMiddle, contentEnd] = splitForChannelCta(contentSecondHalf);
   const whatsappMessage = blogWhatsAppMessage(post.title);
 
   const elitechHubOrg = {
@@ -644,10 +690,20 @@ export default async function BlogPostPage({
                   <WhatsAppArticleCTA message={whatsappMessage} source="blog_inline" />
                   <div
                     className={styles.richContent}
-                    dangerouslySetInnerHTML={{ __html: contentSecondHalf }}
+                    dangerouslySetInnerHTML={{ __html: contentMiddle ?? "" }}
                   />
+                  {contentEnd && (
+                    <>
+                      <ChannelJoinBox source="blog_inline" />
+                      <div
+                        className={styles.richContent}
+                        dangerouslySetInnerHTML={{ __html: contentEnd }}
+                      />
+                    </>
+                  )}
                 </>
               )}
+              {!contentEnd && <ChannelJoinBox source="blog_end" />}
             </>
           ) : (
             <p className={styles.articleLead}>{post.excerpt}</p>
@@ -712,11 +768,9 @@ export default async function BlogPostPage({
           <div className={styles.stickyWrapper}>
             <div className={styles.sidebarCard}>
               <Send className={styles.sidebarIcon} size={28} />
-              <h3 className={styles.sidebarTitle}>Join Our Community</h3>
-              <p className={styles.sidebarText}>Connect with thousands of cybersecurity enthusiasts and pros.</p>
-              <a href="https://t.me/elitechhub" target="_blank" rel="noopener noreferrer" className={styles.sidebarLink}>
-                Join Telegram →
-              </a>
+              <h3 className={styles.sidebarTitle}>Free Scam Alerts</h3>
+              <p className={styles.sidebarText}>New scams going round in Nigeria, quick security tips and our newest guides, free on our channel.</p>
+              <ChannelButtons source="blog_sidebar" />
             </div>
 
             {/* Conditionally render Web Dev or Cyber CTA based on category */}
