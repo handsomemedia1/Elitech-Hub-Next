@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { openCookieSettings } from "@/lib/consent";
 import styles from "./Footer.module.css";
-import { Bot as IconBot, Brain as IconBrain, Bug as IconBug, Building2 as IconBuilding2, Calendar as IconCalendar, Compass as IconCompass, FileText as IconFileText, FlaskConical as IconFlaskConical, Info as IconInfo, Laptop as IconLaptop, LinkedinLogo as IconLinkedinLogo, Mail as IconMail, MapPin as IconMapPin, Microscope as IconMicroscope, Newspaper as IconNewspaper, Phone as IconPhone, Question as IconQuestion, Rocket as IconRocket, Settings as IconSettings, Shield as IconShield, ShieldCheck as IconShieldCheck, Student as IconStudent, ThreadsLogo as IconThreadsLogo, WhatsappLogo as IconWhatsappLogo, YoutubeLogo as IconYoutubeLogo } from '@/components/icons';
+import { activeChannels, COMMUNITY, trackChannelClick } from "@/lib/community";
+import { Bot as IconBot, Brain as IconBrain, Bug as IconBug, Building2 as IconBuilding2, Calendar as IconCalendar, Compass as IconCompass, FileText as IconFileText, FlaskConical as IconFlaskConical, Info as IconInfo, Laptop as IconLaptop, LinkedinLogo as IconLinkedinLogo, Mail as IconMail, MapPin as IconMapPin, Microscope as IconMicroscope, Newspaper as IconNewspaper, Phone as IconPhone, Question as IconQuestion, Rocket as IconRocket, Settings as IconSettings, Shield as IconShield, ShieldCheck as IconShieldCheck, Student as IconStudent, TelegramLogo as IconTelegramLogo, ThreadsLogo as IconThreadsLogo, WhatsappLogo as IconWhatsappLogo, YoutubeLogo as IconYoutubeLogo } from '@/components/icons';
 
 export default function Footer() {
   return (
@@ -28,7 +29,25 @@ export default function Footer() {
             <a href="https://www.youtube.com/@elitechub" target="_blank" rel="noopener noreferrer" className={styles.social} aria-label="YouTube">
               <IconYoutubeLogo size={18} aria-hidden="true" />
             </a>
+            {activeChannels().map((c) => (
+              <a
+                key={c.key}
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.social}
+                aria-label={`${c.name} channel`}
+                onClick={() => trackChannelClick(c.key, "footer")}
+              >
+                {c.key === "whatsapp" ? <IconWhatsappLogo size={18} aria-hidden="true" /> : <IconTelegramLogo size={18} aria-hidden="true" />}
+              </a>
+            ))}
           </div>
+          <p style={{ marginTop: '0.75rem', fontSize: '0.85rem' }}>
+            <Link href={COMMUNITY.PAGE_PATH} style={{ color: 'var(--color-accent, #22c55e)', fontWeight: 600 }}>
+              Join our free scam-alert channel →
+            </Link>
+          </p>
           <div style={{ marginTop: '1.5rem' }}>
             <h5 style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Connect with Founder</h5>
             <div className={styles.footerSocials}>

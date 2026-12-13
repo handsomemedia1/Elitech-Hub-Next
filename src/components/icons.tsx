@@ -208,6 +208,8 @@ export const IdentificationBadge = duo(Ph.IdentificationBadge);
 export const Detective = duo(Ph.Detective);
 // Brand logos
 export const WhatsappLogo = duo(Ph.WhatsappLogo);
+export const TelegramLogo = duo(Ph.TelegramLogo);
+export const BellRinging = duo(Ph.BellRinging);
 export const XLogo = duo(Ph.XLogo);
 export const ThreadsLogo = duo(Ph.ThreadsLogo);
 export const LinkedinLogo = duo(Ph.LinkedinLogo);

@@ -5,6 +5,7 @@ import { FloatingChatbot } from "./FloatingWidgets";
 import LeadPopup from "./LeadPopup";
 import ResearchBanner from "./ResearchBanner";
 import { FloatingWhatsApp } from "./WhatsApp";
+import { ChannelBar } from "./ChannelJoin";
 
 /**
  * Renders public-facing floating widgets (WhatsApp, chatbot, lead popup)
@@ -25,6 +26,7 @@ export default function PublicWidgets() {
       <FloatingWhatsApp />
       <FloatingChatbot />
       <LeadPopup />
+      <ChannelBar />
       <ResearchBanner />
     </>
   );

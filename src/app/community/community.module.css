@@ -1,0 +1,134 @@
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8rem 1.5rem 4rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+  background: #facc15;
+  border-radius: 999px;
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.heroButtons {
+  justify-content: center;
+}
+
+.small {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.small a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.section {
+  margin-bottom: 3.5rem;
+}
+
+.h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.faq {
+  padding: 1.25rem 1.4rem;
+  background: var(--color-bg-panel, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
+  border-radius: 14px;
+}
+
+.faq {
+  margin-bottom: 0.75rem;
+}
+
+.card p,
+.faq p,
+.alert p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.alerts {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.alert {
+  padding: 1rem 1.25rem;
+  border-left: 4px solid #facc15;
+  background: var(--color-bg-panel, rgba(255, 255, 255, 0.04));
+  border-radius: 0 12px 12px 0;
+}
+
+.alertTag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #facc15;
+}
+
+.links {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 2;
+}
+
+.links a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

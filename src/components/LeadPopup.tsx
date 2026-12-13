@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import styles from './LeadPopup.module.css';
 import { X } from '@/components/icons';
+import { ChannelButtons } from './ChannelJoin';
 
 export default function LeadPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +21,9 @@ export default function LeadPopup() {
       return;
     }
     if (hasSeenPopup) return;
+    // On phones a full-screen popup covers the article, which Google treats
+    // as an intrusive interstitial. Phones get the small channel bar instead.
+    if (window.matchMedia('(max-width: 767px)').matches) return;
 
     // Only interrupt people who are clearly engaged: they have read most of
     // the page, or stayed a full minute. Popping up after 10 seconds covered
@@ -97,6 +101,7 @@ export default function LeadPopup() {
         {success ? (
           <div className={styles.successMessage}>
             <p>{message}</p>
+            <ChannelButtons source="lead_popup_success" className={styles.channelButtons} />
           </div>
         ) : (
           <form onSubmit={handleSubmit} className={styles.form}>
@@ -129,6 +134,8 @@ export default function LeadPopup() {
             <button type="submit" className={styles.submitBtn} disabled={loading}>
               {loading ? 'Subscribing...' : 'Subscribe Now'}
             </button>
+            <p className={styles.channelNote}>Or skip the form and join our free channel:</p>
+            <ChannelButtons source="lead_popup" className={styles.channelButtons} />
           </form>
         )}
       </div>

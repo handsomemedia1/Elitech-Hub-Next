@@ -79,6 +79,7 @@ export const KEY_PAGES: Array<[string, string, string]> = [
   ['/before-cybersecurity', 'Before Cybersecurity', 'Readiness assessment and interactive guide for people considering a cybersecurity career.'],
   ['/research', 'Research', 'Research papers and behavioural cybersecurity publications.'],
   ['/blog', 'Blog', 'Articles on cybersecurity, AI security, careers and Nigerian threat landscape.'],
+  ['/community', 'Free scam-alert channel', 'Join the free Elitech Hub WhatsApp and Telegram channel for scam alerts, security tips and new guides.'],
   ['/faq', 'FAQ', 'Common questions about programmes, payments and careers.'],
   ['/founder', 'Founder', 'Elijah Adeyeye, founder and lead instructor.'],
   ['/writers', 'Writers', 'Contributing writers and their profiles.'],

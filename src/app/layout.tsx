@@ -7,6 +7,7 @@ import ScrollProgressBar from "@/components/ScrollProgressBar";
 import ScrollNavbar from "@/components/ScrollNavbar";
 import LeadPopup from "@/components/LeadPopup";
 import PublicWidgets from "@/components/PublicWidgets";
+import { COMMUNITY } from "@/lib/community";
 import ConsentManager from "@/components/ConsentManager";
 
 const inter = Inter({
@@ -161,6 +162,9 @@ export default function RootLayout({
                 'https://twitter.com/ElitechHub',
                 'https://www.linkedin.com/company/elitech-hub',
                 'https://www.instagram.com/elitechhub',
+                'https://www.youtube.com/@elitechub',
+                COMMUNITY.TELEGRAM_CHANNEL_URL,
+                ...(COMMUNITY.WHATSAPP_CHANNEL_URL ? [COMMUNITY.WHATSAPP_CHANNEL_URL] : []),
               ],
               knowsAbout: [
                 'Cybersecurity',

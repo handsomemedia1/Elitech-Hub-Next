@@ -152,3 +152,14 @@
     transform: translateY(0) scale(1);
   }
 }
+
+.channelNote {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 0.9rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.channelButtons {
+  justify-content: center;
+}
