@@ -289,6 +289,37 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "How to check which apps used your laptop camera and microphone, and when, plus how to block them. One PowerShell command, tested on Windows 11.",
   },
+  // Cluster F: Identity and Biometric Theft
+  "identity-theft-in-nigeria": {
+    seoTitle: "Identity Theft in Nigeria: Protect Your NIN, BVN and SIM",
+    metaDescription:
+      "How identity theft works in Nigeria: lost SIMs, NIN and BVN misuse, loans in your name and leaked data, and the simple steps that lock your identity down.",
+  },
+  "biometric-identity-theft-and-data-privacy-risks": {
+    seoTitle: "What Is Biometric Theft? Can Your Face Be Stolen?",
+    metaDescription:
+      "Biometric theft explained: how fingerprints and faces get stolen or faked, why you can't reset them like a password, and how to protect yourself.",
+  },
+  "face-unlock-vs-fingerprint-vs-pin": {
+    seoTitle: "Face Unlock vs Fingerprint vs PIN: Which Is Safest?",
+    metaDescription:
+      "Face unlock, fingerprint or PIN: which is most secure? An honest comparison, the PINs you must never use, and the setup a security founder uses.",
+  },
+  "loan-app-harassment-in-nigeria": {
+    seoTitle: "Loan App Harassment in Nigeria: What to Do and Your Rights",
+    metaDescription:
+      "Loan app messaging your contacts or calling you a fraud? What to do today, how to report it to the FCCPC and NDPC, and how to avoid predatory lenders.",
+  },
+  "has-my-email-been-leaked": {
+    seoTitle: "Has My Email Been Leaked? Check in 60 Seconds",
+    metaDescription:
+      "Check if your email or password was leaked in a data breach in 60 seconds, what a breach really exposes, and the 5 steps to take if you're on the list.",
+  },
+  "zero-trust-and-identity-first-security": {
+    seoTitle: "Zero Trust and Identity-First Security, Explained Simply",
+    metaDescription:
+      "Zero trust in plain English: why \"trust no one, verify everything\" beats the old office-firewall model, and 6 steps a small business can take this week.",
+  },
 };
 
 export async function generateMetadata({
