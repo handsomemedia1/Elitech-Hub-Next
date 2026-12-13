@@ -320,6 +320,32 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "Zero trust in plain English: why \"trust no one, verify everything\" beats the old office-firewall model, and 6 steps a small business can take this week.",
   },
+  // Cluster G: AI Scams and Threats
+  "ai-scams": {
+    seoTitle: "AI Scams in 2026: The 7 Tricks Criminals Use Most",
+    metaDescription:
+      "Deepfake video calls, cloned voices, AI avatars and flawless phishing: the 7 AI scams of 2026, how each one works, and simple ways to beat them.",
+  },
+  "ai-voice-cloning-scams": {
+    seoTitle: "AI Voice Cloning Scams: How They Work and How to Stop Them",
+    metaDescription:
+      "Scammers can clone a loved one's voice from a short clip. How AI voice cloning scams work, the warning signs, and the family code word that stops them.",
+  },
+  "ai-phishing-emails": {
+    seoTitle: "How to Spot AI Phishing Emails (When There Are No Typos)",
+    metaDescription:
+      "AI phishing emails are perfectly written and personal. The new signs to check (sender, link, request, pressure) and what to do if you clicked.",
+  },
+  "how-attackers-are-using-ai-inside-the-modern-cyberattack": {
+    seoTitle: "How Hackers Use AI in 2026, and How Defenders Fight Back",
+    metaDescription:
+      "How cybercriminals really use AI (phishing at scale, deepfakes, faster recon, malware help), what's hype, and how defenders use AI to fight back.",
+  },
+  "staff-using-chatgpt-at-work": {
+    seoTitle: "Staff Using ChatGPT at Work? The Data Leak Fix",
+    metaDescription:
+      "Staff using ChatGPT and other AI tools with company data? The real risks, why banning fails, and a simple AI use policy any small business can adopt.",
+  },
 };
 
 export async function generateMetadata({
