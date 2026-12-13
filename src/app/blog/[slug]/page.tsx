@@ -263,6 +263,32 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "What staff security awareness training should cover for Nigerian businesses: phishing, fake payments, USBs, passwords and data, and how to run it.",
   },
+  // Cluster E: Laptop Security and Requirements
+  "what-laptop-do-i-need-to-learn-cybersecurity": {
+    seoTitle: "Laptop Requirements for Cybersecurity Students (2026)",
+    metaDescription:
+      "Minimum, recommended and ideal laptop requirements for cybersecurity students in 2026: CPU, RAM, SSD, virtualization, plus the equipment checklist.",
+  },
+  "most-secure-laptops": {
+    seoTitle: "The Most Secure Laptops of 2026 (and What Makes Them Secure)",
+    metaDescription:
+      "The most secure laptops of 2026: hardware kill switches, webcam shutters, TPM, Secure Boot and Linux-friendly designs, and who each one suits.",
+  },
+  "hidden-laptop-security-features": {
+    seoTitle: "Hidden Laptop Security Features and How to Turn Them On",
+    metaDescription:
+      "9 security features already in your Windows laptop (TPM, encryption, Windows Hello, Secure Boot, Dynamic Lock) and the USB on/off switch I built.",
+  },
+  "cybersecurity-student-starter-kit": {
+    seoTitle: "Cybersecurity Student Starter Kit: What to Buy and Skip",
+    metaDescription:
+      "The equipment cybersecurity students actually need: laptop, Ethernet cable, reliable power, external SSD, USB drive, Raspberry Pi, mouse, and what to skip.",
+  },
+  "is-your-laptop-camera-watching-you": {
+    seoTitle: "Is Your Laptop Camera Watching You? Check in 2 Minutes",
+    metaDescription:
+      "How to check which apps used your laptop camera and microphone, and when, plus how to block them. One PowerShell command, tested on Windows 11.",
+  },
 };
 
 export async function generateMetadata({
