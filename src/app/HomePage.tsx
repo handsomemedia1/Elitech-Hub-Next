@@ -9,6 +9,7 @@ import TestimonialsMarquee from "@/components/TestimonialsMarquee";
 import FAQAccordion from "@/components/FAQAccordion";
 import NewsletterForm from "@/components/NewsletterForm";
 import SmoothScroll from "@/components/SmoothScroll";
+import { ChristmasGreeting, Snowfall } from "@/components/Seasonal";
 import ParallaxWrapper from "@/components/ParallaxWrapper";
 import PriceDisplay from "@/components/PriceDisplay";
 import Footer from "@/components/Footer";
@@ -124,9 +125,11 @@ export default function Home() {
               <source src="/videos/Elite_Cyber_Defense_Commercial_Spot.mp4" type="video/mp4" />
             </video>
             <div className={styles.heroOverlay} />
+            <Snowfall />
             
             <div className={styles.heroContent} style={{ paddingTop: "8rem" }}>
               <AnimateOnScroll direction="fade" delay={100}>
+            <ChristmasGreeting />
             <div className={styles.trustBadges}>
               <span className={styles.trustBadge}>
                 <ShieldAlert size={13} /> RC: 8693883

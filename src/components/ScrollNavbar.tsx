@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import styles from "./ScrollNavbar.module.css";
+import { ChristmasLights, SantaHat } from "./Seasonal";
 
 export default function ScrollNavbar() {
   const pathname = usePathname();
@@ -120,9 +121,11 @@ export default function ScrollNavbar() {
   return (
     <>
       <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
+        <ChristmasLights />
         <div className={styles.navInner}>
           {/* Logo */}
           <Link href="/" className={styles.brand}>
+            <SantaHat />
             <Image 
               src="/images/logo.png" 
               alt="Elitech Hub Logo" 
