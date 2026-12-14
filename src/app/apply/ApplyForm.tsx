@@ -7,6 +7,7 @@ import styles from './apply.module.css';
 import PriceDisplay from '@/components/PriceDisplay';
 import PaystackCheckoutButton from '@/components/PaystackCheckoutButton';
 import { AlertTriangle as IconAlertTriangle } from '@/components/icons';
+import { track } from "@/lib/analytics";
 
 interface FormData {
   fullName: string;
@@ -95,6 +96,7 @@ export default function ApplyForm() {
         return;
       }
 
+      track('generate_lead', { form: 'apply', program: data.program || formData.program });
       setApplicationResult({
         applicationId: data.applicationId || null,
         programName: data.program || formData.program,

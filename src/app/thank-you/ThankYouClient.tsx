@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import styles from './thank-you.module.css';
 import Link from 'next/link';
 import { AlertTriangle as IconAlertTriangle, Clock as IconClock, Confetti as IconConfetti, Printer as IconPrinter, Repeat as IconRepeat, ShieldCheck as IconShieldCheck } from '@/components/icons';
+import { trackPurchaseOnce } from '@/lib/analytics';
 
 interface VerifiedTransaction {
   reference: string;
@@ -45,6 +46,18 @@ function ThankYouContent() {
     'idle' | 'verifying' | 'successful' | 'pending' | 'abandoned' | 'failed' | 'error'
   >(() => (queryReference && queryReference.trim() ? 'verifying' : 'idle'));
   const [verifiedTx, setVerifiedTx] = useState<VerifiedTransaction | null>(null);
+
+  // Count each verified payment once as a purchase conversion.
+  useEffect(() => {
+    if (!verifiedTx || verifiedTx.status !== 'successful') return;
+    trackPurchaseOnce(verifiedTx.reference, {
+      value: verifiedTx.amount,
+      currency: verifiedTx.currency,
+      product: verifiedTx.product?.id,
+      product_type: verifiedTx.product?.type,
+      items: [{ item_id: verifiedTx.product?.id, item_name: PRODUCT_LABELS[verifiedTx.product?.id] || verifiedTx.product?.id, price: verifiedTx.amount, quantity: 1 }],
+    });
+  }, [verifiedTx]);
   const [errorMessage, setErrorMessage] = useState<string>('');
 
   // Fallback state for direct visits without payment reference

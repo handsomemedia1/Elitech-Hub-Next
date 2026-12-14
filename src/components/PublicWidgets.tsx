@@ -6,6 +6,7 @@ import LeadPopup from "./LeadPopup";
 import ResearchBanner from "./ResearchBanner";
 import { FloatingWhatsApp } from "./WhatsApp";
 import { ChannelBar } from "./ChannelJoin";
+import ConversionTracking from "./ConversionTracking";
 
 /**
  * Renders public-facing floating widgets (WhatsApp, chatbot, lead popup)
@@ -28,6 +29,7 @@ export default function PublicWidgets() {
       <LeadPopup />
       <ChannelBar />
       <ResearchBanner />
+      <ConversionTracking />
     </>
   );
 }

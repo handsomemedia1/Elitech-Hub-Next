@@ -3,6 +3,7 @@
 import { useState } from "react";
 import styles from "../app/page.module.css";
 import { AlertTriangle as IconAlertTriangle, CheckCircle as IconCheckCircle } from '@/components/icons';
+import { track } from "@/lib/analytics";
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -32,6 +33,7 @@ export default function NewsletterForm() {
         return;
       }
 
+      track("sign_up", { method: "newsletter", form: "newsletter" });
       setSubmitted(true);
     } catch {
       setError("An error occurred. Please try again.");

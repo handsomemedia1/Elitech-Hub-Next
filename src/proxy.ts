@@ -74,11 +74,11 @@ export function proxy(request: NextRequest) {
   if (!path.startsWith('/api/')) {
       const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://widget.senja.io https://cdn.trustpilot.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://static.cloudflareinsights.com https://*.clarity.ms",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://widget.senja.io https://cdn.trustpilot.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://static.cloudflareinsights.com https://*.clarity.ms https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
       "font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com",
-      "img-src 'self' data: blob: https://optimisticscholar.com https://*.supabase.co https://images.unsplash.com https://i.ytimg.com https://lh3.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.resend.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://*.clarity.ms",
+      "img-src 'self' data: blob: https://optimisticscholar.com https://*.supabase.co https://images.unsplash.com https://i.ytimg.com https://lh3.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.resend.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://cloudflareinsights.com https://*.clarity.ms https://*.impactcdn.com https://*.impactradius-event.com https://*.impact.com",
       "frame-src https://www.youtube.com https://www.linkedin.com https://widget.senja.io https://www.trustpilot.com",
       "object-src 'none'",
       "base-uri 'self'",

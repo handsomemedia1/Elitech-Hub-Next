@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import styles from './PaystackCheckoutButton.module.css';
 import { AlertTriangle as IconAlertTriangle } from '@/components/icons';
 import { Lock as IconLock, ShieldCheck as IconShieldCheck } from '@/components/icons';
+import { track } from "@/lib/analytics";
 
 export interface PaystackCheckoutButtonProps {
   productId: string;
@@ -127,6 +128,7 @@ export default function PaystackCheckoutButton({
       }
 
       // Success: redirect to Paystack checkout URL
+      track('begin_checkout', { product: productId.trim(), product_type: productType || undefined });
       setIsRedirecting(true);
       const authUrl = data.authorizationUrl as string | undefined;
       const txRef = data.reference as string | undefined;

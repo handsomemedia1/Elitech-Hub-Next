@@ -289,6 +289,14 @@ export default function RootLayout({
             pages define their own alternates (canonical), which would replace it. */}
         <link rel="alternate" type="application/rss+xml" title="Elitech Hub Blog" href="/rss.xml" />
         <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+
+        {/* Impact affiliate network (TryHackMe etc.): site verification and link tracking. */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html: `(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8454573-f155-430e-89a4-a41b482bbaf61.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning>
         

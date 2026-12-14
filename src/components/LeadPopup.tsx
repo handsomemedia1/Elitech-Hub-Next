@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import styles from './LeadPopup.module.css';
 import { X } from '@/components/icons';
 import { ChannelButtons } from './ChannelJoin';
+import { track } from "@/lib/analytics";
 
 export default function LeadPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -68,6 +69,7 @@ export default function LeadPopup() {
       const data = await res.json();
       
       if (res.ok) {
+        track('sign_up', { method: 'newsletter', form: 'lead_popup' });
         setSuccess(true);
         setMessage(data.message || 'Thank you for subscribing!');
         localStorage.setItem('elitech_popup_seen', 'true');

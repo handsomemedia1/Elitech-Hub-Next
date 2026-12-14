@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import styles from './ContactForm.module.css';
 import { AlertTriangle as IconAlertTriangle } from '@/components/icons';
+import { track } from "@/lib/analytics";
 
 interface FormData {
   name: string;
@@ -76,6 +77,7 @@ export default function ContactForm() {
         return;
       }
 
+      track('generate_lead', { form: 'contact', program: formData.program });
       setIsSubmitting(false);
       setIsSubmitted(true);
     } catch {

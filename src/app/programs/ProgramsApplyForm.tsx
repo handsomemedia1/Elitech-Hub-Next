@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Send, ShieldCheck, WhatsappLogo } from "@/components/icons";
 import { WhatsAppLink } from "@/components/WhatsApp";
 import styles from "./programs.module.css";
+import { track } from "@/lib/analytics";
 
 /**
  * Quick application form on /programs. Submits to the same /api/apply
@@ -42,6 +43,7 @@ export default function ProgramsApplyForm({ whatsappMessage }: { whatsappMessage
         return;
       }
       setProgramName(data.program || "");
+      track("generate_lead", { form: "programs_apply", program: data.program || form.get("program") });
       setStatus("done");
     } catch {
       setError("We couldn't reach the server. Check your connection and try again.");

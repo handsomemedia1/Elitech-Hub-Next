@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Lock as IconLock } from '@/components/icons';
+import { track } from "@/lib/analytics";
 
 /** Price for the visitor's country, from /api/before-cybersecurity/price. */
 export interface LocalPrice {
@@ -84,6 +85,7 @@ export default function BeforeCybersecurityCheckoutModal({
       const data = await res.json();
 
       if (res.ok && data.success && data.authorizationUrl) {
+        track('begin_checkout', { product: 'before-cybersecurity', product_type: 'book' });
         // Redirect to Paystack secure checkout
         window.location.href = data.authorizationUrl;
       } else {

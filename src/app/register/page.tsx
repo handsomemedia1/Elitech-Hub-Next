@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, Lock, User, ShieldCheck } from '@/components/icons';
 import styles from '../(dashboard)/admin/login/login.module.css'; // Reuse login styles
+import { track } from "@/lib/analytics";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -33,6 +34,7 @@ export default function RegisterPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Registration failed');
 
+      track('sign_up', { method: 'account', form: 'register' });
       setSuccess(true);
       setTimeout(() => {
         router.push('/login?registered=true');
