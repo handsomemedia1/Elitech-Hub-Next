@@ -27,7 +27,12 @@ export function proxy(request: NextRequest) {
   const alwaysBlock = BLOCKED_AGENTS.some(agent => ua.includes(agent));
   const prodBlock   = IS_PROD && PROD_ONLY_BLOCKED.some(agent => ua.includes(agent));
 
-  if (alwaysBlock || prodBlock) {
+  // The homepage stays readable to automated checkers: affiliate networks
+  // (e.g. Impact, for TryHackMe) verify site ownership by fetching it with
+  // non-browser clients. It is public HTML, so blocking it protects nothing.
+  const isHomepageRead = path === '/' && (request.method === 'GET' || request.method === 'HEAD');
+
+  if ((alwaysBlock || prodBlock) && !isHomepageRead) {
     return new NextResponse('Access Denied.', {
       status: 403,
       headers: { 'Content-Type': 'text/plain' },
