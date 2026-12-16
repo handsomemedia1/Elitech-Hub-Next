@@ -154,7 +154,7 @@ export default function PoliciesPage() {
             <p className={styles.policyText}>We strive to provide premium educational content and hands-on experiences.</p>
             <ul className={styles.policyList}>
               <li><strong>All payments are strictly non-refundable.</strong> We encourage students to ask questions and review course details carefully before making a payment.</li>
-              <li>Installment payment plans are strictly limited to exactly two (2) installments, and are only available for the 16-Week Professional Program. Split payments are not allowed for the 6-Week Bootcamp.</li>
+              <li>Installment payment plans are strictly limited to exactly two (2) installments, and are only available for the 16-Week Professional Program. Split payments are not allowed for the 6-week or 8-week programmes.</li>
               <li>Certificates are only issued after full completion of the curriculum, capstone projects, and full settlement of any outstanding tuition.</li>
             </ul>
           </div>
