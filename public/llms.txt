@@ -14,7 +14,7 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 
 ## Services Offered
 ### Cybersecurity Training
-- AI-Powered Cybersecurity Programme (6 weeks, ₦100,000, virtual, live)
+- AI-Powered Cybersecurity Programme (6 weeks: 4 weeks of live weekend training, then 2 weeks of unpaid internship experience; group and one-to-one mentoring; usually 10 to 15 students; ₦100,000, virtual)
 - AI Security and Reverse Vulnerability (8 weeks, ₦200,000, advanced AI security & vulnerability research)
 - Professional Cybersecurity Programme (16 weeks, ₦350,000, practical internship experience included)
 - Corporate Security Awareness Training

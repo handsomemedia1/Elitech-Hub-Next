@@ -56,6 +56,22 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px; /* Offset for fixed navbar */
+  /* Sizes across the site are in rem, so this makes everything a little more compact.
+     Percentages keep working with the reader's own browser text size. */
+  font-size: 93.75%;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 90%;
+  }
+
+  /* iPhones zoom in on any field with text under 16px */
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 body {

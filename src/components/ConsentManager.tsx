@@ -95,8 +95,7 @@ export default function ConsentManager() {
           <div className={styles.copy}>
             <h2 id="cookie-title" className={styles.title}>Can we use analytics cookies?</h2>
             <p id="cookie-text" className={styles.text}>
-              They show us how people use this site, including clicks and pages visited, so we can improve it.
-              They stay off unless you accept. Cookies the site needs to work are always on.{" "}
+              They record clicks and pages visited, and stay off unless you accept.{" "}
               <Link href="/policies#cookies">Cookie Policy</Link>
             </p>
           </div>

@@ -103,7 +103,7 @@ export default async function ProgramsPage() {
       '@id': 'https://www.elitechub.com/programs#ai6week',
       name: 'AI-Powered Cybersecurity Programme (6 Weeks)',
       description:
-        'Master AI security systems, Python scripting, PowerShell, and Ubuntu in this intensive 6-week live virtual programme in Nigeria.',
+        'Master AI security systems, Python scripting, PowerShell, and Ubuntu in this 6-week virtual programme: 4 weeks of live training and 2 weeks of internship experience.',
       url: 'https://www.elitechub.com/ai-training',
       image: 'https://www.elitechub.com/images/og-default.jpg',
       inLanguage: 'en',
@@ -388,7 +388,7 @@ export default async function ProgramsPage() {
                 </div>
                 <span className={styles.pricingPeriod}>one-time payment (6 weeks){cohort && <><br />Starts {cohort.label}{cohort.seats ? ` · ${cohort.seats} seats` : ''}</>}</span>
                 <ul className={styles.pricingFeatures}>
-                  <li><CheckCircle2 size={18} color="#06B6D4" /> 6 weeks live virtual training</li>
+                  <li><CheckCircle2 size={18} color="#06B6D4" /> 4 weeks live virtual training</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Weekend interactive classes</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Python, PowerShell &amp; Linux</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Autonomous AI security systems</li>
@@ -483,7 +483,7 @@ export default async function ProgramsPage() {
                 <Zap className={styles.iconRed} size={32} /> 6-Week AI-Powered Cybersecurity Breakdown
               </h3>
               <p className={styles.deepDiveDesc}>
-                Our accelerated 6-week curriculum is designed for professionals and beginners looking to acquire fundamental cybersecurity and autonomous AI defense skills.
+                Four weeks of live training in cybersecurity foundations, automation and AI security, then two weeks of unpaid internship experience to apply it.
               </p>
             </AnimateOnScroll>
 
@@ -492,8 +492,8 @@ export default async function ProgramsPage() {
               <div className={styles.curriculumGrid}>
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberRed}>1-2</div>
-                    <h5>Weeks 1-2: Foundations</h5>
+                    <div className={styles.weekNumberRed}>1</div>
+                    <h5>Training: Foundations</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Linux / Ubuntu command line</li>
@@ -504,8 +504,8 @@ export default async function ProgramsPage() {
                 </div>
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberBlue}>3-4</div>
-                    <h5>Weeks 3-4: Automation</h5>
+                    <div className={styles.weekNumberBlue}>2</div>
+                    <h5>Training: Automation</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Python for security</li>
@@ -516,14 +516,25 @@ export default async function ProgramsPage() {
                 </div>
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberGreen}>5-6</div>
-                    <h5>Weeks 5-6: AI Security</h5>
+                    <div className={styles.weekNumberGreen}>3</div>
+                    <h5>Training: AI Security</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Prompt engineering for security operations</li>
                     <li>Building agentic scanners</li>
                     <li>AI-driven threat hunting</li>
                     <li>Final capstone project</li>
+                  </ul>
+                </div>
+                <div className={styles.weekCard}>
+                  <div className={styles.weekHeader}>
+                    <div className={styles.weekNumberRed}>4</div>
+                    <h5>Weeks 5-6: Internship</h5>
+                  </div>
+                  <ul className={styles.weekList}>
+                    <li>Apply what you learned</li>
+                    <li>Unpaid internship experience</li>
+                    <li>Group and one-to-one mentoring</li>
                   </ul>
                 </div>
               </div>
@@ -901,7 +912,7 @@ export default async function ProgramsPage() {
               { label: 'Hands-on Labs', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" /> },
               { label: 'Industry Project', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" /> },
               { label: 'Internship Experience', bootcamp: 'Unpaid Internship', pro: <><IconCheck size="1em" aria-hidden="true" /> Yes</>, proHighlight: true },
-              { label: '1-on-1 Mentorship', bootcamp: '—', pro: <IconCheck size="1em" aria-hidden="true" />, proHighlight: true },
+              { label: '1-on-1 Mentorship', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" />, proHighlight: true },
               { label: 'Certification Prep', bootcamp: 'Basic', pro: 'Security+, CEH, OSCP', proHighlight: true },
               { label: 'Career Support', bootcamp: 'Basic Resume Help', pro: 'Full Career Services', proHighlight: true },
               { label: 'Alumni Network', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" />, proHighlight: true },

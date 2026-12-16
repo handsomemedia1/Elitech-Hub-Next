@@ -112,8 +112,8 @@ export default function ResearchBanner() {
           <div className={styles.textWrapper}>
             <h3 className={styles.title}>Research Membership Coming January 2027</h3>
             <p className={styles.desc}>
-              Join the upcoming Elitech Hub Research Membership for researchers building, sharing and collaborating on serious research.{' '}
-              <span className={styles.highlight}>Limited to 30 accepted researchers for the founding cohort.</span>
+              <span className={styles.descLong}>For researchers building, sharing and collaborating on serious research.{' '}</span>
+              <span className={styles.highlight}>Limited to 30 researchers.</span>
             </p>
           </div>
 
@@ -124,7 +124,7 @@ export default function ResearchBanner() {
               onClick={handleCTAClick}
               tabIndex={bannerState === 'expanded' ? 0 : -1}
             >
-              Apply for the Founding Cohort
+              Apply<span className={styles.ctaLong}>&nbsp;to Join</span>
             </Link>
             <button 
               className={styles.closeBtn} 
@@ -132,7 +132,7 @@ export default function ResearchBanner() {
               aria-label="Minimize announcement"
               tabIndex={bannerState === 'expanded' ? 0 : -1}
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
         </div>

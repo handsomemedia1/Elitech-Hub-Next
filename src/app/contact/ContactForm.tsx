@@ -24,7 +24,7 @@ export default function ContactForm() {
     name: '',
     email: '',
     phone: '',
-    program: '6-Week Bootcamp',
+    program: '6-Week AI-Powered Cybersecurity',
     message: ''
   });
 
@@ -87,7 +87,7 @@ export default function ContactForm() {
   };
 
   const resetForm = () => {
-    setFormData({ name: '', email: '', phone: '', program: '6-Week Bootcamp', message: '' });
+    setFormData({ name: '', email: '', phone: '', program: '6-Week AI-Powered Cybersecurity', message: '' });
     setIsSubmitted(false);
     setServerError('');
   };
@@ -164,7 +164,7 @@ export default function ContactForm() {
             className={styles.select}
             disabled={isSubmitting}
           >
-            <option value="6-Week Bootcamp">6-Week Bootcamp</option>
+            <option value="6-Week AI-Powered Cybersecurity">6-Week AI-Powered Cybersecurity</option>
             <option value="16-Week Professional">16-Week Professional</option>
             <option value="Corporate Training">Corporate Training</option>
             <option value="Other">Other</option>

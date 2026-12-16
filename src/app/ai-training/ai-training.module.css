@@ -416,3 +416,9 @@
   color: var(--color-text-primary);
   text-decoration: underline;
 }
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 6rem 1.25rem 3rem;
+  }
+}

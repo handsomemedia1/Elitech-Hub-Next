@@ -216,7 +216,7 @@ export default function Home() {
               <h3 className={styles.bentoTitle} style={{ fontSize: '1.5rem' }}>AI-Powered Cyber</h3>
               <p className={styles.bentoPrice}><PriceDisplay courseId="ai_training" fallback="₦100,000" /></p>
               <ul className={styles.bentoFeatures}>
-                <li><CheckCircle2 size={16} className="text-accent" /> 6-week live virtual bootcamp</li>
+                <li><CheckCircle2 size={16} className="text-accent" /> 4 weeks live training, 2 weeks internship</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Python, PowerShell &amp; Linux</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Autonomous AI security systems</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Threat detection automation</li>

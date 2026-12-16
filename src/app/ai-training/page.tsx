@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: 'AI-Powered Cybersecurity Course (6 Weeks)',
   description:
-    'Learn AI-powered cybersecurity online in 6 weeks: PowerShell, Python, Ubuntu and AI security systems. ₦100,000, fully virtual, open to learners across Nigeria.',
+    'Learn AI-powered cybersecurity online: 4 weeks of live classes, then 2 weeks of internship experience. PowerShell, Python, Linux and AI security. ₦100,000.',
   keywords: [
     'AI cybersecurity training Nigeria',
     'AI powered cybersecurity course',
@@ -46,11 +46,19 @@ export const revalidate = 3600;
 const FAQS = [
   {
     q: 'Can I become a cybersecurity professional in just 6 weeks?',
-    a: 'Honestly, no. Six weeks is an entry point. It gives you the foundations and basic practical skills to start, then the internship experience helps you put them to work. Real mastery takes continued learning and practice.',
+    a: 'Honestly, no. Six weeks is an entry point. Four weeks of training give you the foundations and basic practical skills, and two weeks of internship experience help you put them to work. Real mastery takes continued learning and practice.',
   },
   {
     q: 'Do I need prior experience?',
     a: 'No. If you can use a computer and have internet access, you are ready to start.',
+  },
+  {
+    q: 'Do I get one-to-one mentoring?',
+    a: 'Yes. Classes usually have 10 to 15 students, so there is time for personal questions. You can ask in the group, where others often have the same question, or one-to-one at any point during the 6 weeks.',
+  },
+  {
+    q: 'How are the 6 weeks split?',
+    a: 'The first 4 weeks are live training. The last 2 weeks are unpaid internship experience, where you apply what you learned.',
   },
   {
     q: 'When are classes held?',
@@ -61,8 +69,8 @@ const FAQS = [
     a: 'A laptop with at least 8GB of RAM (16GB recommended) and a reliable internet connection.',
   },
   {
-    q: 'What happens after the training?',
-    a: 'You move into an unpaid internship phase to gain workflow experience. We do not guarantee employment, but you leave with project work and a certificate anyone can verify on our website.',
+    q: 'What happens after the 6 weeks?',
+    a: 'The internship experience is already part of the 6 weeks, so the programme ends there. We do not guarantee employment, but you leave with project work and a certificate anyone can verify on our website.',
   },
   {
     q: 'Can I get a refund?',
@@ -78,7 +86,7 @@ export default async function AITrainingPage() {
       '@type': 'Course',
       '@id': 'https://www.elitechub.com/programs#ai6week',
       name: 'AI-Powered Cybersecurity Programme (6 Weeks)',
-      description: 'Live weekend classes online covering Linux, PowerShell, Python and AI security systems for beginners.',
+      description: 'Four weeks of live weekend classes online covering Linux, PowerShell, Python and AI security systems for beginners, then two weeks of internship experience.',
       url: 'https://www.elitechub.com/ai-training',
       inLanguage: 'en',
       provider: { '@type': 'Organization', '@id': 'https://www.elitechub.com/#organization', name: 'Elitech Hub', sameAs: 'https://www.elitechub.com' },
@@ -119,12 +127,12 @@ export default async function AITrainingPage() {
               <span className={styles.highlightRed}>Cybersecurity</span>
             </h1>
             <p className={styles.heroDesc}>
-              Master the future of defensive and offensive security. Go from zero to deploying autonomous AI security systems in 6 weeks. Gain unpaid internship experience upon completion.
+              Master the future of defensive and offensive security. Start from zero with 4 weeks of live training, then spend 2 weeks applying it through unpaid internship experience.
             </p>
             
             <div className={styles.heroMeta}>
               <span><Calendar size={18} /> {cohort ? `Starts ${cohort.longLabel}` : 'Enrolling for the next class'}</span>
-              <span><Clock size={18} /> 6 Weeks, Live Online at Weekends</span>
+              <span><Clock size={18} /> 4 Weeks Live Training + 2 Weeks Internship</span>
               <span><Laptop size={18} /> Beginner Friendly</span>
             </div>
 
@@ -133,7 +141,7 @@ export default async function AITrainingPage() {
                 <div className={styles.scarcityTitle}>
                   <Flame size={20} /> {cohort.seats} seats in this class
                 </div>
-                <p className={styles.scarcityText}>We keep it small so every student gets attention.</p>
+                <p className={styles.scarcityText}>Small enough for your questions to be answered, in the group or one-to-one.</p>
               </div>
             )}
 
@@ -157,7 +165,7 @@ export default async function AITrainingPage() {
                 </div>
                 <div>
                   <strong style={{ color: 'white', display: 'block', fontSize: '1.1rem', marginBottom: '0.25rem' }}>Internship Experience</strong>
-                  <span style={{ color: '#94a3b8', fontSize: '0.95rem' }}>Real-world experience post-graduation</span>
+                  <span style={{ color: '#94a3b8', fontSize: '0.95rem' }}>The last 2 weeks of the programme</span>
                 </div>
               </div>
               <div className={styles.trustItem}>
@@ -219,10 +227,10 @@ export default async function AITrainingPage() {
       <AnimateOnScroll>
         <section className={layoutStyles.section} style={{ background: '#020408' }}>
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>What You Will Learn</h2>
+            <h2 className={styles.sectionTitle}>4 Weeks of Training, 2 Weeks of Practice</h2>
             <div className={styles.curriculumGrid}>
               <div className={styles.currPhase}>
-                <div className={styles.phaseHeader}>Weeks 1-2: Foundations</div>
+                <div className={styles.phaseHeader}>Training 1: Foundations</div>
                 <ul className={styles.currList}>
                   <li><ChevronRight size={18} /> Linux / Ubuntu CLI Mastery</li>
                   <li><ChevronRight size={18} /> PowerShell Administration</li>
@@ -231,7 +239,7 @@ export default async function AITrainingPage() {
                 </ul>
               </div>
               <div className={styles.currPhase}>
-                <div className={styles.phaseHeader}>Weeks 3-4: Automation</div>
+                <div className={styles.phaseHeader}>Training 2: Automation</div>
                 <ul className={styles.currList}>
                   <li><ChevronRight size={18} /> Python for Security</li>
                   <li><ChevronRight size={18} /> Scripting & API Integration</li>
@@ -240,12 +248,20 @@ export default async function AITrainingPage() {
                 </ul>
               </div>
               <div className={styles.currPhase}>
-                <div className={styles.phaseHeader}>Weeks 5-6: AI Security</div>
+                <div className={styles.phaseHeader}>Training 3: AI Security</div>
                 <ul className={styles.currList}>
                   <li><ChevronRight size={18} /> Prompt Engineering for SecOps</li>
                   <li><ChevronRight size={18} /> Building Agentic Scanners</li>
                   <li><ChevronRight size={18} /> AI-Driven Threat Hunting</li>
                   <li><ChevronRight size={18} /> Final Capstone Project</li>
+                </ul>
+              </div>
+              <div className={styles.currPhase}>
+                <div className={styles.phaseHeader}>Weeks 5-6: Internship</div>
+                <ul className={styles.currList}>
+                  <li><ChevronRight size={18} /> Apply what you learned</li>
+                  <li><ChevronRight size={18} /> Unpaid internship experience</li>
+                  <li><ChevronRight size={18} /> Group and one-to-one mentoring</li>
                 </ul>
               </div>
             </div>
@@ -263,10 +279,11 @@ export default async function AITrainingPage() {
               <p style={{ color: '#94a3b8', fontSize: '1.1rem', marginBottom: '2rem' }}>One-time payment{cohort ? ` · Starts ${cohort.label}` : ''}</p>
               
               <ul className={styles.checklist}>
-                <li><CheckCircle2 size={22} /> Live Weekend Classes</li>
+                <li><CheckCircle2 size={22} /> 4 Weeks of Live Weekend Classes</li>
+                <li><CheckCircle2 size={22} /> One-to-One and Group Mentoring</li>
                 <li><CheckCircle2 size={22} /> Verifiable Certificate</li>
                 <li><CheckCircle2 size={22} /> Hands-on Practical Lab Assignments</li>
-                <li><CheckCircle2 size={22} /> Unpaid Internship Experience</li>
+                <li><CheckCircle2 size={22} /> 2 Weeks of Unpaid Internship Experience</li>
                 <li><CheckCircle2 size={22} /> Resume Building & Interview Prep</li>
               </ul>
               
