@@ -19,8 +19,9 @@ function parseReliableDate(dateStr?: string | null): string | undefined {
   }
 }
 
-// Enable Incremental Static Regeneration (hourly) so newly published database records automatically reflect in sitemap.xml
-export const revalidate = 3600;
+// Built on every request. Hourly regeneration (revalidate = 3600) was not happening on Vercel: the file
+// stayed as it was at the last deploy, so newly published articles were missing from it.
+export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.elitechub.com';
@@ -59,11 +60,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/community`,
       changeFrequency: 'monthly',
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/programs/cybersecurity-bootcamp`,
-      changeFrequency: 'weekly',
-      priority: 0.95,
     },
     {
       url: `${baseUrl}/programs/professional`,

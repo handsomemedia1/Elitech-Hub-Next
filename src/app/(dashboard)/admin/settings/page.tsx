@@ -12,7 +12,7 @@ export default function AdminSettings() {
   const [success, setSuccess] = useState('');
   
   // Cohort state
-  const [cohortMonth, setCohortMonth] = useState('June 8');
+  const [cohortMonth, setCohortMonth] = useState('');
   const [cohortSeats, setCohortSeats] = useState('10');
 
   const fetchSettings = async () => {
@@ -20,7 +20,7 @@ export default function AdminSettings() {
     const { data } = await fetchSiteSettingAction('elitechub_cohort');
 
     if (data && data.setting_value) {
-      setCohortMonth(data.setting_value.month || 'June 8');
+      setCohortMonth(data.setting_value.month || '');
       setCohortSeats(data.setting_value.seats || '10');
     }
     setLoading(false);
@@ -33,7 +33,7 @@ export default function AdminSettings() {
   const handleSave = async () => {
     setSaving(true);
     setSuccess('');
-    const newValue = { month: cohortMonth, seats: cohortSeats, year: '2026' };
+    const newValue = { month: cohortMonth, seats: cohortSeats, year: cohortMonth.match(/20\d{2}/)?.[0] || '' };
     
     const { success: saved, error } = await upsertSiteSettingAction('elitechub_cohort', newValue);
 
@@ -61,7 +61,7 @@ export default function AdminSettings() {
         </div>
         <div className={styles.cardBody}>
           <div className={styles.formGroup}>
-            <label>Next Cohort Date (e.g., September)</label>
+            <label>Next 6-week class start date, with day and year (e.g., January 30 2027). Shown on the homepage, course and apply pages within an hour, and hidden once it passes.</label>
             <input 
               type="text" 
               className={styles.input} 

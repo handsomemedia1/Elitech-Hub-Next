@@ -81,6 +81,26 @@
   text-underline-offset: 3px;
 }
 
+.course {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.course strong,
+.course a {
+  color: var(--color-text-primary);
+}
+
+.course a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 560px) {
   .box {
     flex-direction: column;

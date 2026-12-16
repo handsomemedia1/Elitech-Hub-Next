@@ -92,11 +92,6 @@ export default function ProfessionalProgramPage() {
         },
         category: 'Professional Certificate',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '43',
-      },
     },
     {
       '@context': 'https://schema.org',

@@ -9,6 +9,7 @@ import { WhatsappLogo } from '@/components/icons';
 import layoutStyles from '@/components/PageLayout.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
+import { getNextCohort } from '@/lib/cohort';
 import { 
   GraduationCap, ShieldCheck, Briefcase, Zap, Crown, Building2, 
   ArrowRight, ShieldAlert, CheckCircle2, ChevronDown, Terminal,
@@ -89,7 +90,11 @@ export const metadata = {
 };
 
 
-export default function ProgramsPage() {
+// Refresh hourly, so a new start date saved in Admin > Settings shows up here.
+export const revalidate = 3600;
+
+export default async function ProgramsPage() {
+  const cohort = await getNextCohort();
   const jsonLd = [
     // ——— COURSE 1: AI 6-Week with pricing ———
     {
@@ -113,7 +118,7 @@ export default function ProgramsPage() {
         '@type': 'CourseInstance',
         courseMode: 'Online',
         courseWorkload: 'PT15H',
-        startDate: '2026-06-08',
+        ...(cohort && { startDate: cohort.iso }),
         location: { '@type': 'VirtualLocation', url: 'https://www.elitechub.com' },
       },
       offers: {
@@ -126,12 +131,6 @@ export default function ProgramsPage() {
         },
         availability: 'https://schema.org/InStock',
         url: 'https://www.elitechub.com/apply?program=ai6week',
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '58',
-        bestRating: '5',
       },
     },
     // ——— COURSE 2: 8-Week AI Security and Reverse Vulnerability ———
@@ -166,12 +165,6 @@ export default function ProgramsPage() {
         availability: 'https://schema.org/InStock',
         url: 'https://www.elitechub.com/apply?program=ai_security',
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '32',
-        bestRating: '5',
-      },
     },
     // ——— COURSE 3: 16-Week Professional Program with pricing ———
     {
@@ -204,12 +197,6 @@ export default function ProgramsPage() {
         },
         availability: 'https://schema.org/InStock',
         url: 'https://www.elitechub.com/apply?program=prof16',
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '43',
-        bestRating: '5',
       },
     },
     // ——— FAQ PAGE (shows in Google's People Also Ask) ———
@@ -399,7 +386,7 @@ export default function ProgramsPage() {
                 <div className={styles.pricingPrice}>
                   <PriceDisplay courseId="ai_training" fallback="₦100,000" />
                 </div>
-                <span className={styles.pricingPeriod}>one-time payment (6 weeks)</span>
+                <span className={styles.pricingPeriod}>one-time payment (6 weeks){cohort && <><br />Starts {cohort.label}{cohort.seats ? ` · ${cohort.seats} seats` : ''}</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> 6 weeks live virtual training</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Weekend interactive classes</li>
@@ -501,122 +488,48 @@ export default function ProgramsPage() {
             </AnimateOnScroll>
 
             <AnimateOnScroll direction="up">
-              <h4 className={styles.subTitle}>Week-by-Week Curriculum</h4>
+              <h4 className={styles.subTitle}>What You Will Learn</h4>
               <div className={styles.curriculumGrid}>
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberRed}>1</div>
-                    <h5>Introduction to Cybersecurity</h5>
+                    <div className={styles.weekNumberRed}>1-2</div>
+                    <h5>Weeks 1-2: Foundations</h5>
                   </div>
                   <ul className={styles.weekList}>
-                    <li>Cybersecurity fundamentals and threat landscape</li>
-                    <li>CIA Triad: Confidentiality, Integrity, Availability</li>
-                    <li>Types of cyber threats and attack vectors</li>
-                    <li>Security policies and compliance frameworks</li>
-                    <li>Hands-on: Setting up a home security lab</li>
+                    <li>Linux / Ubuntu command line</li>
+                    <li>PowerShell administration</li>
+                    <li>Networking basics</li>
+                    <li>Systems architecture</li>
                   </ul>
                 </div>
-
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberBlue}>2</div>
-                    <h5>Network Security Essentials</h5>
+                    <div className={styles.weekNumberBlue}>3-4</div>
+                    <h5>Weeks 3-4: Automation</h5>
                   </div>
                   <ul className={styles.weekList}>
-                    <li>TCP/IP protocol suite and network architecture</li>
-                    <li>Firewalls, IDS/IPS, and VPNs</li>
-                    <li>Network scanning and reconnaissance with Nmap</li>
-                    <li>Wireless security and common Wi-Fi attacks</li>
-                    <li>Hands-on: Network traffic analysis with Wireshark</li>
+                    <li>Python for security</li>
+                    <li>Scripting and API integration</li>
+                    <li>Data parsing and log analysis</li>
+                    <li>Automating routine tasks</li>
                   </ul>
                 </div>
-
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberGreen}>3</div>
-                    <h5>Vulnerability Assessment & Pen Testing</h5>
+                    <div className={styles.weekNumberGreen}>5-6</div>
+                    <h5>Weeks 5-6: AI Security</h5>
                   </div>
                   <ul className={styles.weekList}>
-                    <li>Vulnerability scanning with Nessus and OpenVAS</li>
-                    <li>Introduction to Kali Linux and penetration testing tools</li>
-                    <li>OWASP Top 10 vulnerabilities and exploitation</li>
-                    <li>SQL injection, XSS, and CSRF attacks</li>
-                    <li>Hands-on: Penetration testing on vulnerable systems</li>
-                  </ul>
-                </div>
-
-                <div className={styles.weekCard}>
-                  <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberBlue}>4</div>
-                    <h5>System Security & Hardening</h5>
-                  </div>
-                  <ul className={styles.weekList}>
-                    <li>Operating system security (Windows, Linux, macOS)</li>
-                    <li>Access control, authentication, and authorization</li>
-                    <li>System hardening techniques and best practices</li>
-                    <li>Malware analysis fundamentals</li>
-                    <li>Hands-on: Hardening a Linux server and Windows workstation</li>
-                  </ul>
-                </div>
-
-                <div className={styles.weekCard}>
-                  <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberGreen}>5</div>
-                    <h5>Incident Response & Digital Forensics</h5>
-                  </div>
-                  <ul className={styles.weekList}>
-                    <li>Incident response lifecycle and procedures</li>
-                    <li>Digital forensics fundamentals and evidence handling</li>
-                    <li>Log analysis and SIEM tools (Splunk basics)</li>
-                    <li>Security monitoring and threat detection</li>
-                    <li>Hands-on: Investigating a simulated security breach</li>
-                  </ul>
-                </div>
-
-                <div className={styles.weekCard}>
-                  <div className={styles.weekHeader}>
-                    <div className={styles.weekNumberRed}>6</div>
-                    <h5>Capstone Project & Career Prep</h5>
-                  </div>
-                  <ul className={styles.weekList}>
-                    <li>Final capstone project: Complete security assessment</li>
-                    <li>Professional security reporting and documentation</li>
-                    <li>Resume building and interview preparation</li>
-                    <li>Cybersecurity career paths and certifications roadmap</li>
-                    <li>Project presentation and peer review</li>
+                    <li>Prompt engineering for security operations</li>
+                    <li>Building agentic scanners</li>
+                    <li>AI-driven threat hunting</li>
+                    <li>Final capstone project</li>
                   </ul>
                 </div>
               </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll direction="up" delay={200}>
-              <h4 className={styles.subTitle}>Tools & Technologies You'll Master</h4>
-              <div className={styles.toolsGrid}>
-                <div className={styles.toolItem}>
-                  <div className={styles.toolIcon}><Terminal size={20} color="#39ff14" /></div>
-                  <span className={styles.toolName}>Kali Linux & Command Line</span>
-                </div>
-                <div className={styles.toolItem}>
-                  <div className={styles.toolIcon}><Network size={20} color="#39ff14" /></div>
-                  <span className={styles.toolName}>Nmap & Wireshark</span>
-                </div>
-                <div className={styles.toolItem}>
-                  <div className={styles.toolIcon}><Target size={20} color="#39ff14" /></div>
-                  <span className={styles.toolName}>Metasploit Framework</span>
-                </div>
-                <div className={styles.toolItem}>
-                  <div className={styles.toolIcon}><ShieldAlert size={20} color="#39ff14" /></div>
-                  <span className={styles.toolName}>Burp Suite & OWASP ZAP</span>
-                </div>
-                <div className={styles.toolItem}>
-                  <div className={styles.toolIcon}><Search size={20} color="#39ff14" /></div>
-                  <span className={styles.toolName}>Nessus & OpenVAS</span>
-                </div>
-                <div className={styles.toolItem}>
-                  <div className={styles.toolIcon}><Server size={20} color="#39ff14" /></div>
-                  <span className={styles.toolName}>Splunk & Log Analysis</span>
-                </div>
-              </div>
+              <p style={{ textAlign: 'center', marginTop: '2rem' }}>
+                <Link href="/ai-training" className="premium-button">See the full 6-week course</Link>
+              </p>
             </AnimateOnScroll>
           </div>
         </section>

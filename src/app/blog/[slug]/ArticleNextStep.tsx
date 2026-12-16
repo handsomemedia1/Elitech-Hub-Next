@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Compass, Laptop, Target } from '@/components/icons';
+import PriceDisplay from '@/components/PriceDisplay';
+import { getNextCohort } from '@/lib/cohort';
 import styles from './nextStep.module.css';
 
 type Post = { title?: string | null; slug?: string | null; category?: string | null; tags?: string[] | null };
@@ -44,8 +46,16 @@ function pick(post: Post) {
   };
 }
 
-export function ArticleNextStep({ post }: { post: Post }) {
+/** Articles for business owners, where a beginner course would be out of place. */
+function isForBusinesses(post: Post) {
+  const text = [post.title, post.slug].join(' ').toLowerCase();
+  return /website|business|compliance|ndpa|penetration|staff|governance/.test(text);
+}
+
+export async function ArticleNextStep({ post }: { post: Post }) {
   const s = pick(post);
+  const showCourse = !isForBusinesses(post);
+  const cohort = showCourse ? await getNextCohort() : null;
   return (
     <aside className={styles.box} aria-label="Suggested next step">
       <span className={styles.icon}>{s.icon}</span>
@@ -61,6 +71,14 @@ export function ArticleNextStep({ post }: { post: Post }) {
             {s.secondary.label}
           </Link>
         </div>
+        {showCourse && (
+          <p className={styles.course}>
+            <strong>Learn it live:</strong> our 6-week online class for beginners is{' '}
+            <PriceDisplay courseId="ai_training" fallback="₦100,000" />
+            {cohort ? ` and starts ${cohort.label}` : ''}.{' '}
+            <Link href="/ai-training">See the course</Link>
+          </p>
+        )}
       </div>
     </aside>
   );

@@ -406,7 +406,13 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/blog-posts/cybersecurity-bootcamp-guaranteed-internship.html',
-        destination: '/programs/cybersecurity-bootcamp',
+        destination: '/ai-training',
+        permanent: true,
+      },
+      // The retired 6-week bootcamp became the AI-Powered Cybersecurity Programme.
+      {
+        source: '/programs/cybersecurity-bootcamp',
+        destination: '/ai-training',
         permanent: true,
       },
       // Old static-site URLs that were still listed in the legacy sitemap.xml

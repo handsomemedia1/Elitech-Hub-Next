@@ -6,6 +6,7 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
 import TestimonialsMarquee from "@/components/TestimonialsMarquee";
+import { getNextCohort, type Cohort } from "@/lib/cohort";
 import FAQAccordion from "@/components/FAQAccordion";
 import NewsletterForm from "@/components/NewsletterForm";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -23,26 +24,9 @@ import {
 } from '@/components/icons';
 import { Flame as IconFlame, Star as IconStar } from '@/components/icons';
 
-/**
- * True when the cohort start date set in admin settings (e.g. "January 12")
- * is still ahead. Stale dates such as a June start shown in November are hidden.
- */
-function upcomingCohort(month: string): boolean {
-  if (!month) return false;
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  for (const year of [now.getFullYear(), now.getFullYear() + 1]) {
-    const d = new Date(`${month} ${year}`);
-    if (isNaN(d.getTime())) return false;
-    const days = (d.getTime() - today.getTime()) / 86400000;
-    if (days >= 0 && days <= 150) return true;
-  }
-  return false;
-}
-
 export default function Home() {
   const [latestPost, setLatestPost] = React.useState<any>(null);
-  const [cohortData, setCohortData] = React.useState({ month: 'June 8', seats: '10' });
+  const [cohort, setCohort] = React.useState<Cohort | null>(null);
 
   React.useEffect(() => {
     async function fetchData() {
@@ -60,19 +44,7 @@ export default function Home() {
         setLatestPost(posts[0]);
       }
 
-      // Fetch cohort settings
-      const { data: settings } = await supabase
-        .from('site_settings')
-        .select('*')
-        .eq('setting_key', 'elitechub_cohort')
-        .single();
-        
-      if (settings && settings.setting_value) {
-        setCohortData({
-          month: settings.setting_value.month || 'June 8',
-          seats: settings.setting_value.seats || '10'
-        });
-      }
+      setCohort(await getNextCohort());
     }
     fetchData();
   }, []);
@@ -441,8 +413,8 @@ export default function Home() {
         <AnimateOnScroll direction="up" delay={200}>
           <div className="glass-panel" style={{ maxWidth: '600px', margin: '0 auto', textAlign: 'center', padding: '2.5rem' }}>
             <p style={{ fontSize: '1.1rem', color: 'var(--color-text-primary)', fontWeight: 500, marginBottom: '1.5rem' }}>
-              {upcomingCohort(cohortData.month)
-                ? <>The next cohort starts {cohortData.month}. Only <strong>{cohortData.seats} seats</strong> available.</>
+              {cohort
+                ? <>The next 6-week class starts <strong>{cohort.label}</strong>.{cohort.seats ? <> It has <strong>{cohort.seats} seats</strong>.</> : null}</>
                 : <>Enrolment is open for the next cohort. Apply now to reserve your seat.</>}
             </p>
             <Link href="/programs" className="premium-button">

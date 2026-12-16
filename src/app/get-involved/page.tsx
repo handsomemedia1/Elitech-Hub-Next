@@ -103,7 +103,7 @@ export default function GetInvolvedPage() {
                   Our hands-on training programs are designed to take you from beginner to job-ready professional. Join hundreds of successful graduates working in top companies.
                 </p>
                 <ul className={styles.benefitsList}>
-                  <li>16-Week Professional Program with guaranteed internship</li>
+                  <li>16-Week Professional Program with internship experience</li>
                   <li>Industry-recognized certification prep (CEH, Security+, CompTIA)</li>
                   <li>1-on-1 mentorship from cybersecurity professionals</li>
                   <li>Lifetime access to our alumni network and Discord community</li>

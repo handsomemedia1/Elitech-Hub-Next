@@ -5,6 +5,7 @@ import styles from './ai-training.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import Link from 'next/link';
 import PriceDisplay from '@/components/PriceDisplay';
+import { getNextCohort } from '@/lib/cohort';
 import { 
   Zap, Calendar, Clock, Laptop, Flame, ArrowRight,
   Briefcase, Bot, Award, GraduationCap, Code2, Shield,
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'AI Powered Cybersecurity Training | 6 Weeks | ₦100,000 | Elitech Hub Nigeria',
-    description: 'The only AI-integrated cybersecurity bootcamp in Nigeria. PowerShell, Python, Ubuntu, AI Security Systems. Virtual. Starts June 2026.',
+    description: 'Live weekend classes online: PowerShell, Python, Ubuntu and AI security systems. Beginner friendly, with a certificate and internship experience.',
     url: 'https://www.elitechub.com/ai-training',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
@@ -39,10 +40,73 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.elitechub.com/ai-training' },
 };
 
+// Refresh hourly, so a new start date saved in Admin > Settings shows up here.
+export const revalidate = 3600;
 
-export default function AITrainingPage() {
+const FAQS = [
+  {
+    q: 'Can I become a cybersecurity professional in just 6 weeks?',
+    a: 'Honestly, no. Six weeks is an entry point. It gives you the foundations and basic practical skills to start, then the internship experience helps you put them to work. Real mastery takes continued learning and practice.',
+  },
+  {
+    q: 'Do I need prior experience?',
+    a: 'No. If you can use a computer and have internet access, you are ready to start.',
+  },
+  {
+    q: 'When are classes held?',
+    a: 'Classes are live and online at weekends, so you do not need to quit your job or pause school.',
+  },
+  {
+    q: 'What equipment do I need?',
+    a: 'A laptop with at least 8GB of RAM (16GB recommended) and a reliable internet connection.',
+  },
+  {
+    q: 'What happens after the training?',
+    a: 'You move into an unpaid internship phase to gain workflow experience. We do not guarantee employment, but you leave with project work and a certificate anyone can verify on our website.',
+  },
+  {
+    q: 'Can I get a refund?',
+    a: 'Payments are non-refundable, so please ask us any questions on WhatsApp before you pay.',
+  },
+];
+
+export default async function AITrainingPage() {
+  const cohort = await getNextCohort();
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      '@id': 'https://www.elitechub.com/programs#ai6week',
+      name: 'AI-Powered Cybersecurity Programme (6 Weeks)',
+      description: 'Live weekend classes online covering Linux, PowerShell, Python and AI security systems for beginners.',
+      url: 'https://www.elitechub.com/ai-training',
+      inLanguage: 'en',
+      provider: { '@type': 'Organization', '@id': 'https://www.elitechub.com/#organization', name: 'Elitech Hub', sameAs: 'https://www.elitechub.com' },
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'Online',
+        courseWorkload: 'PT15H',
+        ...(cohort && { startDate: cohort.iso }),
+      },
+      offers: {
+        '@type': 'Offer',
+        category: 'Paid',
+        price: '100000',
+        priceCurrency: 'NGN',
+        availability: 'https://schema.org/InStock',
+        url: 'https://www.elitechub.com/apply?program=ai6',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ];
+
   return (
     <PageLayout>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* Hero Section */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
@@ -59,21 +123,23 @@ export default function AITrainingPage() {
             </p>
             
             <div className={styles.heroMeta}>
-              <span><Calendar size={18} /> Starts June 8th, 2026</span>
-              <span><Clock size={18} /> 6 Weeks (Virtual)</span>
+              <span><Calendar size={18} /> {cohort ? `Starts ${cohort.longLabel}` : 'Enrolling for the next class'}</span>
+              <span><Clock size={18} /> 6 Weeks, Live Online at Weekends</span>
               <span><Laptop size={18} /> Beginner Friendly</span>
             </div>
 
-            <div className={styles.scarcityBlock}>
-              <div className={styles.scarcityTitle}>
-                <Flame size={20} /> Next Cohort is filling fast
+            {cohort?.seats && (
+              <div className={styles.scarcityBlock}>
+                <div className={styles.scarcityTitle}>
+                  <Flame size={20} /> {cohort.seats} seats in this class
+                </div>
+                <p className={styles.scarcityText}>We keep it small so every student gets attention.</p>
               </div>
-              <p className={styles.scarcityText}>Only 15 spots remaining for personalized mentorship.</p>
-            </div>
+            )}
 
             <div className={styles.actionButtons}>
-              <Link href="/apply" className={`${styles.ctaBtn} ${styles.pulse}`}>
-                Apply For Cohort <ArrowRight size={20} />
+              <Link href="/apply?program=ai6" className={`${styles.ctaBtn} ${styles.pulse}`}>
+                Apply for This Class <ArrowRight size={20} />
               </Link>
             </div>
           </AnimateOnScroll>
@@ -109,7 +175,7 @@ export default function AITrainingPage() {
                 </div>
                 <div>
                   <strong style={{ color: 'white', display: 'block', fontSize: '1.1rem', marginBottom: '0.25rem' }}>Verified Certificate</strong>
-                  <span style={{ color: '#94a3b8', fontSize: '0.95rem' }}>Blockchain-verified credentials</span>
+                  <span style={{ color: '#94a3b8', fontSize: '0.95rem' }}>Anyone can check it at elitechub.com/verify</span>
                 </div>
               </div>
             </div>
@@ -194,11 +260,11 @@ export default function AITrainingPage() {
             <div className={styles.pricingBox}>
               <h3 style={{ color: 'white', fontSize: '2rem', marginBottom: '0.5rem' }}>Full Program Access</h3>
               <div className={styles.priceTag}><PriceDisplay courseId="ai_training" fallback="₦100,000" /></div>
-              <p style={{ color: '#94a3b8', fontSize: '1.1rem', marginBottom: '2rem' }}>One-time payment</p>
+              <p style={{ color: '#94a3b8', fontSize: '1.1rem', marginBottom: '2rem' }}>One-time payment{cohort ? ` · Starts ${cohort.label}` : ''}</p>
               
               <ul className={styles.checklist}>
                 <li><CheckCircle2 size={22} /> Live Weekend Classes</li>
-                <li><CheckCircle2 size={22} /> 1-on-1 Dedicated Mentorship</li>
+                <li><CheckCircle2 size={22} /> Verifiable Certificate</li>
                 <li><CheckCircle2 size={22} /> Hands-on Practical Lab Assignments</li>
                 <li><CheckCircle2 size={22} /> Unpaid Internship Experience</li>
                 <li><CheckCircle2 size={22} /> Resume Building & Interview Prep</li>
@@ -208,6 +274,26 @@ export default function AITrainingPage() {
                 Secure Your Spot Now <ArrowRight size={20} />
               </Link>
             </div>
+          </div>
+        </section>
+      </AnimateOnScroll>
+
+      {/* Questions people ask before paying */}
+      <AnimateOnScroll>
+        <section className={layoutStyles.section}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>Questions Before You Apply</h2>
+            <div className={styles.faqList}>
+              {FAQS.map((f) => (
+                <details key={f.q} className={styles.faqItem}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className={styles.faqMore}>
+              Want something deeper? See the <Link href="/programs/professional">16-Week Professional Programme</Link>.
+            </p>
           </div>
         </section>
       </AnimateOnScroll>

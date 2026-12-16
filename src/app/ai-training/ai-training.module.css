@@ -378,3 +378,41 @@
   flex-shrink: 0;
 }
 
+
+/* Questions before you apply */
+.faqList {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.faqItem summary {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faqItem p {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.faqMore {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.faqMore a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}

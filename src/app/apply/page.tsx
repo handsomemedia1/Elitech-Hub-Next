@@ -4,6 +4,7 @@ import ApplyForm from './ApplyForm';
 import styles from './apply.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
+import { getNextCohort } from '@/lib/cohort';
 import { 
   Rocket, 
   Users, 
@@ -40,7 +41,11 @@ export const metadata = {
 };
 
 
-export default function ApplyPage() {
+// Refresh hourly, so a new start date saved in Admin > Settings shows up here.
+export const revalidate = 3600;
+
+export default async function ApplyPage() {
+  const cohort = await getNextCohort();
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -56,7 +61,7 @@ export default function ApplyPage() {
       name: 'Elitech Hub',
       url: 'https://www.elitechub.com',
       potentialAction: [
-        { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=bootcamp6', name: 'Apply for 6-Week Bootcamp' },
+        { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=ai6', name: 'Apply for the 6-Week AI-Powered Cybersecurity Programme' },
         { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=prof16', name: 'Apply for 16-Week Professional Program' },
         { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=corporate', name: 'Apply for Corporate Training' },
       ],
@@ -76,10 +81,11 @@ export default function ApplyPage() {
         <section style={{ padding: '2rem 5% 0', maxWidth: '900px', margin: '0 auto' }}>
           <AnimateOnScroll direction="fade">
             <p style={{ textAlign: 'center', color: 'var(--color-accent-bright)', fontWeight: 800, letterSpacing: '0.12em', fontSize: '0.78rem', marginBottom: '0.75rem' }}>CHOOSE YOUR PROGRAM</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1rem', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
               {[
-                { href: '/programs/cybersecurity-bootcamp', label: '6-Week Bootcamp', price: <PriceDisplay courseId="bootcamp" fallback="₦100,000" />, color: '#ef4444' },
-                { href: '/programs/professional', label: '16-Week Professional', price: <><PriceDisplay courseId="professional" fallback="₦300,000" /> · Internship</>, color: '#a855f7' },
+                { href: '/ai-training', label: '6-Week AI-Powered Cybersecurity', price: <PriceDisplay courseId="ai_training" fallback="₦100,000" />, color: '#ef4444' },
+                { href: '/programs#ai-security', label: '8-Week AI Security', price: <PriceDisplay courseId="ai_security" fallback="₦200,000" />, color: '#8b5cf6' },
+                { href: '/programs/professional', label: '16-Week Professional', price: <><PriceDisplay courseId="professional" fallback="₦350,000" /> · Internship</>, color: '#a855f7' },
                 { href: '/programs/corporate-training', label: 'Corporate Training', price: 'Custom quote', color: '#06b6d4' },
               ].map((p) => (
                 <a key={p.href} href={p.href} style={{ display: 'block', background: 'var(--color-bg-panel)', border: `1px solid ${p.color}33`, borderRadius: '12px', padding: '1.25rem', textDecoration: 'none', textAlign: 'center', transition: 'border-color 0.2s' }}>
@@ -95,10 +101,10 @@ export default function ApplyPage() {
         {/* Page Hero */}
         <section className={styles.hero}>
           <AnimateOnScroll direction="fade">
-            <span className={styles.label}>Join The Next Cohort</span>
+            <span className={styles.label}>{cohort ? `6-Week Class Starts ${cohort.label}` : 'Join The Next Class'}</span>
             <h1 className={styles.title}>Begin Your Cybersecurity Journey</h1>
             <p className={styles.subtitle}>
-              300+ students trained. 100% internship rate. Your success starts here.
+              300+ students trained. Live classes, hands-on labs and internship experience.
             </p>
           </AnimateOnScroll>
         </section>
@@ -139,9 +145,9 @@ export default function ApplyPage() {
               <div className={styles.cardIcon}>
                 <Users size={40} color="#22d3ee" />
               </div>
-              <h3 className={styles.cardTitle}>Limited Seats</h3>
+              <h3 className={styles.cardTitle}>{cohort?.seats ? `${cohort.seats} Seats` : 'Small Classes'}</h3>
               <p className={styles.cardText}>
-                We keep our class sizes small to ensure personalized attention and direct mentorship for every student.
+                We keep class sizes small so every student gets personal attention.
               </p>
             </div>
           </AnimateOnScroll>
@@ -150,9 +156,11 @@ export default function ApplyPage() {
               <div className={styles.cardIcon}>
                 <Rocket size={40} color="#f59e0b" />
               </div>
-              <h3 className={styles.cardTitle}>Cohort Starting Soon</h3>
+              <h3 className={styles.cardTitle}>{cohort ? `Starts ${cohort.label}` : 'Next Class'}</h3>
               <p className={styles.cardText}>
-                The next rigorous cybersecurity bootcamp cohort is starting in a few weeks. Secure your spot now before it closes.
+                {cohort
+                  ? `The next 6-week class begins on ${cohort.longLabel}. Classes are live and online at weekends.`
+                  : 'Apply now and we will tell you the next start date. Classes are live and online.'}
               </p>
             </div>
           </AnimateOnScroll>
@@ -193,8 +201,8 @@ export default function ApplyPage() {
                 <li>
                   <span className={styles.infoIcon}><Check size={16} /></span>
                   <div>
-                    <strong style={{ color: '#f8fafc' }}>Pay in exactly 2 Installments (16-Week class only)</strong><br/>
-                    We support monthly payment splits. Begin your training with an initial deposit.
+                    <strong style={{ color: '#f8fafc' }}>Pay in 2 Installments (16-Week class only)</strong><br/>
+                    Pay part now and the rest in a second installment. Ask us for the dates before you pay.
                   </div>
                 </li>
                 <li>
