@@ -34,7 +34,7 @@ export default function FAQPage() {
         },
         {
           q: 'What happens after the training?',
-          a: 'After training, you enter the internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios and verifiable certificates to make you highly employable.'
+          a: 'Every programme ends with an internship phase: 2 weeks in the 6-week and 8-week programmes, and 4 weeks in the 16-week programme. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios and verifiable certificates to make you highly employable.'
         },
         {
           q: 'Do I need prior IT experience?',

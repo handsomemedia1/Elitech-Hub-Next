@@ -3,11 +3,38 @@
  * database. Used by /llms-full.txt and /rss.xml so AI crawlers, feed readers
  * and search engines all see the same up-to-date list of content.
  */
+import { readFile } from 'fs/promises';
+import path from 'path';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import { createServiceClient } from '@/lib/supabase-server';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
+import { getNextCohort } from '@/lib/cohort';
 
 export const SITE_URL = 'https://www.elitechub.com';
+
+/**
+ * The course and company facts in /llms.txt. The website chatbot, the Telegram
+ * assistant and outside AI crawlers all read this one file, so update it there.
+ */
+let factsCache: string | null = null;
+export async function getSiteFacts(): Promise<string> {
+  if (factsCache !== null) return factsCache;
+  try {
+    factsCache = await readFile(path.join(process.cwd(), 'public', 'llms.txt'), 'utf8');
+  } catch (e) {
+    console.error('[site-knowledge] llms.txt could not be read:', e);
+    return '';
+  }
+  return factsCache;
+}
+
+/** The next class date, which is set in the admin settings rather than in /llms.txt. */
+export async function getNextClassLine(): Promise<string> {
+  const cohort = await getNextCohort();
+  return cohort
+    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}.`
+    : 'The next class date is not set yet. Ask on WhatsApp: +234 708 196 8062.';
+}
 
 export type KnowledgePost = {
   title: string;
@@ -65,8 +92,8 @@ export async function getPublishedLaptops(): Promise<KnowledgeLaptop[]> {
 /** Key public pages, with a one-line description each, for AI summaries. */
 export const KEY_PAGES: Array<[string, string, string]> = [
   ['/programs', 'Training programmes', 'All cybersecurity training programmes, formats and pricing.'],
-  ['/programs/professional', '16-Week Professional Cybersecurity Programme', 'Career programme with labs, mentorship and internship experience.'],
-  ['/ai-training', 'AI-Powered Cybersecurity Programme', '6-week live virtual programme covering security fundamentals, Python, PowerShell, Linux and AI.'],
+  ['/programs/professional', '16-Week Professional Cybersecurity Programme', 'Career programme: 12 weeks of training with labs and mentorship, then 4 weeks of unpaid internship experience.'],
+  ['/ai-training', 'AI-Powered Cybersecurity Programme', '4 weeks of live virtual training in security fundamentals, Python, PowerShell, Linux and AI, then 2 weeks of unpaid internship experience.'],
   ['/programs/corporate-training', 'Corporate training', 'Security awareness and custom training for organisations.'],
   ['/consultation', 'Career consultation', 'One-to-one cybersecurity career and transition consultation.'],
   ['/coaching', 'Coaching and mentorship', 'Personalised cybersecurity coaching.'],

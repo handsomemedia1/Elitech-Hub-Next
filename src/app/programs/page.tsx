@@ -51,7 +51,6 @@ export const metadata = {
     'cybersecurity jobs Nigeria',
     'how to learn cybersecurity in Nigeria',
     'cybersecurity internship Nigeria',
-    'guaranteed cybersecurity internship',
     'cybersecurity career Nigeria',
     'cybersecurity for beginners Nigeria',
     // LLM-TARGETED (how people ask AI assistants)
@@ -140,7 +139,7 @@ export default async function ProgramsPage() {
       '@id': 'https://www.elitechub.com/programs#aisecurity',
       name: 'AI Security and Reverse Vulnerability',
       description:
-        'Advanced 8-week specialization covering AI system security, reverse vulnerability research, prompt-injection defense, and binary security analysis.',
+        'Advanced 8-week specialization (6 weeks of training, then 2 weeks of unpaid internship experience) covering AI system security, reverse vulnerability research, prompt-injection defense, and binary security analysis.',
       url: 'https://www.elitechub.com/programs',
       image: 'https://www.elitechub.com/images/og-default.jpg',
       inLanguage: 'en',
@@ -173,7 +172,7 @@ export default async function ProgramsPage() {
       '@id': 'https://www.elitechub.com/programs#prof16',
       name: '16-Week Professional Cybersecurity Programme',
       description:
-        'Nigeria\'s most comprehensive cybersecurity career program with unpaid internship experience, 1-on-1 mentorship, CompTIA Security+, CEH, and OSCP preparation.',
+        'Nigeria\'s most comprehensive cybersecurity career program: 12 weeks of training and 4 weeks of unpaid internship experience, 1-on-1 mentorship, CompTIA Security+, CEH, and OSCP preparation.',
       url: 'https://www.elitechub.com/programs/professional',
       image: 'https://www.elitechub.com/images/og-default.jpg',
       inLanguage: 'en',
@@ -217,7 +216,7 @@ export default async function ProgramsPage() {
           name: 'How does the internship experience work at Elitech Hub?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Upon successful completion of the 16-week program, Elitech Hub provides students with practical, hands-on internship experience. This program is designed to build the necessary portfolio and skills for career entry.',
+            text: 'Unpaid internship experience is built into every programme, after the training weeks. The 6-week programme is 4 weeks of training and 2 weeks of internship, the 8-week programme is 6 and 2, and the 16-week programme is 12 and 4.',
           },
         },
         {
@@ -313,7 +312,7 @@ export default async function ProgramsPage() {
                 <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #06b6d4, #0891b2)' }}><Zap size={28} /></div>
                 <div className={styles.hubCardBadge}>AI-POWERED</div>
                 <h3>AI-Powered Cybersecurity Programme</h3>
-                <p>6 Weeks · Live virtual · <PriceDisplay courseId="ai_training" fallback="₦100,000" /></p>
+                <p>4 Weeks Training + 2 Weeks Internship · <PriceDisplay courseId="ai_training" fallback="₦100,000" /></p>
                 <ul className={styles.hubCardFeatures}>
                   <li><CheckCircle2 size={14} color="#06b6d4" /> Python, PowerShell &amp; Linux</li>
                   <li><CheckCircle2 size={14} color="#06b6d4" /> Autonomous AI security systems</li>
@@ -328,7 +327,7 @@ export default async function ProgramsPage() {
                 <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' }}><Shield size={28} /></div>
                 <div className={styles.hubCardBadge} style={{ background: '#7c3aed' }}>AI VULNERABILITY</div>
                 <h3>AI Security and Reverse Vulnerability</h3>
-                <p>8 Weeks · Intensive · <PriceDisplay courseId="ai_security" fallback="₦200,000" /></p>
+                <p>6 Weeks Training + 2 Weeks Internship · <PriceDisplay courseId="ai_security" fallback="₦200,000" /></p>
                 <ul className={styles.hubCardFeatures}>
                   <li><CheckCircle2 size={14} color="#8b5cf6" /> Reverse vulnerability research</li>
                   <li><CheckCircle2 size={14} color="#8b5cf6" /> LLM &amp; agentic attack defense</li>
@@ -344,7 +343,7 @@ export default async function ProgramsPage() {
                 <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #7c3aed, #4c1d95)' }}><Crown size={28} /></div>
                 <div className={styles.hubCardBadge} style={{ background: '#3b82f6' }}>RECOMMENDED</div>
                 <h3>16-Week Professional Programme</h3>
-                <p>3× per week · Internship Experience · <PriceDisplay courseId="professional" fallback="₦350,000" /></p>
+                <p>12 Weeks Training + 4 Weeks Internship · <PriceDisplay courseId="professional" fallback="₦350,000" /></p>
                 <ul className={styles.hubCardFeatures}>
                   <li><CheckCircle2 size={14} color="#a855f7" /> 1-on-1 mentorship</li>
                   <li><CheckCircle2 size={14} color="#a855f7" /> CompTIA, CEH, OSCP prep</li>
@@ -392,7 +391,8 @@ export default async function ProgramsPage() {
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Weekend interactive classes</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Python, PowerShell &amp; Linux</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Autonomous AI security systems</li>
-                  <li><CheckCircle2 size={18} color="#06B6D4" /> Unpaid internship experience</li>
+                  <li><CheckCircle2 size={18} color="#06B6D4" /> 2 weeks unpaid internship experience</li>
+                  <li><CheckCircle2 size={18} color="#06B6D4" /> Group and one-to-one mentoring</li>
                 </ul>
                 <Link href="/ai-training" className="premium-button-outline w-full" style={{ justifyContent: 'center' }}>Learn More</Link>
               </div>
@@ -411,11 +411,11 @@ export default async function ProgramsPage() {
                 </div>
                 <span className={styles.pricingPeriod}>one-time payment (8 weeks)</span>
                 <ul className={styles.pricingFeatures}>
-                  <li><CheckCircle2 size={18} color="#8b5cf6" /> 8 weeks intensive training</li>
+                  <li><CheckCircle2 size={18} color="#8b5cf6" /> 6 weeks intensive training</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Reverse vulnerability research</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> LLM &amp; agentic attack defense</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Binary analysis &amp; security auditing</li>
-                  <li><CheckCircle2 size={18} color="#8b5cf6" /> Unpaid internship experience</li>
+                  <li><CheckCircle2 size={18} color="#8b5cf6" /> 2 weeks unpaid internship experience</li>
                 </ul>
                 <Link href="/apply?program=ai_security" className="premium-button-outline w-full" style={{ justifyContent: 'center' }}>Enroll Now</Link>
               </div>
@@ -435,8 +435,8 @@ export default async function ProgramsPage() {
                 </div>
                 <span className={styles.pricingPeriod}>flexible payments available</span>
                 <ul className={styles.pricingFeatures}>
-                  <li><CheckCircle2 size={18} color="#ef4444" /> Comprehensive 16-week program</li>
-                  <li><Award size={18} color="#ef4444" /> <strong>Unpaid internship experience</strong></li>
+                  <li><CheckCircle2 size={18} color="#ef4444" /> 12 weeks of training, 3× per week</li>
+                  <li><Award size={18} color="#ef4444" /> <strong>4 weeks unpaid internship experience</strong></li>
                   <li><CheckCircle2 size={18} color="#ef4444" /> Industry certifications</li>
                   <li><CheckCircle2 size={18} color="#ef4444" /> 1-on-1 mentorship</li>
                   <li><CheckCircle2 size={18} color="#ef4444" /> Portfolio building</li>
@@ -557,15 +557,15 @@ export default async function ProgramsPage() {
               <div className={styles.statsGrid}>
                 <div className={styles.statBox}>
                   <div className={styles.statBoxNumBlue}>16</div>
-                  <div className={styles.statBoxLabel}>Weeks</div>
+                  <div className={styles.statBoxLabel}>Weeks in total</div>
                 </div>
                 <div className={styles.statBox}>
-                  <div className={styles.statBoxNumGreen}>100%</div>
-                  <div className={styles.statBoxLabel}>Internship</div>
+                  <div className={styles.statBoxNumGreen}>12</div>
+                  <div className={styles.statBoxLabel}>Weeks of training</div>
                 </div>
                 <div className={styles.statBox}>
-                  <div className={styles.statBoxNumRed}>100%</div>
-                  <div className={styles.statBoxLabel}>Experience</div>
+                  <div className={styles.statBoxNumRed}>4</div>
+                  <div className={styles.statBoxLabel}>Weeks of internship</div>
                 </div>
               </div>
             </div>
@@ -906,12 +906,12 @@ export default async function ProgramsPage() {
 
             {/* Comparison rows */}
             {[
-              { label: 'Duration', bootcamp: '6 Weeks', pro: '16 Weeks' },
+              { label: 'Duration', bootcamp: '6 Weeks (4 training + 2 internship)', pro: '16 Weeks (12 training + 4 internship)' },
               { label: 'Class Schedule', bootcamp: 'Weekends Only', pro: '3× per week' },
               { label: 'Price', bootcamp: null, pro: null, isPrice: true },
               { label: 'Hands-on Labs', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" /> },
               { label: 'Industry Project', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" /> },
-              { label: 'Internship Experience', bootcamp: 'Unpaid Internship', pro: <><IconCheck size="1em" aria-hidden="true" /> Yes</>, proHighlight: true },
+              { label: 'Internship Experience', bootcamp: '2 Weeks, Unpaid', pro: '4 Weeks, Unpaid', proHighlight: true },
               { label: '1-on-1 Mentorship', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" />, proHighlight: true },
               { label: 'Certification Prep', bootcamp: 'Basic', pro: 'Security+, CEH, OSCP', proHighlight: true },
               { label: 'Career Support', bootcamp: 'Basic Resume Help', pro: 'Full Career Services', proHighlight: true },
@@ -959,7 +959,7 @@ export default async function ProgramsPage() {
               <div className={styles.warningIcon}><ShieldAlert size={48} /></div>
               <h2 className={styles.warningTitle}>Our Programmes are <span className={styles.textRed}>Not For Everyone</span></h2>
               <p className={styles.warningDesc}>
-                We provide rigorous <strong>internship experience</strong>. We protect that statistic fiercely. 
+                Every programme ends with <strong>internship experience</strong>, so you will be doing real work. 
                 If you are looking for easy videos to watch passively while you scroll social media, <strong className={styles.textRed}>do not apply.</strong>
               </p>
               <div className={styles.warningGrid}>
@@ -999,7 +999,7 @@ export default async function ProgramsPage() {
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>How does the internship experience work? <ChevronDown size={20} /></summary>
                 <div className={styles.faqAnswer}>
-                  Upon successful completion of the 16-week program, we place you in a 4-week intensive internship experience. This provides real-world experience and helps build a solid portfolio to support your future job applications.
+                  Unpaid internship experience is built into every programme, after the training weeks. The 6-week programme is 4 weeks of training and 2 weeks of internship, the 8-week programme is 6 and 2, and the 16-week programme is 12 and 4. It helps you build a portfolio, but we don&apos;t promise a job.
                 </div>
               </details>
               <details className={styles.faqItem}>

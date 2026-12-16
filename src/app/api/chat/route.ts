@@ -1,9 +1,8 @@
 import { streamText } from 'ai';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { NextResponse } from 'next/server';
-import { readFile } from 'fs/promises';
-import path from 'path';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
+import { getNextClassLine, getSiteFacts } from '@/lib/site-knowledge';
 
 export const runtime = 'nodejs';
 
@@ -41,18 +40,6 @@ function cleanMessages(input: unknown): ChatMessage[] {
   // conversation to open with a user turn, so drop any leading assistant turns.
   while (cleaned.length && cleaned[0].role === 'assistant') cleaned.shift();
   return cleaned;
-}
-
-/** The same summary AI crawlers read in /llms.txt, so the bot and the web agree. */
-let knowledgeCache: string | null = null;
-async function getKnowledge(): Promise<string> {
-  if (knowledgeCache !== null) return knowledgeCache;
-  try {
-    knowledgeCache = await readFile(path.join(process.cwd(), 'public', 'llms.txt'), 'utf8');
-  } catch {
-    knowledgeCache = '';
-  }
-  return knowledgeCache;
 }
 
 export async function POST(req: Request) {
@@ -99,13 +86,17 @@ export async function POST(req: Request) {
       if (prof) professionalPrice = `₦${prof.amount.toLocaleString()}`;
     }
 
+    const cohortLine = await getNextClassLine();
+
     const dynamicPrompt = `You are Elitech Hub's friendly AI Admissions Counselor. 
 Your goal is to answer questions about our training programmes and digital services, and encourage the user to apply.
 
 Official Active Programmes:
 1. AI-Powered Cybersecurity Programme (6 Weeks): Fundamentals of cybersecurity, Python, PowerShell, Linux, and autonomous AI systems. 4 weeks of live weekend training, then 2 weeks of unpaid internship experience, with group and one-to-one mentoring. Usually 10 to 15 students per class. Cost: ${aiTrainingPrice}. 100% virtual.
-2. AI Security and Reverse Vulnerability (8 Weeks): Advanced vulnerability research, reverse engineering, binary analysis, LLM defenses. Cost: ${aiSecurityPrice}. 100% virtual live.
-3. 16-Week Professional Cybersecurity Programme: Comprehensive career training, advanced hands-on labs, 1-on-1 mentorship, unpaid internship experience. Cost: ${professionalPrice}. 100% virtual live. Split payments allowed (Maximum of exactly 2 installments).
+2. AI Security and Reverse Vulnerability (8 Weeks): Advanced vulnerability research, reverse engineering, binary analysis, LLM defenses. 6 weeks of training, then 2 weeks of unpaid internship experience. Cost: ${aiSecurityPrice}. 100% virtual live.
+3. 16-Week Professional Cybersecurity Programme: Comprehensive career training, advanced hands-on labs, 1-on-1 mentorship. 12 weeks of training, then 4 weeks of unpaid internship experience. Cost: ${professionalPrice}. 100% virtual live. Split payments allowed (Maximum of exactly 2 installments).
+The internship weeks are included in the programme length, not added after it.
+${cohortLine}
 Note: The traditional general bootcamp is retired and upgraded into the AI-Powered Cybersecurity Programme.
 
 Tone: Professional, highly encouraging, enthusiastic. Use emojis sparingly.
@@ -118,7 +109,7 @@ CRITICAL RULES:
 - If asked about contacting humans, tell them to email info@elitechub.com or use WhatsApp +2347081968062.
 - If they ask for something you don't know, tell them to use the Contact form.`;
 
-    const knowledge = await getKnowledge();
+    const knowledge = await getSiteFacts();
     const systemPrompt = knowledge
       ? `${dynamicPrompt}\n\nReference facts about Elitech Hub (prices above take priority over any price here):\n${knowledge}`
       : dynamicPrompt;

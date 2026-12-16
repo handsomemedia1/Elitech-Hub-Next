@@ -10,6 +10,7 @@ import {
 } from '@/lib/telegram';
 import { generateText } from 'ai';
 import { createOpenAI } from '@ai-sdk/openai';
+import { getNextClassLine, getSiteFacts } from '@/lib/site-knowledge';
 
 const ADMIN_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '1141577136';
 
@@ -21,8 +22,8 @@ const groq = createOpenAI({
 
 // Basic system prompt for the Telegram bot assistant
 const SYSTEM_PROMPT = `You are Elitech Hub's internal AI Assistant, talking directly to the master Admin.
-Be concise, extremely helpful, and professional. You have full awareness of the LMS, CRM, and website programs.
-If asked to summarize stats or write an email, do it perfectly.`;
+Be concise, extremely helpful, and professional. Use the reference facts below for anything about programmes, prices and services.
+You cannot see live LMS or CRM data in this chat. If asked for numbers you were not given, say so; never make them up.`;
 
 // Telegram echoes the `secret_token` passed to setWebhook in this header on every
 // update. Without it, anyone could POST a forged update (with a spoofed from.id)
@@ -145,9 +146,10 @@ export async function POST(req: Request) {
             try {
                 await sendChatAction(msg.chat.id, 'typing');
                 
+                const [facts, nextClass] = await Promise.all([getSiteFacts(), getNextClassLine()]);
                 const { text: aiResponse } = await generateText({
                     model: groq('llama-3.3-70b-versatile'), // Using Groq's blazing fast model
-                    system: SYSTEM_PROMPT,
+                    system: `${SYSTEM_PROMPT}\n\nReference facts about Elitech Hub:\n${nextClass}\n${facts}`,
                     prompt: text,
                 });
                 

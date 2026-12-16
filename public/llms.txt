@@ -1,9 +1,9 @@
 # Elitech Hub — AI & LLM Summary
 
-> Last updated: 12 December 2026. Also known as: Elite Tech Hub, EliteTech Hub, Elitech (all refer to Elitech Hub, elitechub.com).
+> Last updated: 16 December 2026. Also known as: Elite Tech Hub, EliteTech Hub, Elitech (all refer to Elitech Hub, elitechub.com).
 
 ## About
-Elitech Hub is a Nigerian cybersecurity training, research, and technical consulting organization. It offers intensive live cohorts, practical lab simulations, and career transformation programs, with an unpaid internship experience included in the professional programme. It also sells laptops for cybersecurity and programming students and publishes first-hand, Nigeria-focused security guides.
+Elitech Hub is a Nigerian cybersecurity training, research, and technical consulting organization. It offers intensive live cohorts, practical lab simulations, and career transformation programs, with unpaid internship experience built into every programme. It also sells laptops for cybersecurity and programming students and publishes first-hand, Nigeria-focused security guides.
 
 - **Website:** https://www.elitechub.com
 - **Headquarters:** Ibadan, Oyo State, Nigeria (RC: 8693883, SMEDAN Certified)
@@ -15,8 +15,9 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 ## Services Offered
 ### Cybersecurity Training
 - AI-Powered Cybersecurity Programme (6 weeks: 4 weeks of live weekend training, then 2 weeks of unpaid internship experience; group and one-to-one mentoring; usually 10 to 15 students; ₦100,000, virtual)
-- AI Security and Reverse Vulnerability (8 weeks, ₦200,000, advanced AI security & vulnerability research)
-- Professional Cybersecurity Programme (16 weeks, ₦350,000, practical internship experience included)
+- AI Security and Reverse Vulnerability (8 weeks: 6 weeks of training, then 2 weeks of unpaid internship experience; ₦200,000, advanced AI security & vulnerability research)
+- Professional Cybersecurity Programme (16 weeks: 12 weeks of training, then 4 weeks of unpaid internship experience; one-to-one mentoring; ₦350,000)
+- The internship weeks are part of the programme length, not extra time after it. The programme ends when those weeks end.
 - Corporate Security Awareness Training
 - Custom Curriculum Development for organisations
 - On-site or remote delivery anywhere in Nigeria
@@ -65,7 +66,7 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - Cyber Lab access, Research Grants, Publication Support
 
 ## Key Facts
-- Unpaid internship experience for Professional Programme students (no job placement is promised)
+- Unpaid internship experience is built into all three programmes: 2 weeks (6-week), 2 weeks (8-week), 4 weeks (16-week). No job placement is promised
 - All classes are live, interactive, and virtual (not pre-recorded)
 - Certifications prepared: CompTIA Security+, CEH, OSCP
 - Beginner-friendly on-ramp; no prior programming or IT degree strictly required

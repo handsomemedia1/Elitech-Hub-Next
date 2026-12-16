@@ -176,8 +176,8 @@ export default function Home() {
               <h3 className={styles.bentoTitle}>16-Week Professional</h3>
               <p className={styles.bentoPrice}><PriceDisplay courseId="professional" fallback="₦350,000" /></p>
               <ul className={styles.bentoFeatures}>
-                <li><CheckCircle2 size={16} className="text-accent" /> Comprehensive 16-week training</li>
-                <li><CheckCircle2 size={16} className="text-accent" /> 4-Week Unpaid Internship Experience</li>
+                <li><CheckCircle2 size={16} className="text-accent" /> 12 weeks of live training</li>
+                <li><CheckCircle2 size={16} className="text-accent" /> 4 weeks unpaid internship experience</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Industry certifications prep</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> 1-on-1 mentorship & alumni network</li>
               </ul>
@@ -196,7 +196,7 @@ export default function Home() {
               <h3 className={styles.bentoTitle} style={{ fontSize: '1.35rem' }}>AI Security and Reverse Vulnerability</h3>
               <p className={styles.bentoPrice}><PriceDisplay courseId="ai_security" fallback="₦200,000" /></p>
               <ul className={styles.bentoFeatures}>
-                <li><CheckCircle2 size={16} className="text-accent" /> 8-week advanced engineering</li>
+                <li><CheckCircle2 size={16} className="text-accent" /> 6 weeks training, 2 weeks internship</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Adversarial AI & prompt injection</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Binary reverse engineering & exploits</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Hands-on capstone labs</li>

@@ -1,10 +1,10 @@
-import { readFile } from 'fs/promises';
-import path from 'path';
 import {
   SITE_URL,
   KEY_PAGES,
   getPublishedPosts,
   getPublishedLaptops,
+  getNextClassLine,
+  getSiteFacts,
   isoDate,
 } from '@/lib/site-knowledge';
 
@@ -18,16 +18,17 @@ function oneLine(text: string | null | undefined): string {
 }
 
 export async function GET() {
-  let summary = '';
-  try {
-    summary = await readFile(path.join(process.cwd(), 'public', 'llms.txt'), 'utf8');
-  } catch {
-    summary = '# Elitech Hub\n\nNigeria-based cybersecurity training, research and digital services company.';
-  }
+  const summary =
+    (await getSiteFacts()) ||
+    '# Elitech Hub\n\nNigeria-based cybersecurity training, research and digital services company.';
 
-  const [posts, laptops] = await Promise.all([getPublishedPosts(), getPublishedLaptops()]);
+  const [posts, laptops, nextClass] = await Promise.all([
+    getPublishedPosts(),
+    getPublishedLaptops(),
+    getNextClassLine(),
+  ]);
 
-  const lines: string[] = [summary.trim(), ''];
+  const lines: string[] = [summary.trim(), '', '## Next Class', '', nextClass, ''];
 
   lines.push('## Key Pages', '');
   for (const [href, title, desc] of KEY_PAGES) {

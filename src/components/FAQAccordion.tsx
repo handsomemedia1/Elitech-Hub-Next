@@ -25,7 +25,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: "Do you offer job placement assistance?",
-    answer: "Yes! We have an aggressive career pipeline. Top-performing students are placed in our internal SOC (Security Operations Center) simulation and are highly recommended to our partner organizations for internships and junior analyst roles."
+    answer: "We help you prepare, but we don't promise a job. Every programme ends with unpaid internship experience (2 weeks in the 6 and 8-week programmes, 4 weeks in the 16-week one), so you leave with project work to show employers."
   }
 ];
 

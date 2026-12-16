@@ -8,11 +8,11 @@ import { Crown, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Award, Shield,
 
 export const metadata = {
   title: '16-Week Professional Cybersecurity Program',
-  description: 'A 16-week cybersecurity career program with internship experience, Security+ and CEH preparation, one-to-one mentorship and career support.',
+  description: 'A 16-week cybersecurity career program: 12 weeks of training, then 4 weeks of internship experience. Includes Security+ and CEH preparation, one-to-one mentorship and career support.',
   keywords: ['16 week cybersecurity program Nigeria', 'professional cybersecurity training Nigeria', 'cybersecurity career program Lagos', 'internship experience cybersecurity Nigeria', 'CompTIA Security+ training Nigeria', 'CEH certification Nigeria', 'cybersecurity mentorship Nigeria', 'cybersecurity career support Nigeria'],
   openGraph: {
     title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',
-    description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 16 weeks of intensive training, unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+    description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
     url: 'https://www.elitechub.com/programs/professional',
     siteName: 'Elitech Hub',
     images: [
@@ -29,7 +29,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',
-    description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 16 weeks of intensive training, unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+    description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
     images: ['https://www.elitechub.com/images/og-default.jpg'],
   },
   alternates: {
@@ -67,7 +67,7 @@ export default function ProfessionalProgramPage() {
       '@context': 'https://schema.org',
       '@type': 'Course',
       name: '16-Week Professional Cybersecurity Program',
-      description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 16 weeks of intensive training, unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+      description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
       provider: {
         '@type': 'Organization',
         name: 'Elitech Hub',
@@ -118,7 +118,7 @@ export default function ProfessionalProgramPage() {
           name: 'What happens after the training?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'After training, you enter the 4-week internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support, and verifiable certificates to make you highly employable.',
+            text: 'After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support, and verifiable certificates to make you highly employable.',
           },
         },
         {
@@ -134,7 +134,7 @@ export default function ProfessionalProgramPage() {
           name: 'How does the internship experience work?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Upon successful completion of the 16-week training, you transition into a 4-week remote or hybrid unpaid internship with one of our partner tech companies or within Elitech Hub to gain real-world workflow experience.',
+            text: 'After 12 weeks of training, the last 4 weeks are a remote or hybrid unpaid internship with one of our partner tech companies or within Elitech Hub to gain real-world workflow experience.',
           },
         },
         {
@@ -181,7 +181,7 @@ export default function ProfessionalProgramPage() {
             </div>
             <h1 className={styles.title}>16-Week Professional Cybersecurity Program</h1>
             <p className={styles.subtitle}>
-              Training is an entry point, not the finish line. Go from beginner to an industry-ready professional with hands-on labs, 4-week internship experience to bridge your learning to professional workflow, and robust career support.
+              Training is an entry point, not the finish line. Go from beginner to an industry-ready professional through 12 weeks of hands-on training and 4 weeks of unpaid internship experience, with career support along the way.
             </p>
             
             <div className={styles.statCards}>
@@ -246,8 +246,8 @@ export default function ProfessionalProgramPage() {
               <p className={styles.priceNote}>Flexible payment plans available (Max 2 installments)</p>
               </div>
               <ul className={styles.pricingFeatures}>
-                <li><CheckCircle2 className={styles.checkIcon} /> 16 weeks of intensive practical training</li>
-                <li><CheckCircle2 className={styles.checkIcon} /> 4-week post-training internship experience</li>
+                <li><CheckCircle2 className={styles.checkIcon} /> 12 weeks of intensive practical training</li>
+                <li><CheckCircle2 className={styles.checkIcon} /> 4 weeks of unpaid internship experience</li>
                 <li><CheckCircle2 className={styles.checkIcon} /> 1-on-1 industry mentorship</li>
                 <li><CheckCircle2 className={styles.checkIcon} /> Dedicated career support assistance</li>
                 <li><CheckCircle2 className={styles.checkIcon} /> Access to premium cyber labs</li>
@@ -306,8 +306,8 @@ export default function ProfessionalProgramPage() {
 
               <div className={styles.phaseCard}>
                 <div className={styles.phaseIndicator}>04</div>
-                <h3>Weeks 13-16: Career & Projects</h3>
-                <p>Consolidate your knowledge with capstone projects and prepare to enter the job market.</p>
+                <h3>Weeks 13-16: Internship & Projects</h3>
+                <p>Apply what you learned through internship experience and projects, and prepare to enter the job market.</p>
                 <ul className={styles.phaseList}>
                   <li>Capstone Industry Projects</li>
                   <li>Red Team vs Blue Team Exercises</li>
@@ -431,7 +431,7 @@ export default function ProfessionalProgramPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <div className={styles.faqContent}>
-                  After training, you enter the 4-week internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support, and verifiable certificates to make you highly employable.
+                  After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support, and verifiable certificates to make you highly employable.
                 </div>
               </details>
 
@@ -451,7 +451,7 @@ export default function ProfessionalProgramPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <div className={styles.faqContent}>
-                  Upon successful completion of the 16-week training, you transition into a 4-week remote or hybrid unpaid internship with one of our partner tech companies or within Elitech Hub to gain real-world workflow experience.
+                  After 12 weeks of training, the last 4 weeks are a remote or hybrid unpaid internship with one of our partner tech companies or within Elitech Hub to gain real-world workflow experience.
                 </div>
               </details>
 
