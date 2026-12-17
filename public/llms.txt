@@ -46,6 +46,8 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - Custom website development for businesses (Lagos, Ibadan, Abuja, and remote)
 - Premium web application development
 - SEO-optimised, fast, secure websites built from scratch
+- Prices: one-page websites from ₦250,000; websites of up to 3 pages ₦400,000; full-stack websites with a database from ₦700,000; custom portals, such as school portals, from ₦800,000; online stores from ₦1,200,000
+- Monthly maintenance (optional), by what the website cost to build: ₦50,000 a month for less than ₦500,000; from ₦100,000 a month for ₦500,000 and above; from ₦200,000 a month for ₦800,000 and above, such as portals and stores
 
 ### AI & Agentic AI Applications
 - Custom AI chatbot development for businesses

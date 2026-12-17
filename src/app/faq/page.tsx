@@ -55,7 +55,7 @@ export default function FAQPage() {
       questions: [
         {
           q: 'How much does website development cost for a Nigerian business?',
-          a: 'The cost varies depending on the complexity, features, and requirements of your project. We offer transparent pricing tiers starting at ₦250,000 for secure landing pages, scaling up to ₦700,000+ for complex full-stack web applications with RBAC.'
+          a: 'The cost varies depending on the complexity, features, and requirements of your project. Landing pages start at ₦250,000, full-stack websites with a database start at ₦700,000, portals start at ₦800,000, and online stores start at ₦1,200,000.'
         },
         {
           q: 'How long does it take to build a website?',
@@ -67,7 +67,7 @@ export default function FAQPage() {
         },
         {
           q: 'Do you provide hosting and maintenance?',
-          a: 'Yes, we handle the deployment via Vercel or your preferred infrastructure, ensuring zero-downtime deployments. We also offer ongoing maintenance packages to keep your software secure, updated, and performing optimally.'
+          a: 'Yes, we handle the deployment via Vercel or your preferred infrastructure, ensuring zero-downtime deployments. Monthly maintenance is ₦50,000 for websites that cost less than ₦500,000 to build, from ₦100,000 for those from ₦500,000, and from ₦200,000 for those from ₦800,000, such as portals and stores.'
         },
         {
           q: 'Is the website SEO optimised?',

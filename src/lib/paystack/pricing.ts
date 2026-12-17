@@ -140,7 +140,7 @@ export const CANONICAL_PRODUCTS: Record<string, ProductDefinition> = Object.free
   'web-basic': { id: 'web-basic', type: 'service', label: 'Web Development – Basic', ngnBaseAmount: 250000, status: 'active' },
   'web-dynamic': { id: 'web-dynamic', type: 'service', label: 'Web Development – Dynamic', ngnBaseAmount: 350000, status: 'active' },
   'web-business': { id: 'web-business', type: 'service', label: 'Web Development – Business', ngnBaseAmount: 400000, status: 'active' },
-  'web-ecommerce': { id: 'web-ecommerce', type: 'service', label: 'Web Development – E-Commerce', ngnBaseAmount: 700000, status: 'active' },
+  'web-ecommerce': { id: 'web-ecommerce', type: 'service', label: 'Web Development – Full-Stack Site', ngnBaseAmount: 700000, status: 'active' },
   'chatbot-basic': { id: 'chatbot-basic', type: 'service', label: 'AI Chatbot – Basic', ngnBaseAmount: 300000, status: 'active' },
   'chatbot-standard': { id: 'chatbot-standard', type: 'service', label: 'AI Chatbot – Standard', ngnBaseAmount: 500000, status: 'active' },
   'chatbot-premium': { id: 'chatbot-premium', type: 'service', label: 'AI Chatbot – Premium', ngnBaseAmount: 800000, status: 'active' },

@@ -69,7 +69,7 @@ export default function WebDevelopmentPage() {
             "name": "How much does website development cost for a Nigerian business?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The cost of website development varies depending on the complexity, features, and requirements of your project. We offer transparent pricing tiers starting at ₦250,000 for secure landing pages, scaling up to ₦700,000+ for complex full-stack web applications with RBAC."
+              "text": "The cost of website development varies depending on the complexity, features, and requirements of your project. Landing pages start at ₦250,000, full-stack websites with a database start at ₦700,000, portals start at ₦800,000, and online stores start at ₦1,200,000."
             }
           },
           {
@@ -93,7 +93,7 @@ export default function WebDevelopmentPage() {
             "name": "Do you provide hosting and maintenance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, we handle the deployment via Vercel or your preferred infrastructure, ensuring zero-downtime deployments. We also offer ongoing maintenance packages to keep your software secure, updated, and performing optimally."
+              "text": "Yes, we handle the deployment via Vercel or your preferred infrastructure, ensuring zero-downtime deployments. Monthly maintenance is ₦50,000 for websites that cost less than ₦500,000 to build, from ₦100,000 for those from ₦500,000, and from ₦200,000 for those from ₦800,000, such as portals and stores."
             }
           },
           {
@@ -276,8 +276,38 @@ export default function WebDevelopmentPage() {
                   "Advanced Security & APIs",
                   "WhatsApp CRM & Full SEO"
                 ]
+              },
+              {
+                title: "Custom Portal",
+                priceNgn: 800000,
+                description: "A login portal for a school or organisation. The final price depends on the features.",
+                features: [
+                  "Secure Logins for Each User",
+                  "Records & Results Database",
+                  "Roles & Permissions",
+                  "Admin Dashboard"
+                ]
+              },
+              {
+                title: "Online Store",
+                priceNgn: 1200000,
+                description: "Your own e-commerce store. The final price depends on your products and features.",
+                features: [
+                  "Product Catalogue & Cart",
+                  "Paystack or Flutterwave Checkout",
+                  "Order & Stock Management",
+                  "Staff Accounts with Permissions"
+                ]
               }
             ]} />
+            <div style={{ marginTop: '2rem', padding: '1.5rem', border: '1px solid rgba(148, 163, 184, 0.35)', borderRadius: '12px' }}>
+              <h3 style={{ margin: '0 0 0.75rem', fontSize: '1.25rem' }}>Monthly maintenance</h3>
+              <p style={{ margin: '0 0 0.75rem', lineHeight: 1.6 }}>The price depends on what your website cost to build.</p>
+              <p style={{ margin: '0 0 0.35rem', lineHeight: 1.6 }}><strong>Less than ₦500,000:</strong> ₦50,000 a month</p>
+              <p style={{ margin: '0 0 0.35rem', lineHeight: 1.6 }}><strong>From ₦500,000:</strong> from ₦100,000 a month</p>
+              <p style={{ margin: '0 0 0.75rem', lineHeight: 1.6 }}><strong>From ₦800,000,</strong> such as portals and stores: from ₦200,000 a month</p>
+              <p style={{ margin: 0, lineHeight: 1.6 }}>Maintenance is optional and separate from the price of building your website.</p>
+            </div>
           </AnimateOnScroll>
         </section>
 
@@ -393,7 +423,7 @@ export default function WebDevelopmentPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <p className={styles.faqContent}>
-                  The cost of website development varies depending on the complexity, features, and requirements of your project. We offer transparent pricing tiers starting at ₦250,000 for secure landing pages, scaling up to ₦700,000+ for complex full-stack web applications with RBAC.
+                  The cost of website development varies depending on the complexity, features, and requirements of your project. Landing pages start at ₦250,000, full-stack websites with a database start at ₦700,000, portals start at ₦800,000, and online stores start at ₦1,200,000.
                 </p>
               </details>
               <details className={styles.faqItem}>
@@ -420,7 +450,7 @@ export default function WebDevelopmentPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <p className={styles.faqContent}>
-                  Yes, we handle the deployment via Vercel or your preferred infrastructure, ensuring zero-downtime deployments. We also offer ongoing maintenance packages to keep your software secure, updated, and performing optimally.
+                  Yes, we handle the deployment via Vercel or your preferred infrastructure, ensuring zero-downtime deployments. Monthly maintenance is ₦50,000 for websites that cost less than ₦500,000 to build, from ₦100,000 for those from ₦500,000, and from ₦200,000 for those from ₦800,000, such as portals and stores.
                 </p>
               </details>
               <details className={styles.faqItem}>
