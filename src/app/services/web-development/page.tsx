@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import Link from 'next/link';
+import ReleasedPostLink from '@/components/ReleasedPostLink';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import layoutStyles from '@/components/PageLayout.module.css';
 import styles from './web-development.module.css';
@@ -36,6 +37,9 @@ export const metadata = {
     type: 'website',
   }
 };
+
+// Shows links to scheduled articles soon after they go live.
+export const revalidate = 3600;
 
 export default function WebDevelopmentPage() {
   const jsonLd = {
@@ -133,7 +137,7 @@ export default function WebDevelopmentPage() {
         </nav>
 
         {/* Hero Section */}
-        <section className={styles.heroSection} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.75) 100%), url('/assets/images/programs-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <section className={styles.heroSection} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <AnimateOnScroll direction="up">
             <div className={styles.badge}>
               <Shield className={styles.badgeIcon} />
@@ -335,9 +339,9 @@ export default function WebDevelopmentPage() {
             <h2 className={styles.sectionTitle}>Why Security-First?</h2>
             <p className={styles.securityIntro}>
               Our cybersecurity background means security is built into your digital infrastructure from day 1, not bolted on as an afterthought.{' '}
-              <Link href="/blog/how-to-secure-your-business-website" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
+              <ReleasedPostLink slug="how-to-secure-your-business-website" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
                 Read how to secure your business website (even if AI built it) →
-              </Link>
+              </ReleasedPostLink>
             </p>
             <div className={styles.securityPoints}>
               <div className={styles.securityPoint}>

@@ -9,12 +9,12 @@ import { Shield, Brain, Network, Award, Lock, ChevronRight, Mail, Phone, Externa
 import { LinkedinLogo, PhosphorGlobe } from '@/components/PhosphorIcons';
 
 export const metadata: Metadata = {
-  title: "About Us — Nigeria's Premier Cybersecurity Training Leader",
-  description: "Driving Innovation Through AI, Cybersecurity, Research Excellence and Business Transformation.",
+  title: { absolute: "About Elitech Hub: Cybersecurity Training in Nigeria" },
+  description: "Elitech Hub is a CAC-registered cybersecurity training and services company in Nigeria, founded by Elijah Adeyeye in 2023. Meet the team and advisors.",
   keywords: ['about Elitech Hub', 'SMEDAN certified cybersecurity', 'CAC registered cybersecurity training', 'Elitech Hub founder', 'Elijah Adeyeye', 'cybersecurity training Nigeria', 'cybersecurity school Lagos'],
   openGraph: {
-    title: "About Elitech Hub | Nigeria's Cybersecurity Training Leader",
-    description: "Driving Innovation Through AI, Cybersecurity, Research Excellence and Business Transformation.",
+    title: "About Elitech Hub: Cybersecurity Training in Nigeria",
+    description: "Elitech Hub is a CAC-registered cybersecurity training and services company in Nigeria, founded by Elijah Adeyeye in 2023. Meet the team and advisors.",
     url: 'https://www.elitechub.com/about',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
@@ -62,7 +62,7 @@ export default function AboutPage() {
     <PageLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* HERO SECTION */}
-      <section className={styles.hero} style={{ backgroundImage: "linear-gradient(135deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.75) 100%), url('/assets/images/AboutHero%20image.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={styles.hero} style={{ backgroundImage: "linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%), url('/assets/images/about-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <AnimateOnScroll direction="fade" delay={200}>
           <div className={styles.badge}>
             <span className={styles.pulseDot}></span>
@@ -73,7 +73,7 @@ export default function AboutPage() {
           </h1>
           <p className={styles.subtitle}>
             We don't just teach cybersecurity; we build the next generation of digital defenders. 
-            Unlike the "gurus" who promise overnight success, we provide <strong>real training, real internships, and real results.</strong>
+            Unlike the "gurus" who promise overnight success, we provide <strong>live training, practical work and internship experience.</strong>
             <br/><br/>
             Now enrolling students globally — Nigeria, UK, USA, Canada, UAE, and Kuwait.
           </p>
@@ -135,7 +135,7 @@ export default function AboutPage() {
               </div>
               <h3 className={styles.mvTitle}>Empowering Africa's Cyber Defenders</h3>
               <p className={styles.mvDesc}>
-                To democratize access to world-class cybersecurity education in Africa, bridging the global talent gap while equipping individuals with practical, hands-on skills to defend digital infrastructures and build successful careers.
+                To make practical cybersecurity training affordable in Africa, so more people can learn to protect systems and build a career from it.
               </p>
               <div className={styles.mvTags}>
                 <span className={styles.mvTag}><ShieldCheck size={14} /> Practical Education</span>
@@ -153,12 +153,12 @@ export default function AboutPage() {
               <div className={styles.badge} style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: 'none' }}>
                 Our Vision
               </div>
-              <h3 className={styles.mvTitle}>Africa's Cybersecurity Powerhouse</h3>
+              <h3 className={styles.mvTitle}>Skilled Defenders Across Africa</h3>
               <p className={styles.mvDesc}>
-                To become the premier cybersecurity training institution in Africa, renowned for producing elite professionals who secure the digital economy and innovate solutions for global cyber challenges.
+                To be a cybersecurity training company Africans trust, known for graduates who can do the work and protect the businesses around them.
               </p>
               <div className={styles.mvTags}>
-                <span className={styles.mvTag}><Award size={14} /> Premier Institution</span>
+                <span className={styles.mvTag}><Award size={14} /> Trusted Training</span>
                 <span className={styles.mvTag}><Lock size={14} /> Secure Africa</span>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function AboutPage() {
 
         <div className={styles.valuesGrid}>
           {[
-            { icon: Award, title: "Excellence", desc: "We deliver world-class training that exceeds global standards.", color: "#f59e0b" },
+            { icon: Award, title: "Excellence", desc: "We teach with live classes, real tools and work you can show an employer.", color: "#f59e0b" },
             { icon: Users, title: "Community", desc: "We foster a supportive environment where everyone grows together.", color: "#3b82f6" },
             { icon: Brain, title: "Innovation", desc: "We adapt our curriculum to stay ahead of emerging cyber threats.", color: "#a855f7" },
             { icon: Shield, title: "Integrity", desc: "We instill strong ethical principles in all our students.", color: "#10b981" }
@@ -207,7 +207,7 @@ export default function AboutPage() {
           <div className={styles.founderCard}>
             <div className={styles.founderImgWrap}>
               <Image 
-                src="/assets/images/official pic.png" 
+                src="/assets/images/elijah-adeyeye.webp" 
                 alt="Elijah Adeyeye" 
                 width={250} height={250}
                 className={styles.founderImg}
@@ -234,7 +234,7 @@ export default function AboutPage() {
                   <ExternalLink size={12} color="var(--color-accent)" /> ORCID: 0009-0005-4853-7813
                 </a>
                 <span className={styles.badge} style={{ background: 'var(--color-bg-panel)', border: '1px solid var(--color-border)', padding: '0.4rem 0.8rem', borderRadius: '4px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Award size={12} color="var(--color-accent)" /> B.Sc. Psychology
+                  <Award size={12} color="var(--color-accent)" /> B.Sc. Guidance and Counselling
                 </span>
                 <span className={styles.badge} style={{ background: 'var(--color-bg-panel)', border: '1px solid var(--color-border)', padding: '0.4rem 0.8rem', borderRadius: '4px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <Shield size={12} color="var(--color-accent)" /> Cybersecurity Expert

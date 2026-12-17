@@ -1,4 +1,5 @@
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { createServiceClient } from "@/lib/supabase-server";
 import Link from "next/link";
 import PageLayout from "@/components/PageLayout";
 import type { Metadata } from "next";
@@ -21,7 +22,9 @@ export const metadata: Metadata = {
 };
 
 export default async function WritersIndexPage() {
-  const supabase = getSupabaseServerClient();
+  // The writers table isn't publicly readable. This runs on the server and only
+  // ever selects approved writers who chose a public profile.
+  const supabase = createServiceClient() || getSupabaseServerClient();
 
   // Consistent publication rule: status=approved AND is_public=true AND slug NOT NULL
   const { data: writers, error } = await supabase
@@ -95,8 +98,6 @@ export default async function WritersIndexPage() {
                 <div
                   className="glass-panel"
                   style={{ padding: "2rem", height: "100%", display: "flex", flexDirection: "column", transition: "transform 0.2s ease, box-shadow 0.2s ease" }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "0 12px 32px rgba(195,21,28,0.15)"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; (e.currentTarget as HTMLDivElement).style.boxShadow = ""; }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.25rem" }}>
                     <div style={{ width: "72px", height: "72px", borderRadius: "50%", overflow: "hidden", border: "2px solid var(--color-border)", flexShrink: 0, background: "var(--color-bg-raised)" }}>

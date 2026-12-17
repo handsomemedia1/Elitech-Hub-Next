@@ -49,6 +49,13 @@ export default function ResearchBanner() {
       return;
     }
 
+    // On phones the banner covers the top of what people came to read, so
+    // outside the research pages they only get the small tab.
+    if (!pathname.startsWith('/research') && window.matchMedia('(max-width: 767px)').matches) {
+      setBannerState('minimized');
+      return;
+    }
+
     // Normal behavior: wait 5s to expand (keeps the page usable), then 25s to minimize
     const expandTimer = setTimeout(() => {
       setBannerState('expanded');

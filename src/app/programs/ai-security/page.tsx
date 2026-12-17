@@ -108,7 +108,7 @@ const FAQS = [
   },
   {
     q: 'How much time do I need every week?',
-    a: 'Plan for 6 to 8 hours a week during the 6 training weeks: two live classes and one guided lab of 2 hours each, plus 2 optional hours for questions and catching up.',
+    a: 'Plan for 6 to 8 hours a week during the 6 training weeks: two live classes and one guided lab of 2 hours each, plus 2 optional live hours for questions and catching up.',
   },
   {
     q: 'What does "reverse vulnerability" mean?',
@@ -128,7 +128,15 @@ const FAQS = [
   },
   {
     q: 'When does the next class start?',
-    a: 'Ask us on WhatsApp for the next start date and the class times before you pay.',
+    a: 'Ask us on WhatsApp for the next start date before you pay.',
+  },
+  {
+    q: 'What days and times are the classes?',
+    a: 'They are not fixed. Your class votes together on the days and times that suit everyone, so students and people who work shifts can both take part. Every class is live, and recorded in case you miss one.',
+  },
+  {
+    q: 'Do I get one-to-one mentoring?',
+    a: 'Yes, it is included in the ₦200,000 for the 8 weeks of the course. If you want mentoring after the course ends, you pay for it separately.',
   },
   {
     q: 'What do I do during the internship?',
@@ -213,7 +221,7 @@ export default function AISecurityPage() {
         <div className={course.container}>
           <div className={styles.heading}>
             <h2>What you learn each week</h2>
-            <p>Each training week has two live classes and one guided lab, 2 hours each. There are 2 more optional hours for questions and catching up.</p>
+            <p>Each training week has two live classes and one guided lab, 2 hours each. There are 2 more optional live hours for questions and catching up. Your class votes on the days and times, and classes are recorded in case you miss one.</p>
           </div>
           <ol className={styles.weeks}>
             {WEEKS.map((w, i) => (
@@ -283,7 +291,8 @@ export default function AISecurityPage() {
             <div className={course.priceTag}><PriceDisplay courseId="ai_security" fallback="₦200,000" /></div>
             <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>One payment for the full 8 weeks</p>
             <ul className={course.checklist}>
-              <li><CheckCircle2 size={22} aria-hidden="true" /> 6 weeks of live online training</li>
+              <li><CheckCircle2 size={22} aria-hidden="true" /> 6 weeks of live online training, recorded if you miss a class</li>
+              <li><CheckCircle2 size={22} aria-hidden="true" /> One-to-one mentoring while the course is running</li>
               <li><CheckCircle2 size={22} aria-hidden="true" /> A guided lab every week</li>
               <li><CheckCircle2 size={22} aria-hidden="true" /> A final project for your portfolio</li>
               <li><CheckCircle2 size={22} aria-hidden="true" /> 2 weeks of unpaid internship experience</li>

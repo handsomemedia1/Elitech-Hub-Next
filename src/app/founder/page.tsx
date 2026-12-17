@@ -64,7 +64,7 @@ export default function FounderPage() {
               <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center' }}>
                 <div style={{ position: 'relative', width: '250px', height: '250px', margin: '0 auto 2rem', borderRadius: '50%', overflow: 'hidden', border: '4px solid var(--color-border)', boxShadow: 'var(--shadow-glow)' }}>
                   <Image 
-                    src="/assets/images/official pic.png" 
+                    src="/assets/images/elijah-adeyeye.webp" 
                     alt="Elijah Adeyeye" 
                     fill
                     style={{ objectFit: 'cover' }}
@@ -112,7 +112,7 @@ export default function FounderPage() {
                     <Database size={16} color="#3b82f6" /> Data Analysis
                   </span>
                   <span className="glass-panel" style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}>
-                    <Award size={16} color="#a855f7" /> B.Sc. Psychology
+                    <Award size={16} color="#a855f7" /> B.Sc. Guidance and Counselling
                   </span>
                 </div>
               </div>

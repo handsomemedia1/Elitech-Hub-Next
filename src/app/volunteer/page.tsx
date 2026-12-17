@@ -29,7 +29,7 @@ export default function VolunteerPage() {
             Become a <span className={layoutStyles.accentRed}>Mentor</span>
           </h1>
           <p className={layoutStyles.pageHeroSub}>
-            Your cybersecurity expertise can change lives. Join 20+ active mentors guiding the next generation of African cyber defenders.
+            Your cybersecurity expertise can change lives. Help guide the next generation of African cyber defenders.
           </p>
         </section>
       </AnimateOnScroll>

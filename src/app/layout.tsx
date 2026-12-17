@@ -29,11 +29,11 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-default.jpg`;
 export const metadata: Metadata = {
   // --- TITLE TEMPLATE: Every page title auto-appended with brand ---
   title: {
-    default: `${SITE_NAME} | Nigeria's Leading AI, Cybersecurity, Research & Digital Innovation Hub`,
+    default: `Cybersecurity Training in Nigeria, Live Online | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "We train individuals to become highly skilled cybersecurity professionals, and we partner with businesses to build secure, AI-driven, and future-ready digital solutions worldwide.",
+    "Learn cybersecurity online in live classes from ₦100,000, with labs, mentoring and internship experience. We also build and secure websites for businesses.",
   keywords: [
     'cybersecurity training Nigeria',
     'ethical hacking course Lagos',
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
     locale: 'en_NG',
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Nigeria's Leading AI, Cybersecurity, Research & Digital Innovation Hub`,
+    title: `Cybersecurity Training in Nigeria, Live Online | ${SITE_NAME}`,
     description:
-      "We train individuals to become highly skilled cybersecurity professionals, and we partner with businesses to build secure, AI-driven, and future-ready digital solutions worldwide.",
+      "Learn cybersecurity online in live classes from ₦100,000, with labs, mentoring and internship experience. We also build and secure websites for businesses.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -70,9 +70,9 @@ export const metadata: Metadata = {
   // --- TWITTER CARD: rich preview for Twitter / X shares ---
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} | Nigeria's Leading AI, Cybersecurity, Research & Digital Innovation Hub`,
+    title: `Cybersecurity Training in Nigeria, Live Online | ${SITE_NAME}`,
     description:
-      "Elitech Hub is a Nigeria-based AI, Cybersecurity, Research and Digital Innovation company helping businesses, professionals and organizations build secure, intelligent and future-ready digital solutions worldwide.",
+      "Learn cybersecurity online in live classes from ₦100,000, with labs, mentoring and internship experience. We also build and secure websites for businesses.",
     images: [DEFAULT_OG_IMAGE],
   },
   // --- VERIFICATION: connect to Google Search Console, Bing etc. ---
@@ -141,7 +141,7 @@ export default function RootLayout({
               },
               image: 'https://www.elitechub.com/images/og-default.jpg',
               description:
-                "Elitech Hub is a Nigeria-based AI, Cybersecurity, Research and Digital Innovation company helping businesses, professionals and organizations build secure, intelligent and future-ready digital solutions worldwide.",
+                "Learn cybersecurity online in live classes from ₦100,000, with labs, mentoring and internship experience. We also build and secure websites for businesses.",
               foundingDate: '2023',
               address: {
                 '@type': 'PostalAddress',

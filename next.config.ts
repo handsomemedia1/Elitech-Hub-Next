@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/services/corporate-training',
+        destination: '/programs/corporate-training',
+        permanent: true,
+      },
+      {
         source: '/mentorship',
         destination: '/coaching',
         permanent: true,

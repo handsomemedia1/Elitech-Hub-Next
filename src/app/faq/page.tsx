@@ -38,11 +38,11 @@ export default function FAQPage() {
         },
         {
           q: 'Do I need prior IT experience?',
-          a: 'No. Our programs are designed to take you from absolute beginner to job-ready professional. If you can use a computer and have internet access, you are ready to start.'
+          a: 'Not for the 6-week and 16-week programmes, which start from the basics. The 8-week AI Security programme needs basic Linux, networking and a little Python.'
         },
         {
           q: 'When are classes held?',
-          a: 'All classes run on weekends — Saturdays and Sundays — so you do not need to quit your job or pause school.'
+          a: "Classes are live and online. Days and times aren't fixed: your class votes together on what suits everyone, often weekends, so you can keep your job or school. Classes are recorded in case you miss one."
         },
         {
           q: 'Will I get a certificate?',

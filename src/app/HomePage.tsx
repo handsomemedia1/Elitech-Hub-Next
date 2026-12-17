@@ -161,7 +161,7 @@ export default function Home() {
             <div className={styles.sectionHeader}>
               <p className={styles.sectionLabel}>Our Programs</p>
               <h2 className={styles.sectionTitle}>Choose Your Path</h2>
-            <p className={styles.sectionBody}>Industry-led cybersecurity training, AI vulnerability research, and career acceleration.</p>
+            <p className={styles.sectionBody}>Live online classes for beginners, career changers and people ready to specialise.</p>
           </div>
         </AnimateOnScroll>
 
@@ -178,7 +178,7 @@ export default function Home() {
                 <li><CheckCircle2 size={16} className="text-accent" /> 12 weeks of live training</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> 4 weeks unpaid internship experience</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Industry certifications prep</li>
-                <li><CheckCircle2 size={16} className="text-accent" /> 1-on-1 mentorship & alumni network</li>
+                <li><CheckCircle2 size={16} className="text-accent" /> One-to-one mentorship</li>
               </ul>
               <Link href="/programs/professional" className="premium-button" style={{ justifyContent: 'center' }}>
                 Get Started <ChevronRight size={16} />
@@ -212,7 +212,7 @@ export default function Home() {
               <div className={styles.bentoIconBox}>
                 <Terminal size={30} />
               </div>
-              <h3 className={styles.bentoTitle} style={{ fontSize: '1.5rem' }}>AI-Powered Cyber</h3>
+              <h3 className={styles.bentoTitle} style={{ fontSize: '1.5rem' }}>AI-Powered Cybersecurity</h3>
               <p className={styles.bentoPrice}><PriceDisplay courseId="ai_training" fallback="₦100,000" /></p>
               <ul className={styles.bentoFeatures}>
                 <li><CheckCircle2 size={16} className="text-accent" /> 4 weeks live training, 2 weeks internship</li>
@@ -259,7 +259,7 @@ export default function Home() {
         <AnimateOnScroll direction="up">
           <div className="glass-panel" style={{ maxWidth: '960px', margin: '0 auto', padding: '2.25rem', display: 'flex', flexWrap: 'wrap', gap: '2rem', alignItems: 'center' }}>
             <div style={{ position: 'relative', width: '140px', height: '140px', flexShrink: 0, borderRadius: '50%', overflow: 'hidden', border: '3px solid rgba(195, 21, 28, 0.5)' }}>
-              <Image src="/assets/images/official pic.png" alt="Elijah Adeyeye, founder of Elitech Hub" fill sizes="140px" style={{ objectFit: 'cover' }} />
+              <Image src="/assets/images/elijah-adeyeye.webp" alt="Elijah Adeyeye, founder of Elitech Hub" fill sizes="140px" style={{ objectFit: 'cover' }} />
             </div>
             <div style={{ flex: '1 1 320px' }}>
               <span style={{ color: 'var(--color-accent-bright)', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' }}>Meet the founder</span>
@@ -334,7 +334,7 @@ export default function Home() {
             { 
               icon: BrainCircuit, 
               title: 'AI Security Research', 
-              desc: 'Exploring adversarial AI, prompt injection, and LLM security vulnerabilities to stay ahead of tomorrow\'s threats.',
+              desc: 'Exploring adversarial AI, prompt injection, and LLM security vulnerabilities so we can teach how to defend against them.',
             },
             { 
               icon: ShieldAlert, 
@@ -349,7 +349,7 @@ export default function Home() {
             { 
               icon: Network, 
               title: 'Network Defense', 
-              desc: 'Developing next-gen intrusion detection & response playbooks grounded in real-world incident data.',
+              desc: 'Developing intrusion detection and response playbooks based on real incidents.',
             }
           ].map((feat, i) => (
             <AnimateOnScroll key={feat.title} direction="up" delay={i * 120}>

@@ -33,7 +33,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const title = data.seo_title || `${data.name} Price in Nigeria for Cybersecurity`;
   const description =
     data.seo_description ||
-    `${data.name}${price ? ` at ${price}` : ''}, ${condition}${specs ? `. ${specs}` : ''}. See whether it can run virtual machines and security labs, with full specs and availability.`;
+    `${data.name}${price ? ` at ${price}` : ''}, ${condition}${specs ? `. ${specs}` : ''}. See if it can run security labs, with full specs and availability.`;
 
   return {
     title,

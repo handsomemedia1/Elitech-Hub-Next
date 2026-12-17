@@ -128,7 +128,7 @@ export default function CorporateTrainingPage() {
       />
       
       {/* Hero Section */}
-      <section className={`${layoutStyles.section} ${styles.heroSection}`} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.75) 100%), url('/assets/images/programs-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={`${layoutStyles.section} ${styles.heroSection}`} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container">
           <AnimateOnScroll>
             <div className={styles.heroContent}>

@@ -346,22 +346,8 @@ export function PricingProvider({ children }: { children: React.ReactNode }) {
       let finalCountry = 'Unknown';
       let finalMarket = 'Unknown';
 
-      if (edgeCountry) {
-        finalCountry = edgeCountry.toUpperCase();
-      } else {
-        // 3. Weak browser fallback (ipapi) — only if edge detection fails
-        try {
-          const res = await fetch('https://ipapi.co/json/');
-          if (res.ok) {
-            const data = await res.json();
-            if (data.country_code) {
-              finalCountry = data.country_code.toUpperCase();
-            }
-          }
-        } catch {
-          console.warn('[Pricing] Geolocation detection failed. Using NG default.');
-        }
-      }
+      // If the edge couldn't tell, the NG default below applies.
+      if (edgeCountry) finalCountry = edgeCountry.toUpperCase();
 
       setDetectedCountry(finalCountry);
 

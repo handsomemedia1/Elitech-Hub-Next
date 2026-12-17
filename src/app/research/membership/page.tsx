@@ -82,7 +82,7 @@ export default function ResearchMembershipPage() {
     <PageLayout>
       <section
         style={{
-          background: "linear-gradient(135deg, rgba(10, 12, 16, 0.8) 0%, rgba(10, 12, 16, 0.95) 100%), url('/assets/images/research_membership_bg.jpg')",
+          background: "linear-gradient(135deg, rgba(10, 12, 16, 0.8) 0%, rgba(10, 12, 16, 0.95) 100%), url('/assets/images/research-membership-bg.webp')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           borderBottom: '1px solid var(--color-border)',

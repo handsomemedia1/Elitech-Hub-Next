@@ -1,4 +1,5 @@
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { createServiceClient } from "@/lib/supabase-server";
 import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -10,7 +11,9 @@ export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = getSupabaseServerClient();
+  // The writers table isn't publicly readable. This runs on the server and only
+  // ever selects approved writers who chose a public profile.
+  const supabase = createServiceClient() || getSupabaseServerClient();
   const { data: writer } = await supabase
     .from("writers")
     .select("display_name, professional_title, bio, avatar_url")
@@ -21,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!writer) return { title: "Author Not Found" };
 
-  const title = `${writer.display_name} — ${writer.professional_title || "Writer"}`;
+  const title = `${writer.display_name}: ${writer.professional_title || "Writer"}`;
   const description = writer.bio || `Read articles and insights by ${writer.display_name}, a writer at Elitech Hub.`;
 
   return {
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: `https://www.elitechub.com/authors/${slug}`,
       siteName: "Elitech Hub",
-      images: writer.avatar_url ? [{ url: writer.avatar_url, width: 800, height: 600, alt: writer.display_name }] : [],
+      images: [{ url: writer.avatar_url || 'https://www.elitechub.com/images/og-default.jpg', alt: writer.display_name }],
       type: "profile",
     },
     twitter: { card: "summary", title, description, images: writer.avatar_url ? [writer.avatar_url] : [] },
@@ -43,7 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function AuthorProfilePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const supabase = getSupabaseServerClient();
+  // The writers table isn't publicly readable. This runs on the server and only
+  // ever selects approved writers who chose a public profile.
+  const supabase = createServiceClient() || getSupabaseServerClient();
 
   const { data: writer } = await supabase
     .from("writers")

@@ -83,7 +83,7 @@ export const ADVISORS: Advisor[] = [
       'Before taking on city leadership in Canada, he spent years working on forestry policy and youth engagement across five continents. He was Global Coordinator for GLFx at the Global Landscapes Forum, managing community-based landscape projects funded by several donors. Before that he was Global Director of Young Professionals for Agricultural Development (YPARD), hosted by the Food and Agriculture Organization of the United Nations, where he led a network of young professionals in more than 100 countries and raised significant international funding. He also wrote the first youth and volunteer engagement strategy for the FAO’s XIV World Forestry Congress.',
       'His research and policy work focuses on environmental governance, urban forestry and fairness in how decisions are made. He argues for wider inclusion in environmental science, including Black professionals and Indigenous knowledge.',
     ],
-    image: '/assets/images/yemi-adeyeye.jpg',
+    image: '/assets/images/yemi-adeyeye.webp',
     linkedin: 'https://www.linkedin.com/in/yemi-adeyeye',
     website: 'https://yemiadeyeye.com/',
     alumniOf: ['University of British Columbia', 'Bangor University', 'University of Copenhagen'],

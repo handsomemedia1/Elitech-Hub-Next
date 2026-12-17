@@ -6,7 +6,7 @@ import { activeChannels, COMMUNITY } from "@/lib/community";
 import styles from "./community.module.css";
 
 const PAGE_URL = "https://www.elitechub.com/community";
-const TITLE = "Free Scam Alerts & Cybersecurity Tips Channel for Nigerians";
+const TITLE = "Free Scam Alerts Channel for Nigerians";
 const DESCRIPTION =
   "Join Elitech Hub's free WhatsApp and Telegram channel: new scams going round in Nigeria, quick security tips, cyber news and our newest guides.";
 

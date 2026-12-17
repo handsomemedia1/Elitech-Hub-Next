@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import PageLayout from "@/components/PageLayout";
 import styles from "./post.module.css";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { createServiceClient } from "@/lib/supabase-server";
 import { Send, Briefcase, GraduationCap, MessageCircle, BookOpen } from '@/components/icons';
 import { ArticleFeedback } from "@/components/ArticleFeedback";
 import { ViewTracker } from "@/components/ViewTracker";
-import { sanitizeArticleHtml } from "@/lib/sanitize-article";
+import { addMissingAlt, fixArticleLinks, sanitizeArticleHtml } from "@/lib/sanitize-article";
 import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { ArticleNextStep } from "./ArticleNextStep";
 import { WhatsAppArticleCTA, WhatsAppLink } from "@/components/WhatsApp";
@@ -51,7 +52,7 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
   return [html.slice(0, best), html.slice(best)];
 }
 
-  const BLOG_SEO_OVERRIDES: Record<string, { seoTitle: string; metaDescription: string }> = {
+  const BLOG_SEO_OVERRIDES: Record<string, { seoTitle: string; metaDescription?: string }> = {
   "best-laptops-for-cybersecurity-2026": {
     seoTitle: "Best Laptops for Cybersecurity in 2026 (Beginner to Pro)",
     metaDescription:
@@ -393,6 +394,92 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "Romance scams in Nigeria follow a pattern: too much love, then an emergency. Learn the signs before they ask for money, and how to check who it is.",
   },
+  "can-you-get-a-cybersecurity-job-with-an-unrelated-degree": {
+    seoTitle: "Cybersecurity Job With an Unrelated Degree: How to Switch",
+    metaDescription:
+      "Law, accounting, psychology or engineering degree? You can still get into cybersecurity. See which security roles fit your background and how to switch.",
+  },
+  "how-to-get-your-first-cybersecurity-job-with-little-or-no-experience": {
+    seoTitle: "First Cybersecurity Job With No Experience: How to Get In",
+    metaDescription:
+      "Entry-level jobs asking for 3 to 5 years of experience? Here are the IT roles that lead into cybersecurity and the practical steps to your first job.",
+  },
+  "can-you-get-a-cybersecurity-job-without-certifications": {
+    seoTitle: "Cybersecurity Jobs Without Certifications: Is It Possible?",
+    metaDescription:
+      "Do you need Security+, CEH or CISSP to get a cybersecurity job? When certifications help, when they waste money, and how practical proof compares.",
+  },
+  "why-every-business-needs-a-website": {
+    seoTitle: "Why Every Business Needs a Website, Not Just Social Media",
+    metaDescription:
+      "Social media can build your audience, but you don't own it. Here's why every Nigerian business needs its own website, and what happens without one.",
+  },
+  "which-cybersecurity-career-should-you-choose-based-on-your-background": {
+    seoTitle: "Which Cybersecurity Career Should You Choose? 6 Main Tracks",
+    metaDescription:
+      "Blue team, red team, cloud security, GRC or digital forensics? Match your background and personality to the cybersecurity career that fits you.",
+  },
+  "how-long-does-it-really-take-to-become-job-ready-in-cybersecurity-in-the-ai-era": {
+    seoTitle: "How Long Does It Take to Learn Cybersecurity? Month by Month",
+    metaDescription:
+      "Nobody becomes a cybersecurity professional in 30 days. Here's a realistic month-by-month learning plan and what to be able to do at each stage.",
+  },
+  "can-you-get-a-cybersecurity-job-in-nigeria-or-abroad": {
+    seoTitle: "Cybersecurity Jobs in Nigeria or Abroad: Which Is Realistic?",
+    metaDescription:
+      "Nigerian banks and fintechs, remote contracts or relocation? An honest look at visa sponsorship, remote hiring and cybersecurity pay in Nigeria.",
+  },
+  "php2shell-vulnerability-and-litellm-supply-chain-attack-2026": {
+    seoTitle: "PHP2Shell and the LiteLLM Supply Chain Attack Explained",
+    metaDescription:
+      "What happened in the PHP2Shell remote code execution flaw and the LiteLLM supply chain attack, who was exposed, and what developers should check.",
+  },
+  "bank-account-hacking-in-nigeria-what-is-really-happening-and-how-to-stay-safe": {
+    seoTitle: "How Bank Accounts Are Hacked in Nigeria and How to Stay Safe",
+    metaDescription:
+      "How bank account hacking happens in Nigeria, and the practical steps you can take today to protect your money and stay safe online.",
+  },
+  "the-hackers-new-best-friend-how-ai-is-being-weaponized-against-you": {
+    seoTitle: "How Hackers Use AI: Deepfakes, Voice Cloning and More",
+    metaDescription:
+      "Criminals now use deepfakes, voice cloning and prompt injection to attack faster. Here's how hackers use AI and what you can do to protect yourself.",
+  },
+  "how-to-set-up-your-first-cybersecurity-lab-at-home-even-with-zero-it-experience": {
+    seoTitle: "How to Set Up a Cybersecurity Lab at Home for Free",
+    metaDescription:
+      "Build your first cybersecurity lab at home for free with VirtualBox, Kali Linux and Metasploitable. A step-by-step guide, even with no IT experience.",
+  },
+  "can-you-get-a-cybersecurity-job-without-a-degree": {
+    seoTitle: "Can You Get a Cybersecurity Job Without a Degree?",
+    metaDescription:
+      "Can you get into cybersecurity without a degree? Elijah Adeyeye explains the honest reality, how to show proof of skill, and the paths that work.",
+  },
+  "nigerias-rising-exposure-to-cyber-threats-and-the-realities-often-left-unaddressed": {
+    seoTitle: "Cyber Threats in Nigeria: The Risks Nobody Is Addressing",
+  },
+  "how-to-build-a-cybersecurity-portfolio-that-employers-can-evaluate": {
+    seoTitle: "How to Build a Cybersecurity Portfolio (With Project Ideas)",
+    metaDescription:
+      "Most beginner cybersecurity portfolios get ignored. See how to document investigations, home labs and detection work so employers can judge your skill.",
+  },
+  "patch-everything-week-your-digital-life-might-be-more-exposed-mo690dji": {
+    seoTitle: "Patch Everything Week: Is Your Digital Life Exposed?",
+  },
+  "best-premium-laptops-for-learning-cybersecurity-in-2026": {
+    seoTitle: "Best Premium Laptops for Learning Cybersecurity in 2026",
+    metaDescription:
+      "Looking for a premium cybersecurity laptop? Here are 4 machines worth the money, from privacy-first ThinkPads to repairable workstations.",
+  },
+  "best-cybersecurity-laptops-in-nigeria-2026-guide": {
+    seoTitle: "Best Cybersecurity Laptops in Nigeria (2026 Guide)",
+    metaDescription:
+      "Learning cybersecurity in Nigeria? What to buy with ₦250K, ₦300K, ₦400K or ₦500K+, including UK-used laptops and what to inspect before you pay.",
+  },
+  "how-much-does-a-business-website-cost-in-nigeria": {
+    seoTitle: "How Much Does a Business Website Cost in Nigeria in 2026?",
+    metaDescription:
+      "Business website prices in Nigeria vary a lot. Here's an honest breakdown of what affects the price and what your business actually needs.",
+  },
   "jamb-score-upgrade-scams": {
     seoTitle: "JAMB Score Upgrade: Can Your Result Really Be Changed?",
     metaDescription:
@@ -405,6 +492,30 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
   },
 };
 
+/**
+ * The writers table isn't publicly readable, so a join from the public client
+ * always came back empty. Read it on the server, approved public profiles only.
+ */
+async function getPublicWriter(writerId: string | null | undefined) {
+  const db = writerId ? createServiceClient() : null;
+  if (!db) return null;
+  const { data } = await db
+    .from("writers")
+    .select("id, display_name, name, slug, avatar_url, professional_title, is_public, status, bio, full_bio")
+    .eq("id", writerId)
+    .eq("is_public", true)
+    .eq("status", "approved")
+    .not("slug", "is", null)
+    .maybeSingle();
+  return data;
+}
+
+/** Cut a long description at a word, so Google doesn't cut it mid-sentence. */
+function trimDescription(text: string): string {
+  if (text.length <= 160) return text;
+  return `${text.slice(0, 157).replace(/\s+\S*$/, "").replace(/[,;:.\s]+$/, "")}...`;
+}
+
 export async function generateMetadata({
     params,
   }: {
@@ -414,7 +525,7 @@ export async function generateMetadata({
     const supabase = getSupabaseServerClient();
     const { data: post } = await supabase
       .from("blog_posts")
-      .select("title, excerpt, thumbnail, category, author, published_at, created_at, updated_at, tags, writers(slug, is_public, status)")
+      .select("title, excerpt, thumbnail, category, author, published_at, created_at, updated_at, tags, writer_id")
       .eq("slug", slug)
       .or(getPublishedOrDueFilter())
       .single();
@@ -425,10 +536,10 @@ export async function generateMetadata({
       };
     }
   
-    const authorCanonicalUrl = resolveAuthor(post.author, post.writers).url;
+    const authorCanonicalUrl = resolveAuthor(post.author, await getPublicWriter(post.writer_id)).url;
     const seoOverride = BLOG_SEO_OVERRIDES[slug];
     const metaTitle = seoOverride?.seoTitle || post.title;
-    const metaDescription = seoOverride?.metaDescription || post.excerpt || "Cybersecurity insights from Elitech Hub.";
+    const metaDescription = trimDescription(seoOverride?.metaDescription || post.excerpt || "Cybersecurity insights from Elitech Hub.");
 
     const rawThumbnail = post.thumbnail || 'https://www.elitechub.com/images/og-default.jpg';
     const absoluteThumbnail = rawThumbnail.startsWith('http')
@@ -436,7 +547,8 @@ export async function generateMetadata({
       : `https://www.elitechub.com${rawThumbnail.startsWith('/') ? '' : '/'}${rawThumbnail}`;
 
     return {
-      title: metaTitle,
+      // " | Elitech Hub" is added to titles; drop it when it would push the title past what Google shows.
+      title: metaTitle.length > 48 ? { absolute: metaTitle } : metaTitle,
       description: metaDescription,
       keywords: post.tags || ["cybersecurity", "tech", "elitech hub", "training", "Zero Trust"],
       openGraph: {
@@ -589,7 +701,7 @@ export default async function BlogPostPage({
 
   const { data: post, error } = await supabase
     .from("blog_posts")
-    .select("id, title, slug, excerpt, content, category, author, thumbnail, published_at, created_at, updated_at, views, tags, word_count, status, writer_id, writers(id, display_name, name, slug, avatar_url, professional_title, is_public, status, bio, full_bio)")
+    .select("id, title, slug, excerpt, content, category, author, thumbnail, published_at, created_at, updated_at, views, tags, word_count, status, writer_id")
     .eq("slug", slug)
     .or(visibilityFilter)
     .single();
@@ -623,10 +735,19 @@ export default async function BlogPostPage({
   }
 
   // Display logic below still uses writerData; schema authorship uses resolveAuthor.
-  const writerData = post.writers as any;
+  const writerData = (await getPublicWriter(post.writer_id)) as any;
   const isPublicWriter = writerData?.is_public === true && writerData?.status === "approved" && writerData?.slug;
-  const author = resolveAuthor(post.author, post.writers);
-  const cleanContent = sanitizeArticleHtml(post.content);
+  const author = resolveAuthor(post.author, writerData);
+  const { data: livePosts } = await supabase
+    .from("blog_posts")
+    .select("slug")
+    .or(visibilityFilter)
+    .limit(1000);
+  const liveSlugs = new Set((livePosts || []).map((p) => p.slug as string));
+  const cleanContent = addMissingAlt(
+    fixArticleLinks(sanitizeArticleHtml(post.content), liveSlugs),
+    post.title,
+  );
   const wordCount = post.word_count || countWords(cleanContent);
   const [contentFirstHalf, contentSecondHalf] = splitForInlineCta(cleanContent);
   const [contentMiddle, contentEnd] = splitForChannelCta(contentSecondHalf);
@@ -800,7 +921,7 @@ export default async function BlogPostPage({
               <Link href={author.url.replace(SITE, "") || "/founder"} style={{ display: 'flex', alignItems: 'center', gap: '1rem', textDecoration: 'none', textAlign: 'left', flexWrap: 'wrap' }}>
                 <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '56px', height: '56px', flexShrink: 0, borderRadius: '50%' }}>
                   {post.author?.toLowerCase().includes('elijah') ? (
-                    <img src="/assets/images/official pic.png" alt="Elijah Adeyeye" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="/assets/images/elijah-adeyeye.webp" alt="Elijah Adeyeye" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
                     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-raised)', fontSize: '1.2rem', fontWeight: 'bold' }}>
                       {getAuthorInitials(post.author || 'Elijah Adeyeye')}

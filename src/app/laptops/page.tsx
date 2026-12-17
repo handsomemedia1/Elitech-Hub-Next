@@ -78,7 +78,7 @@ export default async function LaptopsPage(props: { searchParams: Promise<{ [key:
       />
 
       {/* ===== PAGE HERO ===== */}
-      <section className={layoutStyles.pageHero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.9) 100%), url('/assets/images/cyber-bg.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={layoutStyles.pageHero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.9) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <AnimateOnScroll direction="fade" delay={200}>
           <span className={layoutStyles.pageHeroLabel} style={{ color: '#06b6d4' }}>Hardware Resources</span>
           <h1 className={layoutStyles.pageHeroTitle}>

@@ -27,6 +27,8 @@ const PRIVATE_PATHS = [
   '/certificate/',
   // Outbound product/affiliate hops (see src/data/goLinks.ts).
   '/go/',
+  // Cloudflare's email-hiding links; always a 404 for crawlers.
+  '/cdn-cgi/',
 ];
 
 const PUBLIC_ALLOW = ['/', '/research/', '/lab/', '/authors/', '/writers/', '/api/research/download'];

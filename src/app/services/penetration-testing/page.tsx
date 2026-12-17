@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import Link from 'next/link';
+import ReleasedPostLink from '@/components/ReleasedPostLink';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import layoutStyles from '@/components/PageLayout.module.css';
 import styles from './penetration-testing.module.css';
@@ -38,6 +39,9 @@ export const metadata = {
     type: 'website',
   },
 };
+
+// Shows links to scheduled articles soon after they go live.
+export const revalidate = 3600;
 
 export default function PenetrationTestingPage() {
   const jsonLd = {
@@ -135,7 +139,7 @@ export default function PenetrationTestingPage() {
       </div>
 
       {/* Hero Section */}
-      <section className={styles.heroSection} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.75) 100%), url('/assets/images/programs-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={styles.heroSection} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container">
           <div className={styles.heroContent}>
             <AnimateOnScroll direction="up">
@@ -181,9 +185,9 @@ export default function PenetrationTestingPage() {
             <h2 className={styles.sectionTitle}>Penetration Testing Pricing</h2>
             <p className={styles.sectionSubtitle}>Clear deliverables. Maintainable code. Predictable costs.</p>
             <p style={{ textAlign: 'center', marginTop: '-1rem', marginBottom: '2rem', fontSize: '0.95rem' }}>
-              <Link href="/blog/penetration-testing-cost-in-nigeria" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
+              <ReleasedPostLink slug="penetration-testing-cost-in-nigeria" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
                 See what a pentest costs in Nigeria and what you get →
-              </Link>
+              </ReleasedPostLink>
             </p>
             <PricingTiers tiers={[
               {

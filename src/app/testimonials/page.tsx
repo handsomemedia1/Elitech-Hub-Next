@@ -45,17 +45,17 @@ export default async function TestimonialsPage() {
   return (
     <PageLayout>
       {/* Hero Section */}
-      <section className={styles.hero} style={{ backgroundImage: "linear-gradient(135deg, rgba(15, 23, 42, 0.4) 0%, rgba(15, 23, 42, 0.75) 100%), url('/assets/images/programs-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={styles.hero} style={{ backgroundImage: "linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <AnimateOnScroll direction="fade" delay={200}>
           <div className={styles.badge}>
             <Heart size={16} style={{ color: '#ef4444' }} />
             <span style={{ marginLeft: '8px' }}>Wall of Love</span>
           </div>
           <h1 className={styles.title}>
-            Trusted by <span className="text-gradient-primary">Hundreds</span> of Students, Clients & Partners
+            What Our <span className="text-gradient-primary">Students and Clients</span> Say
           </h1>
           <p className={styles.subtitle} style={{ maxWidth: '700px', margin: '0 auto' }}>
-            Don't just take our word for it. Read verified reviews from the interns, volunteers, students, and businesses whose careers and platforms we've helped transform.
+            Don't just take our word for it. Read reviews from the interns, volunteers, students and businesses we've worked with.
           </p>
         </AnimateOnScroll>
       </section>
@@ -159,7 +159,7 @@ export default async function TestimonialsPage() {
         <div style={{ maxWidth: '600px', margin: '0 auto', background: '#111317', border: '1px solid var(--color-border)', borderRadius: '1rem', padding: '3rem' }}>
           <h3 style={{ fontSize: '2rem', fontWeight: 800, color: 'white', marginBottom: '1rem' }}>Ready to start your journey?</h3>
           <p style={{ color: 'var(--color-text-secondary)', marginBottom: '2rem' }}>
-            Join the hundreds of successful professionals who have transformed their careers with Elitech Hub.
+            See the programmes, or ask us which one fits you.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
             <Link href="/programs" className="premium-button">

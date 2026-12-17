@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   keywords: [
     'AI cybersecurity training Nigeria',
     'AI powered cybersecurity course',
-    'cybersecurity AI Nigeria 2026',
+    'cybersecurity AI Nigeria',
     'PowerShell Python security course Nigeria',
     'AI security training online Nigeria',
     'cyber AI bootcamp Nigeria',
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'AI Powered Cybersecurity Training | 6 Weeks | ₦100,000 | Elitech Hub Nigeria',
-    description: 'Live weekend classes online: PowerShell, Python, Ubuntu and AI security systems. Beginner friendly, with a certificate and internship experience.',
+    description: 'Live online classes: PowerShell, Python, Ubuntu and AI security systems. Beginner friendly, with a certificate and internship experience.',
     url: 'https://www.elitechub.com/ai-training',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg', width: 1200, height: 630 }],
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'AI Cybersecurity Bootcamp Nigeria — ₦100,000 | Elitech Hub', site: '@ElitechHub' },
+  twitter: { card: 'summary_large_image', title: 'AI-Powered Cybersecurity Course, ₦100,000 | Elitech Hub', site: '@ElitechHub' },
   alternates: { canonical: 'https://www.elitechub.com/ai-training' },
 };
 
@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     q: 'When are classes held?',
-    a: 'Classes are live and online at weekends, so you do not need to quit your job or pause school.',
+    a: "Classes are live and online. Days and times aren't fixed: your class votes together on what suits everyone, often weekends, so you can keep your job or school. Classes are recorded in case you miss one.",
   },
   {
     q: 'What equipment do I need?',
@@ -90,7 +90,7 @@ export default async function AITrainingPage() {
       '@type': 'Course',
       '@id': 'https://www.elitechub.com/programs#ai6week',
       name: 'AI-Powered Cybersecurity Programme (6 Weeks)',
-      description: 'Four weeks of live weekend classes online covering Linux, PowerShell, Python and AI security systems for beginners, then two weeks of internship experience.',
+      description: 'Four weeks of live online classes covering Linux, PowerShell, Python and AI security systems for beginners, then two weeks of internship experience.',
       url: 'https://www.elitechub.com/ai-training',
       inLanguage: 'en',
       provider: { '@type': 'Organization', '@id': 'https://www.elitechub.com/#organization', name: 'Elitech Hub', sameAs: 'https://www.elitechub.com' },
@@ -124,14 +124,14 @@ export default async function AITrainingPage() {
         <div className={styles.heroContent}>
           <AnimateOnScroll>
             <div className={styles.badge}>
-              <Zap size={14} /> NEXT GENERATION BOOTCAMP
+              <Zap size={14} /> 6-WEEK LIVE COURSE
             </div>
             <h1 className={styles.heroTitle}>
               Learn <span className={styles.highlightCyan}>AI Powered</span><br />
               <span className={styles.highlightRed}>Cybersecurity</span>
             </h1>
             <p className={styles.heroDesc}>
-              Master the future of defensive and offensive security. Start from zero with 4 weeks of live training, then spend 2 weeks applying it through unpaid internship experience.
+              Start from zero with 4 weeks of live training, then spend 2 weeks applying it through unpaid internship experience.
             </p>
             
             <div className={styles.heroMeta}>
@@ -150,7 +150,7 @@ export default async function AITrainingPage() {
             )}
 
             <div className={styles.actionButtons}>
-              <Link href="/apply?program=ai6" className={`${styles.ctaBtn} ${styles.pulse}`}>
+              <Link href="/apply?program=ai6" className={styles.ctaBtn}>
                 Apply for This Class <ArrowRight size={20} />
               </Link>
             </div>
@@ -199,7 +199,7 @@ export default async function AITrainingPage() {
       <AnimateOnScroll>
         <section className={layoutStyles.section}>
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>Is This Bootcamp For You?</h2>
+            <h2 className={styles.sectionTitle}>Is This Course for You?</h2>
             <div className={styles.audienceGrid}>
               <div className={styles.audienceCard}>
                 <div className={styles.audienceIconWrapper} style={{ background: 'rgba(34, 211, 238, 0.1)' }}>
@@ -213,14 +213,14 @@ export default async function AITrainingPage() {
                   <Code2 size={32} color="#ef4444" />
                 </div>
                 <h4>IT Professionals</h4>
-                <p>Upgrade your existing skills to include cutting-edge AI automation, advanced scripting, and modern security engineering.</p>
+                <p>Add AI automation, scripting and security skills to what you already know.</p>
               </div>
               <div className={styles.audienceCard}>
                 <div className={styles.audienceIconWrapper} style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
                   <Shield size={32} color="#10b981" />
                 </div>
                 <h4>Career Switchers</h4>
-                <p>Fast-track your entry into one of the highest-paying, fastest-growing tech sectors with our hands-on internship experience.</p>
+                <p>Start moving into cybersecurity from another field, with internship experience to put on your CV.</p>
               </div>
             </div>
           </div>
@@ -284,15 +284,15 @@ export default async function AITrainingPage() {
               <p style={{ color: '#94a3b8', fontSize: '1.1rem', marginBottom: '2rem' }}>One-time payment{cohort ? ` · Starts ${cohort.label}` : ''}</p>
               
               <ul className={styles.checklist}>
-                <li><CheckCircle2 size={22} /> 4 Weeks of Live Weekend Classes</li>
-                <li><CheckCircle2 size={22} /> One-to-One and Group Mentoring</li>
+                <li><CheckCircle2 size={22} /> 4 Weeks of Live Classes, Recorded if You Miss One</li>
+                <li><CheckCircle2 size={22} /> Group and One-to-One Mentoring During the Course</li>
                 <li><CheckCircle2 size={22} /> Verifiable Certificate</li>
                 <li><CheckCircle2 size={22} /> Hands-on Practical Lab Assignments</li>
                 <li><CheckCircle2 size={22} /> 2 Weeks of Unpaid Internship Experience</li>
                 <li><CheckCircle2 size={22} /> Resume Building & Interview Prep</li>
               </ul>
               
-              <Link href="/apply?program=ai6" className={`${styles.ctaBtn} ${styles.pulse}`} style={{ width: '100%', justifyContent: 'center' }}>
+              <Link href="/apply?program=ai6" className={styles.ctaBtn} style={{ width: '100%', justifyContent: 'center' }}>
                 Secure Your Spot Now <ArrowRight size={20} />
               </Link>
             </div>

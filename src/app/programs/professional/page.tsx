@@ -8,11 +8,11 @@ import { Crown, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Award, Shield,
 
 export const metadata = {
   title: '16-Week Professional Cybersecurity Program',
-  description: 'A 16-week cybersecurity career program: 12 weeks of training, then 4 weeks of internship experience. Includes Security+ and CEH preparation, one-to-one mentorship and career support.',
+  description: 'A 16-week cybersecurity programme: 12 weeks of live training, then 4 weeks of internship experience, with Security+ and CEH preparation and mentorship.',
   keywords: ['16 week cybersecurity program Nigeria', 'professional cybersecurity training Nigeria', 'cybersecurity career program Lagos', 'internship experience cybersecurity Nigeria', 'CompTIA Security+ training Nigeria', 'CEH certification Nigeria', 'cybersecurity mentorship Nigeria', 'cybersecurity career support Nigeria'],
   openGraph: {
     title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',
-    description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+    description: 'A full cybersecurity programme for beginners. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
     url: 'https://www.elitechub.com/programs/professional',
     siteName: 'Elitech Hub',
     images: [
@@ -29,7 +29,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',
-    description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+    description: 'A full cybersecurity programme for beginners. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
     images: ['https://www.elitechub.com/images/og-default.jpg'],
   },
   alternates: {
@@ -67,7 +67,7 @@ export default function ProfessionalProgramPage() {
       '@context': 'https://schema.org',
       '@type': 'Course',
       name: '16-Week Professional Cybersecurity Program',
-      description: 'Nigeria\'s most comprehensive cybersecurity career transformation program. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
+      description: 'A full cybersecurity programme for beginners. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
       provider: {
         '@type': 'Organization',
         name: 'Elitech Hub',
@@ -75,8 +75,7 @@ export default function ProfessionalProgramPage() {
       },
       hasCourseInstance: {
         '@type': 'CourseInstance',
-        courseMode: 'Blended',
-        location: 'Lagos, Nigeria (Online & In-Person options)',
+        courseMode: 'Online',
         courseSchedule: {
           '@type': 'Schedule',
           duration: 'P16W',
@@ -118,7 +117,7 @@ export default function ProfessionalProgramPage() {
           name: 'What happens after the training?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support, and verifiable certificates to make you highly employable.',
+            text: 'After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support and a certificate employers can verify.',
           },
         },
         {
@@ -126,7 +125,7 @@ export default function ProfessionalProgramPage() {
           name: 'Do I need prior IT experience for the 16-week program?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'While basic computer literacy is helpful, this program is designed to take you from absolute beginner to job-ready professional. We start from the fundamentals in Week 1 before moving to advanced concepts.',
+            text: 'No. You only need to be comfortable using a computer. We start from the fundamentals in Week 1 before moving to advanced topics.',
           },
         },
         {
@@ -150,7 +149,7 @@ export default function ProfessionalProgramPage() {
           name: 'What certifications will I be prepared for?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The curriculum thoroughly prepares you for CompTIA Security+, Certified Ethical Hacker (CEH), and provides foundational knowledge for OSCP.',
+            text: 'The curriculum prepares you for CompTIA Security+ and Certified Ethical Hacker (CEH), and covers some of the foundations for OSCP. Exam fees are separate.',
           },
         },
       ],
@@ -173,7 +172,7 @@ export default function ProfessionalProgramPage() {
         </div>
 
         {/* Hero Section */}
-        <section className={styles.hero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.75) 100%), url('/assets/images/programs-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <section className={styles.hero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
           <AnimateOnScroll direction="up">
             <div className={styles.badge}>
               <Crown className={styles.badgeIcon} />
@@ -181,7 +180,7 @@ export default function ProfessionalProgramPage() {
             </div>
             <h1 className={styles.title}>16-Week Professional Cybersecurity Program</h1>
             <p className={styles.subtitle}>
-              Training is an entry point, not the finish line. Go from beginner to an industry-ready professional through 12 weeks of hands-on training and 4 weeks of unpaid internship experience, with career support along the way.
+              Training is an entry point, not the finish line. Build a solid foundation in 12 weeks of live, hands-on training, then 4 weeks of unpaid internship experience, with career support along the way.
             </p>
             
             <div className={styles.statCards}>
@@ -200,7 +199,7 @@ export default function ProfessionalProgramPage() {
                 </div>
                 <div className={styles.statInfo}>
                   <h3>Career Support</h3>
-                  <p>Resume, interview prep & employer matching</p>
+                  <p>CV, LinkedIn and interview preparation</p>
                 </div>
               </div>
             </div>
@@ -248,7 +247,7 @@ export default function ProfessionalProgramPage() {
               <ul className={styles.pricingFeatures}>
                 <li><CheckCircle2 className={styles.checkIcon} /> 12 weeks of intensive practical training</li>
                 <li><CheckCircle2 className={styles.checkIcon} /> 4 weeks of unpaid internship experience</li>
-                <li><CheckCircle2 className={styles.checkIcon} /> 1-on-1 industry mentorship</li>
+                <li><CheckCircle2 className={styles.checkIcon} /> One-to-one mentorship while the course is running</li>
                 <li><CheckCircle2 className={styles.checkIcon} /> Dedicated career support assistance</li>
                 <li><CheckCircle2 className={styles.checkIcon} /> Access to premium cyber labs</li>
               </ul>
@@ -326,10 +325,10 @@ export default function ProfessionalProgramPage() {
               <div className={styles.certCard}>
                 <Award className={styles.certIcon} />
                 <h2>Certification Prep</h2>
-                <p>Our curriculum maps directly to globally recognized certifications, giving you the edge in the job market.</p>
+                <p>Our curriculum maps directly to globally recognized certifications, so your study time also counts towards them.</p>
                 <ul className={styles.certList}>
-                  <li><strong>CompTIA Security+</strong> (Complete Coverage)</li>
-                  <li><strong>Certified Ethical Hacker (CEH)</strong> (Complete Coverage)</li>
+                  <li><strong>CompTIA Security+</strong> (Preparation)</li>
+                  <li><strong>Certified Ethical Hacker (CEH)</strong> (Preparation)</li>
                   <li><strong>Offensive Security (OSCP)</strong> (Foundational Prep)</li>
                 </ul>
               </div>
@@ -338,14 +337,14 @@ export default function ProfessionalProgramPage() {
             <AnimateOnScroll direction="left">
               <div className={styles.careerCard}>
                 <UserPlus className={styles.careerIcon} />
-                <h2>Career Support ecosystem</h2>
-                <p>We don&apos;t just train you; we launch your career.</p>
+                <h2>Career Support</h2>
+                <p>We help you present your skills well, though we don&apos;t promise anyone a job.</p>
                 <ul className={styles.careerList}>
                   <li><CheckCircle2 className={styles.checkIcon} /> 1-on-1 Mentorship Sessions</li>
                   <li><CheckCircle2 className={styles.checkIcon} /> Resume & LinkedIn Optimization</li>
                   <li><CheckCircle2 className={styles.checkIcon} /> Technical Mock Interviews</li>
                   <li><CheckCircle2 className={styles.checkIcon} /> 4-Week Unpaid Internship Experience</li>
-                  <li><CheckCircle2 className={styles.checkIcon} /> Exclusive Alumni Network</li>
+                  <li><CheckCircle2 className={styles.checkIcon} /> Alumni Network</li>
                 </ul>
               </div>
             </AnimateOnScroll>
@@ -356,31 +355,31 @@ export default function ProfessionalProgramPage() {
         <section className={styles.timelineSection}>
           <AnimateOnScroll direction="up">
             <div className={styles.sectionHeader}>
-              <h2>Day in the Trenches</h2>
-              <p>What a typical intense learning day looks like in our program.</p>
+              <h2>How You&apos;ll Learn</h2>
+              <p>Your class votes on the days and times. Most topics follow these four steps.</p>
             </div>
 
             <div className={styles.timeline}>
               <div className={styles.timelineItem}>
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
-                  <div className={styles.timeSlot}>Morning Session</div>
+                  <div className={styles.timeSlot}>Step 1</div>
                   <h4>Theory & Concepts</h4>
-                  <p>Deep dive into the core concepts, protocols, and mechanisms with our expert instructors.</p>
+                  <p>A live class explains the idea and shows it working.</p>
                 </div>
               </div>
               <div className={styles.timelineItem}>
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
-                  <div className={styles.timeSlot}>Mid-Day</div>
+                  <div className={styles.timeSlot}>Step 2</div>
                   <h4>Guided Lab Work</h4>
-                  <p>Applying the morning&apos;s theory in a secure sandbox environment with step-by-step guidance.</p>
+                  <p>Try it yourself in a safe lab, with step-by-step guidance.</p>
                 </div>
               </div>
               <div className={styles.timelineItem}>
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
-                  <div className={styles.timeSlot}>Afternoon</div>
+                  <div className={styles.timeSlot}>Step 3</div>
                   <h4>Capture The Flag (CTF) Challenges</h4>
                   <p>Independent problem solving, exploiting vulnerabilities or defending systems in gamified scenarios.</p>
                 </div>
@@ -388,9 +387,9 @@ export default function ProfessionalProgramPage() {
               <div className={styles.timelineItem}>
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
-                  <div className={styles.timeSlot}>Evening</div>
+                  <div className={styles.timeSlot}>Step 4</div>
                   <h4>Review & Mentorship</h4>
-                  <p>Daily debrief, code review, and 1-on-1 sessions to clarify doubts and plan for the next day.</p>
+                  <p>Go over what went wrong, ask questions in the group or one-to-one, and plan what to practise next.</p>
                 </div>
               </div>
             </div>
@@ -431,7 +430,7 @@ export default function ProfessionalProgramPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <div className={styles.faqContent}>
-                  After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support, and verifiable certificates to make you highly employable.
+                  After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support and a certificate employers can verify.
                 </div>
               </details>
 
@@ -441,7 +440,7 @@ export default function ProfessionalProgramPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <div className={styles.faqContent}>
-                  While basic computer literacy is helpful, this program is designed to take you from absolute beginner to job-ready professional. We start from the fundamentals in Week 1 before moving to advanced concepts.
+                  No. You only need to be comfortable using a computer. We start from the fundamentals in Week 1 before moving to advanced topics.
                 </div>
               </details>
 
@@ -468,7 +467,7 @@ export default function ProfessionalProgramPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <div className={styles.faqContent}>
-                  The curriculum thoroughly prepares you for CompTIA Security+, Certified Ethical Hacker (CEH), and provides foundational knowledge for OSCP. Note that exam voucher fees are separate from the tuition.
+                  The curriculum prepares you for CompTIA Security+ and Certified Ethical Hacker (CEH), and covers some of the foundations for OSCP. Exam fees are separate. Note that exam voucher fees are separate from the tuition.
                 </div>
               </details>
             </div>

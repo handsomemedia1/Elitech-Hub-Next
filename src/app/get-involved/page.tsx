@@ -100,13 +100,12 @@ export default function GetInvolvedPage() {
               <div className={styles.contentText}>
                 <h2 className={styles.sectionTitle}>Launch Your Cyber Career</h2>
                 <p className={styles.sectionDesc}>
-                  Our hands-on training programs are designed to take you from beginner to job-ready professional. Join hundreds of successful graduates working in top companies.
+                  Our live programmes start from the basics and end with internship experience, so you finish with work you can show an employer.
                 </p>
                 <ul className={styles.benefitsList}>
                   <li>16-Week Professional Program with internship experience</li>
-                  <li>Industry-recognized certification prep (CEH, Security+, CompTIA)</li>
-                  <li>1-on-1 mentorship from cybersecurity professionals</li>
-                  <li>Lifetime access to our alumni network and Discord community</li>
+                  <li>Certification preparation (CompTIA Security+ and CEH)</li>
+                  <li>One-to-one mentorship while your course is running</li>
                   <li>AI-powered cybersecurity tools training</li>
                 </ul>
                 <div className={styles.actionButtons}>
@@ -193,9 +192,9 @@ export default function GetInvolvedPage() {
             </div>
             <div className={styles.oppGrid}>
               {[
-                { icon: <IconCompass size="1em" aria-hidden="true" />, title: 'Become a Mentor', color: '#f59e0b', items: ['Guide students through their career journey', '2-4 hours per week, flexible schedule', 'Join 20+ active mentors', '1:1 sessions + group guidance'] },
+                { icon: <IconCompass size="1em" aria-hidden="true" />, title: 'Become a Mentor', color: '#f59e0b', items: ['Guide students through their career journey', '2-4 hours per week, flexible schedule', '1:1 sessions + group guidance'] },
                 { icon: <IconBooks size="1em" aria-hidden="true" />, title: 'Curriculum Contributor', color: '#c3151c', items: ['Help design and review course material', 'Create lab exercises and CTF challenges', 'Keep curriculum industry-relevant', 'Get credited as a co-author'] },
-                { icon: <IconChatCircleText size="1em" aria-hidden="true" />, title: 'Community Moderator', color: '#8b5cf6', items: ['Manage our Discord community', 'Host virtual study groups', 'Answer student questions', 'Build a thriving cyber community'] },
+                { icon: <IconChatCircleText size="1em" aria-hidden="true" />, title: 'Community Moderator', color: '#8b5cf6', items: ['Help run our online community', 'Host virtual study groups', 'Answer student questions', 'Build a thriving cyber community'] },
               ].map(({ icon, title, color, items }) => (
                 <div key={title} className={styles.oppCard} style={{ borderTop: `3px solid ${color}` }}>
                   <div className={styles.oppIcon} style={{ color }}>{icon}</div>
@@ -244,7 +243,6 @@ export default function GetInvolvedPage() {
                       <li>$100 sponsors one student fully</li>
                       <li>Named scholarship recognition</li>
                       <li>Impact report quarterly</li>
-                      <li>Tax-deductible contribution</li>
                     </ul>
                   </div>
                 </div>
@@ -256,7 +254,7 @@ export default function GetInvolvedPage() {
                 <div className={styles.sponsorCard}>
                   <div className={styles.sponsorIcon}><IconLightbulb size="1em" className="inline-icon" aria-hidden="true" /></div>
                   <h3>Why Sponsor?</h3>
-                  <p>Nigeria alone needs 50,000+ cybersecurity professionals by 2030. Every dollar you invest builds the talent pipeline your industry needs.</p>
+                  <p>Many people who want to learn cybersecurity can't afford the fee. Your sponsorship pays for a student's place.</p>
                   <div className={styles.sponsorStat}>
                     <span className={styles.sponsorNumber}>$100</span>
                     <span>sponsors one complete cybersecurity education</span>

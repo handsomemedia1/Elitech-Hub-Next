@@ -51,7 +51,7 @@ export function ConsultHero({
           <figure className={styles.mentorCard}>
             <div className={styles.mentorPhoto}>
               <Image
-                src="/assets/images/official pic.png"
+                src="/assets/images/elijah-adeyeye.webp"
                 alt="Elijah Adeyeye, founder and lead instructor at Elitech Hub"
                 fill
                 priority

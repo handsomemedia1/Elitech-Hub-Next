@@ -139,7 +139,7 @@ export default async function ResearchPage() {
 
       {/* Hero Section */}
       <AnimateOnScroll>
-        <div className={layoutStyles.pageHero} style={{ backgroundImage: 'linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.8)), url(/assets/images/research-hero-bg.png)', backgroundSize: 'cover', backgroundPosition: 'center', paddingBottom: featuredPaper ? '8rem' : '4rem' }}>
+        <div className={layoutStyles.pageHero} style={{ backgroundImage: 'linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.8)), url(/assets/images/research-hero-bg.webp)', backgroundSize: 'cover', backgroundPosition: 'center', paddingBottom: featuredPaper ? '8rem' : '4rem' }}>
           <div style={{ display: 'inline-block', background: 'rgba(255, 255, 255, 0.1)', padding: '0.5rem 1.5rem', borderRadius: '3rem', marginBottom: '1.5rem', fontSize: '0.875rem', fontWeight: 800, letterSpacing: '0.1em', color: 'white' }}>
             <IconMicroscope size="1em" className="inline-icon" aria-hidden="true" /> RESEARCH REPOSITORY
           </div>

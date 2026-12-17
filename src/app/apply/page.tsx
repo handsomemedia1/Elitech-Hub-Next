@@ -159,7 +159,7 @@ export default async function ApplyPage() {
               <h3 className={styles.cardTitle}>{cohort ? `Starts ${cohort.label}` : 'Next Class'}</h3>
               <p className={styles.cardText}>
                 {cohort
-                  ? `The next 6-week class begins on ${cohort.longLabel}. Classes are live and online at weekends.`
+                  ? `The next 6-week class begins on ${cohort.longLabel}. Classes are live and online, and your class votes on the days and times.`
                   : 'Apply now and we will tell you the next start date. Classes are live and online.'}
               </p>
             </div>

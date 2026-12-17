@@ -688,7 +688,7 @@ export default function BeforeCybersecurityLandingPage() {
           <div className={styles.authorCard}>
             <div className={styles.authorAvatarWrapper}>
               <Image
-                src="/assets/images/official pic.png"
+                src="/assets/images/elijah-adeyeye.webp"
                 alt="Portrait of Elijah Adegboyega Adeyeye, Founder and Lead Instructor at Elitech-Hub"
                 width={140}
                 height={140}

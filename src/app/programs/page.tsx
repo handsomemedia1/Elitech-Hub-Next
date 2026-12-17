@@ -26,7 +26,7 @@ const ADMISSIONS_MESSAGE =
 export const metadata = {
   title: 'Cybersecurity Programs & Training in Nigeria',
   description:
-    "Compare Elitech Hub's 6-week and 16-week cybersecurity programs: live classes, hands-on labs, internship experience and flexible payment options.",
+    "Compare Elitech Hub's 6, 8 and 16-week cybersecurity programmes: live online classes, labs, mentoring and internship experience, from ₦100,000.",
   keywords: [
     // LOCAL (high-intent, low competition)
     'cybersecurity training in Lagos',
@@ -208,7 +208,7 @@ export default async function ProgramsPage() {
           name: 'Do I need prior IT experience to enroll at Elitech Hub?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'No prior IT experience is required. Elitech Hub\'s programs are designed for complete beginners. We start with the fundamentals and build progressively to advanced skills.',
+            text: 'Not for the 6-week and 16-week programmes, which start from the basics. The 8-week AI Security programme needs basic Linux, networking and a little Python.',
           },
         },
         {
@@ -240,7 +240,7 @@ export default async function ProgramsPage() {
           name: 'What certifications will I be prepared for at Elitech Hub?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Elitech Hub prepares students for CompTIA Security+, Certified Ethical Hacker (CEH), and OSCP (Offensive Security Certified Professional).',
+            text: 'The 16-week programme includes preparation for CompTIA Security+ and Certified Ethical Hacker (CEH). Exam fees are separate.',
           },
         },
       ],
@@ -264,7 +264,7 @@ export default async function ProgramsPage() {
       />
 
       {/* Page Hero */}
-      <section className={layoutStyles.pageHero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.75) 100%), url('/assets/images/programs-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={layoutStyles.pageHero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <AnimateOnScroll direction="fade" delay={200}>
           <div className={styles.badge}><GraduationCap size={16} /> TRAINING PROGRAMS</div>
           <h1 className={layoutStyles.pageHeroTitle}>
@@ -388,7 +388,7 @@ export default async function ProgramsPage() {
                 <span className={styles.pricingPeriod}>one-time payment (6 weeks){cohort && <><br />Starts {cohort.label}{cohort.seats ? ` · ${cohort.seats} seats` : ''}</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> 4 weeks live virtual training</li>
-                  <li><CheckCircle2 size={18} color="#06B6D4" /> Weekend interactive classes</li>
+                  <li><CheckCircle2 size={18} color="#06B6D4" /> Class days chosen by vote</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Python, PowerShell &amp; Linux</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> Autonomous AI security systems</li>
                   <li><CheckCircle2 size={18} color="#06B6D4" /> 2 weeks unpaid internship experience</li>
@@ -441,7 +441,6 @@ export default async function ProgramsPage() {
                   <li><CheckCircle2 size={18} color="#ef4444" /> Industry certifications</li>
                   <li><CheckCircle2 size={18} color="#ef4444" /> 1-on-1 mentorship</li>
                   <li><CheckCircle2 size={18} color="#ef4444" /> Portfolio building</li>
-                  <li><CheckCircle2 size={18} color="#ef4444" /> Alumni network access</li>
                 </ul>
                 <Link href="/programs/professional" className="premium-button w-full" style={{ justifyContent: 'center' }}>Get Started</Link>
               </div>
@@ -553,7 +552,7 @@ export default async function ProgramsPage() {
               <div className={styles.flagshipBadge}><Crown size={16} /> FLAGSHIP PROGRAM</div>
               <h3 className={styles.masterclassTitle}>16-Week Professional Cybersecurity Program</h3>
               <p className={styles.masterclassDesc}>
-                Our flagship comprehensive program transforms complete beginners into job-ready cybersecurity professionals. With an <strong className={styles.textGreen}>unpaid internship experience</strong> and <strong className={styles.textGreen}>intensive hands-on labs</strong>, this program includes everything from foundational concepts to advanced penetration testing.
+                Our flagship comprehensive program gives complete beginners a full cybersecurity foundation. With an <strong className={styles.textGreen}>unpaid internship experience</strong> and <strong className={styles.textGreen}>intensive hands-on labs</strong>, this program includes everything from foundational concepts to advanced penetration testing.
               </p>
               <div className={styles.statsGrid}>
                 <div className={styles.statBox}>
@@ -873,7 +872,7 @@ export default async function ProgramsPage() {
                     <Network size={20} className={styles.supportIcon} />
                     <div>
                       <h6>Alumni Network</h6>
-                      <p>Lifetime access to our growing professional community</p>
+                      <p>Stay in touch with past students after your course</p>
                     </div>
                   </div>
                 </div>
@@ -908,13 +907,13 @@ export default async function ProgramsPage() {
             {/* Comparison rows */}
             {[
               { label: 'Duration', bootcamp: '6 Weeks (4 training + 2 internship)', pro: '16 Weeks (12 training + 4 internship)' },
-              { label: 'Class Schedule', bootcamp: 'Weekends Only', pro: '3× per week' },
+              { label: 'Class Schedule', bootcamp: 'Your class votes', pro: 'Your class votes' },
               { label: 'Price', bootcamp: null, pro: null, isPrice: true },
               { label: 'Hands-on Labs', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" /> },
               { label: 'Industry Project', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" /> },
               { label: 'Internship Experience', bootcamp: '2 Weeks, Unpaid', pro: '4 Weeks, Unpaid', proHighlight: true },
               { label: '1-on-1 Mentorship', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" />, proHighlight: true },
-              { label: 'Certification Prep', bootcamp: 'Basic', pro: 'Security+, CEH, OSCP', proHighlight: true },
+              { label: 'Certification Prep', bootcamp: 'Basic', pro: 'Security+ and CEH', proHighlight: true },
               { label: 'Career Support', bootcamp: 'Basic Resume Help', pro: 'Full Career Services', proHighlight: true },
               { label: 'Alumni Network', bootcamp: <IconCheck size="1em" aria-hidden="true" />, pro: <IconCheck size="1em" aria-hidden="true" />, proHighlight: true },
             ].map((row, i) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, Lock, User, ShieldCheck } from '@/components/icons';
@@ -8,6 +8,14 @@ import styles from '../(dashboard)/admin/login/login.module.css'; // Reuse login
 import { track } from "@/lib/analytics";
 
 export default function RegisterPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegisterForm />
+    </Suspense>
+  );
+}
+
+function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const paymentCode = searchParams.get('code'); // Allow pre-filling a payment token/code
@@ -47,7 +55,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className={styles.loginContainer} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.95) 100%), url('/assets/images/contact-hero.png')" }}>
+    <div className={styles.loginContainer} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.95) 100%), url('/assets/images/contact-hero.webp')" }}>
       <div className={styles.loginCard}>
         <div className={styles.loginHeader}>
           <div className={styles.logoIcon}>

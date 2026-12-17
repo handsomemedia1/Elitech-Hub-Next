@@ -40,7 +40,7 @@ const projects = [
     title: 'Mercy Ogunwale',
     tag: 'Personal Portfolio',
     description: 'A premium, dynamic portfolio website featuring a dark-theme claymorphism aesthetic and vibrant orange accents. Designed for high impact and modern typography.',
-    image: '/assets/images/portfolio/mercy-ogunwale.png',
+    image: '/assets/images/portfolio/mercy-ogunwale.webp',
     link: 'https://comfy-tanuki-d6a142.netlify.app/',
     external: true
   },
@@ -49,7 +49,7 @@ const projects = [
     title: 'Primero Solutions',
     tag: 'Corporate Website',
     description: 'A professional business website focusing on clean corporate identity, providing clear navigation, and a strong professional presence for B2B engagement.',
-    image: '/assets/images/portfolio/primero.png',
+    image: '/assets/images/portfolio/primero.webp',
     link: 'https://primerosolutionsllc.com/',
     external: true
   },
@@ -58,7 +58,7 @@ const projects = [
     title: 'Dr. Yemi Adeyeye',
     tag: 'Professional Profile',
     description: 'An academic and professional portfolio with advanced integrations, highlighting research, publications, and professional background.',
-    image: '/assets/images/portfolio/dr-yemi.png',
+    image: '/assets/images/portfolio/dr-yemi.webp',
     link: 'https://yemiadeyeye.com/',
     external: true
   },
@@ -67,7 +67,7 @@ const projects = [
     title: 'EPIX Initiative',
     tag: 'Organization / Initiative',
     description: 'A completely optimized, mobile-responsive organization platform featuring modern UI components, smooth navigation, and dynamic content presentation.',
-    image: '/assets/images/portfolio/epix.png',
+    image: '/assets/images/portfolio/epix.webp',
     link: 'https://epix-initiative.vercel.app/',
     external: true
   },
@@ -76,7 +76,7 @@ const projects = [
     title: 'Cee Writing',
     tag: 'Service Platform',
     description: 'A streamlined, conversion-focused service platform for professional writing services, featuring sleek UI and robust order management integrations.',
-    image: '/assets/images/portfolio/cee-writing.png',
+    image: '/assets/images/portfolio/cee-writing.webp',
     link: 'https://ceewriting.com/',
     external: true
   },
@@ -85,7 +85,7 @@ const projects = [
     title: 'HIIM',
     tag: 'Web Application',
     description: 'A modern web application built for seamless user interaction. It features highly responsive interfaces and state-of-the-art web performance optimizations.',
-    image: '/assets/images/portfolio/hiim.png',
+    image: '/assets/images/portfolio/hiim.webp',
     link: 'https://hiim.vercel.app/',
     external: true
   },
@@ -94,7 +94,7 @@ const projects = [
     title: 'Elijah Adeyeye',
     tag: 'Professional Profile',
     description: 'A premium personal portfolio for a Cybersecurity Researcher, Behavioral Scientist & Founder. Features a dynamic layout highlighting research and technical expertise.',
-    image: '/assets/images/portfolio/elijah-adeyeye.png',
+    image: '/assets/images/portfolio/elijah-adeyeye.webp',
     link: 'https://elijahadeyeye.vercel.app/',
     external: true
   },
@@ -103,7 +103,7 @@ const projects = [
     title: 'CyberOutreach Agent v2.0',
     tag: 'Agentic AI',
     description: 'An autonomous AI system for discovering prospects, generating content, and automating complex outreach workflows. Features real-time system health monitoring and action tracking.',
-    image: '/assets/images/portfolio/cyberoutreach.png',
+    image: '/assets/images/portfolio/cyberoutreach.webp',
     link: '/portfolio/cyberoutreach-agent',
     external: false
   },
@@ -112,7 +112,7 @@ const projects = [
     title: 'Mama DD\'s',
     tag: 'E-Commerce / Restaurant',
     description: 'An authentic, visually rich e-commerce and restaurant website for Mama DD\'s African Cuisine, featuring an integrated menu and food ordering system.',
-    image: '/assets/images/portfolio/mamadd.png',
+    image: '/assets/images/portfolio/mamadd.webp',
     link: 'https://mamadd.com/',
     external: true
   },
@@ -121,7 +121,7 @@ const projects = [
     title: 'TwineCord',
     tag: 'SaaS / Platform',
     description: 'A premium Christian digital matchmaking platform built with modern web technologies. Focuses on faith-centered connections with a sleek, user-friendly interface.',
-    image: '/assets/images/portfolio/twinecord.png',
+    image: '/assets/images/portfolio/twinecord.webp',
     link: 'https://twinecor.netlify.app/',
     external: true
   },
@@ -130,7 +130,7 @@ const projects = [
     title: 'Elitech-Hub Admin Bot',
     tag: 'Threat Hunting / Network Scanning',
     description: 'A private, autonomous threat hunting and network scanning bot built for Elitech-Hub\'s internal security operations. Also features a custom engine for tracking writer performance metrics.',
-    image: '/assets/images/portfolio/elitech-admin-bot.png',
+    image: '/assets/images/portfolio/elitech-admin-bot.webp',
     link: '/portfolio/elitech-admin-bot',
     external: false
   },
@@ -139,7 +139,7 @@ const projects = [
     title: 'Cee Writing Service Bot',
     tag: 'Telegram AI Assistant',
     description: 'An intelligent Telegram AI assistant serving as the frontline customer success agent. It automates client inquiries, service routing, and engagement for a global writing agency.',
-    image: '/assets/images/portfolio/cee-writing-bot.png',
+    image: '/assets/images/portfolio/cee-writing-bot.webp',
     link: 'https://t.me/ceewritingservice',
     external: true
   },
@@ -148,7 +148,7 @@ const projects = [
     title: 'Rusty Threads Bot',
     tag: 'Agentic AI / Rust',
     description: 'A high-performance autonomous agentic AI built in Rust. It manages complex content generation and publishing workflows across Threads and LinkedIn.',
-    image: '/assets/images/portfolio/rusty-threads-bot.png',
+    image: '/assets/images/portfolio/rusty-threads-bot.webp',
     link: '/portfolio/rusty-threads-bot',
     external: false
   }
@@ -160,7 +160,7 @@ export default function PortfolioPage() {
   return (
     <PageLayout>
       {/* Hero Section */}
-      <section className={styles.heroSection} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.4) 0%, rgba(10, 10, 10, 0.75) 100%), url('/assets/images/portfolio-hero.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className={styles.heroSection} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.88) 100%), url('/assets/images/portfolio-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className={styles.heroOverlay}></div>
         <div className={styles.container}>
           <AnimateOnScroll direction="fade" delay={100}>

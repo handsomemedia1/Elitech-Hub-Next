@@ -50,7 +50,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className={styles.loginContainer} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.95) 100%), url('/assets/images/contact-hero.png')" }}>
+    <div className={styles.loginContainer} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 26, 26, 0.95) 100%), url('/assets/images/contact-hero.webp')" }}>
       <div className={styles.loginCard}>
         <div className={styles.loginHeader}>
           <div className={styles.logoIcon}>

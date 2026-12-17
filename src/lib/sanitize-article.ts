@@ -47,10 +47,52 @@ const OPTIONS: sanitizeHtml.IOptions = {
       }
       return { tagName, attribs };
     },
+    // Article images sit below the header, so they can wait until needed.
+    img: (tagName, attribs) => ({ tagName, attribs: { loading: 'lazy', ...attribs } }),
   },
 };
 
 export function sanitizeArticleHtml(html: string | null | undefined): string {
   if (!html) return '';
   return sanitizeHtml(html, OPTIONS);
+}
+
+/** Old addresses still used inside articles, sent straight to the current page. */
+const MOVED_LINKS: Record<string, string> = {
+  '/programs/cybersecurity-bootcamp': '/ai-training',
+  '/services/corporate-training': '/programs/corporate-training',
+};
+
+/**
+ * Articles often link to posts that are scheduled but not released yet. Until
+ * the target is live that link is a "not found" page, so show plain text; the
+ * link appears by itself once the target is published (pages refresh each minute).
+ */
+export function fixArticleLinks(html: string, liveSlugs: Set<string>): string {
+  return html.replace(
+    /<a\b([^>]*?)href="(?:https?:\/\/(?:www\.)?elitechub\.com)?(\/[^"#?]*)([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi,
+    (whole, before: string, path: string, rest: string, after: string, text: string) => {
+      const clean = path.replace(/\/+$/, '');
+      const post = clean.match(/^\/blog\/([^/]+)$/);
+      if (post && liveSlugs.size > 0 && !liveSlugs.has(post[1])) return text;
+      const moved = MOVED_LINKS[clean];
+      return moved ? `<a${before}href="${moved}${rest}"${after}>${text}</a>` : whole;
+    },
+  );
+}
+
+const plain = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/"/g, '&quot;').replace(/\s+/g, ' ').trim();
+
+/** Describe images that have no alt text, using the section they sit in. */
+export function addMissingAlt(html: string, title: string): string {
+  let heading = '';
+  return html.replace(/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>|<img\b[^>]*>/gi, (tag, text?: string) => {
+    if (text !== undefined) {
+      heading = plain(text) || heading;
+      return tag;
+    }
+    if (/\balt="[^"]+"/i.test(tag)) return tag;
+    const alt = heading ? `${heading}: ${plain(title)}` : plain(title);
+    return tag.replace(/\salt(?:="")?(?=[\s/>])/i, '').replace(/^<img/i, `<img alt="${alt}"`);
+  });
 }
