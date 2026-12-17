@@ -104,7 +104,10 @@ export default function DashboardLayout({ children, initialUserName = '' }: { ch
         <nav className={styles.sidebarNav}>
           {links.map((link) => {
             const Icon = link.icon;
-            const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
+            // Overview links (/admin, /writer, /researcher) match only their own page,
+            // otherwise "Dashboard" stays highlighted on every admin page.
+            const isRoot = link.href === '/admin' || link.href === '/writer' || link.href === '/researcher';
+            const isActive = pathname === link.href || (!isRoot && pathname.startsWith(`${link.href}/`));
             return (
               <Link 
                 key={link.href} 

@@ -643,7 +643,7 @@ export async function generateMetadata({
         url: `https://www.elitechub.com/blog/${slug}`,
         type: "article",
         publishedTime: post.published_at || post.created_at,
-        modifiedTime: post.updated_at || post.published_at || post.created_at,
+        modifiedTime: laterUpdate(post) || post.published_at || post.created_at,
         authors: authorCanonicalUrl ? [authorCanonicalUrl] : undefined,
         siteName: "Elitech Hub",
       },
@@ -758,6 +758,16 @@ function getAuthorInitials(name: string): string {
   return name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
 }
 
+/**
+ * Scheduled posts are written (updated_at) before they go out (published_at).
+ * Return the update time only when it is a real edit made after publishing.
+ */
+function laterUpdate(post: { published_at?: string | null; created_at?: string | null; updated_at?: string | null }): string | null {
+  const published = post.published_at || post.created_at;
+  if (!post.updated_at || !published) return null;
+  return new Date(post.updated_at).getTime() - new Date(published).getTime() > 24 * 60 * 60 * 1000 ? post.updated_at : null;
+}
+
 function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return "Unknown Date";
   const date = new Date(dateStr);
@@ -849,7 +859,7 @@ export default async function BlogPostPage({
     description: post.excerpt,
     image: absolutePostThumb ? [absolutePostThumb] : [],
     datePublished: post.published_at || post.created_at,
-    dateModified: post.updated_at || post.published_at || post.created_at,
+    dateModified: laterUpdate(post) || post.published_at || post.created_at,
     author: author.isPerson
       ? {
           "@type": "Person",
@@ -925,9 +935,9 @@ export default async function BlogPostPage({
             <span className={styles.readTime}><IconClock size="1em" aria-hidden="true" /> {estimateReadTime(wordCount)}</span>
             <span className={styles.postDate}>
               Published {formatDate(post.published_at || post.created_at)}
-              {post.updated_at && post.updated_at !== post.published_at && (
+              {laterUpdate(post) && (
                 <span style={{ fontStyle: 'italic', marginLeft: '8px' }}>
-                  (Updated {formatDate(post.updated_at)})
+                  (Updated {formatDate(laterUpdate(post))})
                 </span>
               )}
             </span>
