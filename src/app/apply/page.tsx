@@ -84,7 +84,7 @@ export default async function ApplyPage() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
               {[
                 { href: '/ai-training', label: '6-Week AI-Powered Cybersecurity', price: <PriceDisplay courseId="ai_training" fallback="₦100,000" />, color: '#ef4444' },
-                { href: '/programs#ai-security', label: '8-Week AI Security', price: <PriceDisplay courseId="ai_security" fallback="₦200,000" />, color: '#8b5cf6' },
+                { href: '/programs/ai-security', label: '8-Week AI Security', price: <PriceDisplay courseId="ai_security" fallback="₦200,000" />, color: '#8b5cf6' },
                 { href: '/programs/professional', label: '16-Week Professional', price: <><PriceDisplay courseId="professional" fallback="₦350,000" /> · Internship</>, color: '#a855f7' },
                 { href: '/programs/corporate-training', label: 'Corporate Training', price: 'Custom quote', color: '#06b6d4' },
               ].map((p) => (

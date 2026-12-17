@@ -200,7 +200,7 @@ export default function Home() {
                 <li><CheckCircle2 size={16} className="text-accent" /> Binary reverse engineering & exploits</li>
                 <li><CheckCircle2 size={16} className="text-accent" /> Hands-on capstone labs</li>
               </ul>
-              <Link href="/programs#ai-security" className="premium-button-outline" style={{ justifyContent: 'center' }}>
+              <Link href="/programs/ai-security" className="premium-button-outline" style={{ justifyContent: 'center' }}>
                 Explore Curriculum <ChevronRight size={16} />
               </Link>
             </div>

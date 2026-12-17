@@ -67,7 +67,7 @@ export default function Footer() {
           <ul className={styles.footerLinks}>
             <li><Link href="/before-cybersecurity"><IconCompass size="1em" aria-hidden="true" /><span>Before Cybersecurity</span></Link></li>
             <li><Link href="/ai-training"><IconBot size="1em" aria-hidden="true" /><span>AI Cybersecurity (6 Weeks)</span></Link></li>
-            <li><Link href="/programs#ai-security"><IconShield size="1em" aria-hidden="true" /><span>AI Security and Reverse Vulnerability</span></Link></li>
+            <li><Link href="/programs/ai-security"><IconShield size="1em" aria-hidden="true" /><span>AI Security and Reverse Vulnerability</span></Link></li>
             <li><Link href="/programs/professional"><IconShieldCheck size="1em" aria-hidden="true" /><span>16‑Week Professional</span></Link></li>
             <li><Link href="/programs/corporate-training"><IconBuilding2 size="1em" aria-hidden="true" /><span>Corporate Training</span></Link></li>
             <li><Link href="/apply"><IconRocket size="1em" aria-hidden="true" /><span>Apply Now</span></Link></li>

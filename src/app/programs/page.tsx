@@ -139,8 +139,8 @@ export default async function ProgramsPage() {
       '@id': 'https://www.elitechub.com/programs#aisecurity',
       name: 'AI Security and Reverse Vulnerability',
       description:
-        'Advanced 8-week specialization (6 weeks of training, then 2 weeks of unpaid internship experience) covering AI system security, reverse vulnerability research, prompt-injection defense, and binary security analysis.',
-      url: 'https://www.elitechub.com/programs',
+        'An 8-week specialization (6 weeks of training, then 2 weeks of unpaid internship experience) covering AI security, prompt injection, reverse engineering and vulnerability research.',
+      url: 'https://www.elitechub.com/programs/ai-security',
       image: 'https://www.elitechub.com/images/og-default.jpg',
       inLanguage: 'en',
       provider: {
@@ -323,7 +323,7 @@ export default async function ProgramsPage() {
             </AnimateOnScroll>
 
             <AnimateOnScroll direction="up" delay={150}>
-              <Link href="#ai-security" className={styles.hubCard}>
+              <Link href="/programs/ai-security" className={styles.hubCard}>
                 <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' }}><Shield size={28} /></div>
                 <div className={styles.hubCardBadge} style={{ background: '#7c3aed' }}>AI VULNERABILITY</div>
                 <h3>AI Security and Reverse Vulnerability</h3>
@@ -417,6 +417,7 @@ export default async function ProgramsPage() {
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Binary analysis &amp; security auditing</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> 2 weeks unpaid internship experience</li>
                 </ul>
+                <Link href="/programs/ai-security" style={{ display: 'block', textAlign: 'center', textDecoration: 'underline', marginBottom: '1rem' }}>See the weekly plan</Link>
                 <Link href="/apply?program=ai_security" className="premium-button-outline w-full" style={{ justifyContent: 'center' }}>Enroll Now</Link>
               </div>
             </AnimateOnScroll>
