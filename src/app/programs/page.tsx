@@ -216,7 +216,7 @@ export default async function ProgramsPage() {
           name: 'How does the internship experience work at Elitech Hub?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Unpaid internship experience is built into every programme, after the training weeks. The 6-week programme is 4 weeks of training and 2 weeks of internship, the 8-week programme is 6 and 2, and the 16-week programme is 12 and 4.',
+            text: 'Unpaid internship experience is built into every programme, after the training weeks. The 6-week programme is 4 weeks of training and 2 weeks of internship, the 8-week programme is 6 and 2, and the 16-week programme is 12 and 4. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV.',
           },
         },
         {
@@ -999,7 +999,7 @@ export default async function ProgramsPage() {
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>How does the internship experience work? <ChevronDown size={20} /></summary>
                 <div className={styles.faqAnswer}>
-                  Unpaid internship experience is built into every programme, after the training weeks. The 6-week programme is 4 weeks of training and 2 weeks of internship, the 8-week programme is 6 and 2, and the 16-week programme is 12 and 4. It helps you build a portfolio, but we don&apos;t promise a job.
+                  Unpaid internship experience is built into every programme, after the training weeks. The 6-week programme is 4 weeks of training and 2 weeks of internship, the 8-week programme is 6 and 2, and the 16-week programme is 12 and 4. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV. We don&apos;t promise a job.
                 </div>
               </details>
               <details className={styles.faqItem}>

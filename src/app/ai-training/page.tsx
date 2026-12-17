@@ -61,6 +61,10 @@ const FAQS = [
     a: 'The first 4 weeks are live training. The last 2 weeks are unpaid internship experience, where you apply what you learned.',
   },
   {
+    q: 'What do I do during the internship?',
+    a: 'You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV. The internship is unpaid.',
+  },
+  {
     q: 'When are classes held?',
     a: 'Classes are live and online at weekends, so you do not need to quit your job or pause school.',
   },
@@ -259,7 +263,8 @@ export default async function AITrainingPage() {
               <div className={styles.currPhase}>
                 <div className={styles.phaseHeader}>Weeks 5-6: Internship</div>
                 <ul className={styles.currList}>
-                  <li><ChevronRight size={18} /> Apply what you learned</li>
+                  <li><ChevronRight size={18} /> Online task from a partner company</li>
+                  <li><ChevronRight size={18} /> Stamped report for your CV</li>
                   <li><ChevronRight size={18} /> Unpaid internship experience</li>
                   <li><ChevronRight size={18} /> Group and one-to-one mentoring</li>
                 </ul>

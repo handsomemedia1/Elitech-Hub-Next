@@ -134,7 +134,7 @@ export default function ProfessionalProgramPage() {
           name: 'How does the internship experience work?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'After 12 weeks of training, the last 4 weeks are a remote or hybrid unpaid internship with one of our partner tech companies or within Elitech Hub to gain real-world workflow experience.',
+            text: 'After 12 weeks of training, the last 4 weeks are an unpaid internship. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV.',
           },
         },
         {
@@ -451,7 +451,7 @@ export default function ProfessionalProgramPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <div className={styles.faqContent}>
-                  After 12 weeks of training, the last 4 weeks are a remote or hybrid unpaid internship with one of our partner tech companies or within Elitech Hub to gain real-world workflow experience.
+                  After 12 weeks of training, the last 4 weeks are an unpaid internship. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV.
                 </div>
               </details>
 

@@ -18,6 +18,7 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - AI Security and Reverse Vulnerability (8 weeks: 6 weeks of training, then 2 weeks of unpaid internship experience; ₦200,000, advanced AI security & vulnerability research)
 - Professional Cybersecurity Programme (16 weeks: 12 weeks of training, then 4 weeks of unpaid internship experience; one-to-one mentoring; ₦350,000)
 - The internship weeks are part of the programme length, not extra time after it. The programme ends when those weeks end.
+- What happens in the internship: Students work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what the student has learned. If the real data is too sensitive, they start with simulated data. They then write a report, which is endorsed and stamped, and can add the work to their CV. The internship is unpaid and is not a job offer. The partner companies prefer not to be named.
 - Corporate Security Awareness Training
 - Custom Curriculum Development for organisations
 - On-site or remote delivery anywhere in Nigeria

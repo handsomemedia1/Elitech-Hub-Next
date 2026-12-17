@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./page.module.css";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
-import TestimonialsMarquee from "@/components/TestimonialsMarquee";
 import { getNextCohort, type Cohort } from "@/lib/cohort";
 import FAQAccordion from "@/components/FAQAccordion";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -364,24 +363,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── TESTIMONIALS ───────────────────────────────────────── */}
-      <section className={styles.section}>
-        <AnimateOnScroll direction="fade">
-          <div className={styles.sectionHeader}>
-            <p className={styles.sectionLabel}>Student Success Stories</p>
-            <h2 className={styles.sectionTitle}>What Our Graduates Say</h2>
-          </div>
-        </AnimateOnScroll>
-        <TestimonialsMarquee />
-        <AnimateOnScroll direction="up">
-          <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
-            <Link href="/testimonials" className="premium-button" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-              View All Testimonials & Reviews <ChevronRight size={18} />
-            </Link>
-          </div>
-        </AnimateOnScroll>
-      </section>
-
       {/* ─── STUDENT WORK ───────────────────────────────────────── */}
       <section className={styles.section}>
         <AnimateOnScroll direction="fade">
@@ -389,7 +370,7 @@ export default function Home() {
             <p className={styles.sectionLabel}>Student Work</p>
             <h2 className={styles.sectionTitle}>Projects our students have built</h2>
             <p className={styles.sectionBody}>
-              In just 4 weeks, our students go from IT professionals to builders. Roy built a fully functioning cybersecurity dashboard with AI-powered threat detection, under live mentorship from our founder.
+              Roy built a real-time monitoring dashboard for his MacBook with Python, Flask and SQLite, with guidance from our founder. It tracks processes, logs USB devices and watches for suspicious activity. Here it is in his own words.
             </p>
           </div>
         </AnimateOnScroll>
@@ -403,11 +384,16 @@ export default function Home() {
                 width="100%" 
                 frameBorder="0" 
                 allowFullScreen={false} 
-                title="Embedded post" 
+                title="Roy's project post on LinkedIn" 
                 style={{ background: 'var(--color-bg-panel)', borderRadius: '12px' }}
               ></iframe>
             </div>
           </div>
+          <p style={{ textAlign: 'center', margin: '-2.5rem 0 4rem' }}>
+            <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7353777252897099777" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-text-primary)', textDecoration: 'underline' }}>
+              See Roy&apos;s post on LinkedIn
+            </a>
+          </p>
         </AnimateOnScroll>
 
         <AnimateOnScroll direction="up" delay={200}>

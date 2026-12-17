@@ -10,7 +10,7 @@ import {
   Users, 
   CreditCard, 
   Check, 
-  Quote 
+  Briefcase 
 } from '@/components/icons';
 
 export const metadata = {
@@ -180,15 +180,33 @@ export default async function ApplyPage() {
         {/* Bottom Section */}
         <section className={styles.bottomSection}>
           <AnimateOnScroll direction="left" delay={100}>
-            <div className={styles.testimonialCard}>
-              <Quote className={styles.quoteIcon} size={80} />
-              <p className={styles.quote}>
-                Applying to Elitech Hub was the best career decision I&apos;ve ever made. Within 4 months of graduating, I landed a role as a SOC Analyst. The hands-on training is unmatched.
-              </p>
-              <div>
-                <div className={styles.author}>Sarah Johnson</div>
-                <div className={styles.authorRole}>SOC Analyst & Alumni</div>
-              </div>
+            <div className={styles.infoCard}>
+              <h3 className={styles.infoTitle}>
+                <Briefcase size={24} color="#38bdf8" /> What Happens in the Internship
+              </h3>
+              <ul className={styles.infoList}>
+                <li>
+                  <span className={styles.infoIcon}><Check size={16} /></span>
+                  <div>
+                    <strong style={{ color: '#f8fafc' }}>You get a real task, online</strong><br/>
+                    It depends on what you&apos;ve learned and what a partner company needs, such as checking network security or troubleshooting a website.
+                  </div>
+                </li>
+                <li>
+                  <span className={styles.infoIcon}><Check size={16} /></span>
+                  <div>
+                    <strong style={{ color: '#f8fafc' }}>Sensitive work starts with simulated data</strong><br/>
+                    You show how you handle it first, before you work on the real problem.
+                  </div>
+                </li>
+                <li>
+                  <span className={styles.infoIcon}><Check size={16} /></span>
+                  <div>
+                    <strong style={{ color: '#f8fafc' }}>You finish with a stamped report</strong><br/>
+                    It shows what you did, so you can add the work to your CV. The internship is unpaid, and we don&apos;t promise a job.
+                  </div>
+                </li>
+              </ul>
             </div>
           </AnimateOnScroll>
 
