@@ -3,10 +3,10 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { WhatsappLogo } from "@/components/icons";
-import { pageWhatsAppMessage, trackWhatsAppClick, whatsappLink } from "@/lib/whatsapp";
+import { pageWhatsAppMessage, whatsappLink } from "@/lib/whatsapp";
 import styles from "./WhatsApp.module.css";
 
-/** Link that opens a WhatsApp chat with Elitech Hub and records the click. */
+/** Link that opens a WhatsApp chat with Elitech Hub (clicks are recorded by ConversionTracking). */
 export function WhatsAppLink({
   message,
   source,
@@ -24,7 +24,7 @@ export function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={() => trackWhatsAppClick(source)}
+      data-wa-source={source}
     >
       {children}
     </a>
@@ -41,7 +41,7 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       className={styles.fab}
       aria-label="Chat with Elitech Hub on WhatsApp"
-      onClick={() => trackWhatsAppClick("floating_button")}
+      data-wa-source="floating_button"
     >
       <WhatsappLogo size={30} aria-hidden="true" />
       <span className={styles.fabLabel}>Chat with us</span>

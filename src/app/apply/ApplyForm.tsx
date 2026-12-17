@@ -8,6 +8,7 @@ import PriceDisplay from '@/components/PriceDisplay';
 import PaystackCheckoutButton from '@/components/PaystackCheckoutButton';
 import { AlertTriangle as IconAlertTriangle } from '@/components/icons';
 import { track } from "@/lib/analytics";
+import { whatsappLink } from "@/lib/whatsapp";
 
 interface FormData {
   fullName: string;
@@ -158,7 +159,7 @@ export default function ApplyForm() {
                 <div>
                   <h4 className={styles.checkoutPromoTitle}>Reserve Your Cohort Seat</h4>
                   <p className={styles.checkoutPromoSubtitle}>
-                    Tuition payment via Paystack Test Mode (Optional Early Reservation)
+                    Optional: pay securely with Paystack to reserve your seat early
                   </p>
                 </div>
                 <div className={styles.checkoutPromoPrice}>
@@ -212,9 +213,14 @@ export default function ApplyForm() {
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '2rem', flexWrap: 'wrap' }}>
             <a
-              href="https://wa.me/2347081968062"
+              href={whatsappLink(
+                `Hi Elitech Hub, I'm ${formData.fullName}. I just applied for ${applicationResult.programName || formData.program}${
+                  applicationResult.applicationId ? ` (reference ${applicationResult.applicationId})` : ''
+                }. I have a question:`
+              )}
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-source="application_submitted"
               className={styles.whatsappBtn}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">

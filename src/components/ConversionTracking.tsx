@@ -7,7 +7,8 @@ import { subscribeConsent } from "@/lib/consent";
 /**
  * Site-wide tracking that needs no changes to individual pages:
  * - remembers the visitor's first landing page (after consent);
- * - records clicks on /go/<slug> affiliate links in any blog post.
+ * - records clicks on /go/<slug> affiliate links in any blog post;
+ * - records clicks on WhatsApp chat links anywhere on the site.
  */
 export default function ConversionTracking() {
   useEffect(() => {
@@ -23,6 +24,9 @@ export default function ConversionTracking() {
           product: url.pathname.slice(4).replace(/\/$/, ""),
           link_text: (a.textContent || "").trim().slice(0, 80),
         });
+      } else if (url.hostname === "wa.me" && url.pathname.length > 1) {
+        // wa.me/ without a number is the "share this article" button.
+        track("whatsapp_click", { source: a.dataset.waSource || "link", link_text: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 80) });
       }
     };
     document.addEventListener("click", onClick, { capture: true });

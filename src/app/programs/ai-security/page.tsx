@@ -3,7 +3,7 @@ import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
 import PriceDisplay from '@/components/PriceDisplay';
-import { getNextCohort } from '@/lib/cohort';
+import { AI_SECURITY_SEATS, getNextCohort } from '@/lib/cohort';
 import { ArrowRight, Calendar, CheckCircle2, Clock, Laptop, Shield } from '@/components/icons';
 import course from '../../ai-training/ai-training.module.css';
 import styles from './ai-security.module.css';
@@ -158,7 +158,7 @@ export default async function AISecurityPage() {
   const cohort = await getNextCohort();
   const FAQS = BASE_FAQS.map((f) =>
     f.q === START_QUESTION && cohort
-      ? { ...f, a: `The next class starts on ${cohort.longLabel}. The days and times after that are chosen by a class vote.` }
+      ? { ...f, a: `The next class starts on ${cohort.longLabel}. It has ${AI_SECURITY_SEATS} seats. The days and times after that are chosen by a class vote.` }
       : f,
   );
   const jsonLd = [
@@ -302,7 +302,7 @@ export default async function AISecurityPage() {
           <div className={course.pricingBox}>
             <h2 style={{ color: 'var(--color-text-primary)', fontSize: '1.75rem', margin: '0 0 0.5rem' }}>Course fee</h2>
             <div className={course.priceTag}><PriceDisplay courseId="ai_security" fallback="₦200,000" /></div>
-            <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>One payment for the full 8 weeks{cohort ? ` · Starts ${cohort.label}` : ''}</p>
+            <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>One payment for the full 8 weeks{cohort ? ` · Starts ${cohort.label}` : ''} · {AI_SECURITY_SEATS} seats</p>
             <ul className={course.checklist}>
               <li><CheckCircle2 size={22} aria-hidden="true" /> 6 weeks of live online training, recorded if you miss a class</li>
               <li><CheckCircle2 size={22} aria-hidden="true" /> One-to-one mentoring while the course is running</li>

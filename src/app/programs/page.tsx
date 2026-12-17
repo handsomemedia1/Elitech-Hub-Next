@@ -9,7 +9,7 @@ import { WhatsappLogo } from '@/components/icons';
 import layoutStyles from '@/components/PageLayout.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
-import { getNextCohort } from '@/lib/cohort';
+import { AI_SECURITY_SEATS, getNextCohort } from '@/lib/cohort';
 import { 
   GraduationCap, ShieldCheck, Briefcase, Zap, Crown, Building2, 
   ArrowRight, ShieldAlert, CheckCircle2, ChevronDown, Terminal,
@@ -409,7 +409,7 @@ export default async function ProgramsPage() {
                 <div className={styles.pricingPrice}>
                   <PriceDisplay courseId="ai_security" fallback="₦200,000" />
                 </div>
-                <span className={styles.pricingPeriod}>one-time payment (8 weeks){cohort && <><br />Starts {cohort.label}</>}</span>
+                <span className={styles.pricingPeriod}>one-time payment (8 weeks){cohort && <><br />Starts {cohort.label} · {AI_SECURITY_SEATS} seats</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> 6 weeks intensive training</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Reverse vulnerability research</li>

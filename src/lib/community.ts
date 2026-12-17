@@ -1,3 +1,5 @@
+import { track } from '@/lib/analytics';
+
 /**
  * Elitech Hub's public channels. Change a link here and every join box,
  * bar, footer icon, the /community page and the structured data update.
@@ -29,7 +31,5 @@ export function activeChannels(): Channel[] {
 
 /** Records a channel-join click (dataLayer is only filled after analytics consent). */
 export function trackChannelClick(channel: ChannelKey, source: string) {
-  if (typeof window === 'undefined') return;
-  const w = window as unknown as { dataLayer?: unknown[] };
-  w.dataLayer?.push({ event: 'channel_join_click', channel, source, page: window.location.pathname });
+  track('channel_join_click', { channel, source });
 }

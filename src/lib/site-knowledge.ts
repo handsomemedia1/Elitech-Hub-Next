@@ -8,7 +8,7 @@ import path from 'path';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import { createServiceClient } from '@/lib/supabase-server';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
-import { getNextCohort } from '@/lib/cohort';
+import { AI_SECURITY_SEATS, getNextCohort } from '@/lib/cohort';
 
 export const SITE_URL = 'https://www.elitechub.com';
 
@@ -32,7 +32,7 @@ export async function getSiteFacts(): Promise<string> {
 export async function getNextClassLine(): Promise<string> {
   const cohort = await getNextCohort();
   return cohort
-    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Vulnerability class starts on the same day.`
+    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Vulnerability class starts on the same day with ${AI_SECURITY_SEATS} seats.`
     : 'The next class date is not set yet. Ask on WhatsApp: +234 708 196 8062.';
 }
 

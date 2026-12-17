@@ -30,13 +30,3 @@ export function pageWhatsAppMessage(pathname: string): string {
   }
   return "Hi Elitech Hub, I'm interested in learning cybersecurity. Can you tell me how to get started?";
 }
-
-/**
- * Records a WhatsApp click in the analytics dataLayer (only populated after
- * the visitor accepts analytics in the consent banner).
- */
-export function trackWhatsAppClick(source: string) {
-  if (typeof window === 'undefined') return;
-  const w = window as unknown as { dataLayer?: unknown[] };
-  w.dataLayer?.push({ event: 'whatsapp_click', source, page: window.location.pathname });
-}

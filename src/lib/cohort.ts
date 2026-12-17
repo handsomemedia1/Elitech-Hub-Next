@@ -1,14 +1,17 @@
 import { getSupabaseServerClient } from '@/lib/supabase';
 
 /**
- * The next start date, shared by the 6-week and 8-week classes. Seats are for the
- * 6-week class only.
+ * The next start date, shared by the 6-week and 8-week classes. The seats in
+ * Admin > Settings are for the 6-week class; AI_SECURITY_SEATS is for the 8-week one.
  *
  * Change it in Admin > Settings. DEFAULT_COHORT is only used while the admin
  * setting is empty, unreadable or already in the past. Once a date has passed,
  * pages stop showing it, so the site never advertises a class that has started.
  */
 const DEFAULT_COHORT = { date: 'January 30', year: '2027', seats: '10' };
+
+/** Seats in each 8-week AI Security class. */
+export const AI_SECURITY_SEATS = 15;
 
 export type Cohort = {
   /** 2027-01-30, for search engines */
