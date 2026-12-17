@@ -7,9 +7,11 @@ import { Terminal, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Code, Zap, 
 import { PricingTiers } from '@/components/PricingTiers';
 
 export const metadata = {
-  title: 'Custom Python & PowerShell Scripts',
-  description: 'Bespoke Python, PowerShell and Bash scripts for Nigerian organisations: security automation, data pipelines, DevOps tooling. Fast delivery, clean code.',
+  title: 'Automation Services in Nigeria: Custom Scripts',
+  description: 'Automation services in Nigeria: custom Python, PowerShell and Bash scripts that handle reports, data, backups and security checks, from ₦300,000.',
   keywords: [
+    'automation services in Nigeria',
+    'automation company in Nigeria',
     'custom script development',
     'Python scripting',
     'PowerShell scripting',
@@ -26,7 +28,7 @@ export const metadata = {
     canonical: 'https://www.elitechub.com/services/custom-scripts',
   },
   openGraph: {
-    title: 'Custom Script Development for Organisations Nigeria | Elitech Hub',
+    title: 'Automation Services in Nigeria: Custom Scripts | Elitech Hub',
     description: 'Bespoke Python, PowerShell, and Bash scripts for Nigerian organisations. Automation, DevOps, and custom tooling.',
     url: 'https://www.elitechub.com/services/custom-scripts',
     siteName: 'Elitech Hub',
@@ -142,8 +144,8 @@ export default function CustomScriptsPage() {
               <AnimateOnScroll direction="right">
                 <span className={styles.badge}>CUSTOM SCRIPTS</span>
                 <h1 className={styles.heroTitle}>
-                  Bespoke <span className={styles.textAccent}>Automation Scripts</span><br />
-                  for Your Organisation
+                  <span className={styles.textAccent}>Automation Services</span> and Custom Scripts{' '}<br />
+                  for Nigerian Businesses
                 </h1>
                 <p className={styles.heroSubtitle}>
                   Save time, reduce human error, and streamline your operations with custom-built tools tailored to your exact workflow.

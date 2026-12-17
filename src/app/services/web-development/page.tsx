@@ -7,9 +7,13 @@ import { Globe, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Code, Zap, Shi
 import { PricingTiers, PricingTierProps } from '@/components/PricingTiers';
 
 export const metadata = {
-  title: 'Secure Digital Infrastructure & Web Development',
-  description: 'Elitech Hub builds premium custom websites, web applications, and secure digital infrastructure for businesses. Fast, secure-by-design, Next.js, and Supabase.',
+  title: 'Website Design & Development in Nigeria',
+  description: 'Website design and development in Nigeria for businesses and online stores, from ₦250,000. Fast, mobile-friendly and secure, with the prices shown.',
   keywords: [
+    'website design in Nigeria',
+    'website developer in Nigeria',
+    'web design company in Nigeria',
+    'web developer in Ibadan',
     'secure digital infrastructure',
     'custom website development',
     'web development company',
@@ -26,8 +30,8 @@ export const metadata = {
   },
   openGraph: {
     url: 'https://www.elitechub.com/services/web-development',
-    title: 'Secure Digital Infrastructure & Web Development | Elitech Hub',
-    description: 'Elitech Hub builds premium custom websites, web applications, and secure digital infrastructure for businesses. Fast, secure-by-design, Next.js, and Supabase.',
+    title: 'Website Design & Development in Nigeria | Elitech Hub',
+    description: 'Website design and development in Nigeria for businesses and online stores, from ₦250,000. Fast, mobile-friendly and secure, with the prices shown.',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg' }],
     type: 'website',
   }
@@ -135,9 +139,9 @@ export default function WebDevelopmentPage() {
               <Shield className={styles.badgeIcon} />
               <span>SECURE BY DESIGN</span>
             </div>
-            <h1 className={styles.heroTitle}>Secure Digital Infrastructure & Web Development</h1>
+            <h1 className={styles.heroTitle}>Website Design &amp; Development in Nigeria</h1>
             <p className={styles.heroSubtitle}>
-              We craft fast, secure, and SEO-ready web applications that drive results. Built with enterprise-grade tech: Next.js, TypeScript, and Supabase.
+              We build fast, secure and SEO-ready websites, online stores and web applications for businesses. Built with enterprise-grade tech: Next.js, TypeScript, and Supabase.
             </p>
             <div className={styles.metaIcons}>
               <div className={styles.metaItem}>

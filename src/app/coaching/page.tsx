@@ -20,10 +20,11 @@ import { Brain, Path, ShieldCheck, Target, UserFocus, Video } from '@/components
 const URL = 'https://www.elitechub.com/coaching';
 
 export const metadata: Metadata = {
-  title: 'Personalised Cybersecurity Coaching & Mentorship',
+  title: 'Cybersecurity Mentorship in Nigeria | 1-on-1 Coaching',
   description:
-    'One-to-one cybersecurity coaching shaped around your goals and gaps. Every coaching plan starts with an assessment consultation, then a custom scope and price.',
+    'One-to-one cybersecurity mentorship in Nigeria and online worldwide. Start with an assessment, then get a plan and price shaped around your goals and gaps.',
   keywords: [
+    'cybersecurity mentorship in Nigeria',
     'cybersecurity coaching Nigeria',
     'cybersecurity mentor',
     '1-on-1 cybersecurity training',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: URL },
   openGraph: {
     url: URL,
-    title: 'Personalised Cybersecurity Coaching & Mentorship | Elitech Hub',
+    title: 'Cybersecurity Mentorship in Nigeria | 1-on-1 Coaching | Elitech Hub',
     description: 'One-to-one cybersecurity coaching shaped around your goals, gaps and career plans.',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg' }],
     type: 'website',
@@ -41,6 +42,14 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
+  {
+    q: 'I am a beginner. Should I start with coaching?',
+    a: 'Usually not. Most beginners do better in our 6-week AI-Powered Cybersecurity course, which includes group and one-to-one mentoring. Coaching suits a specific goal, a difficult schedule or a demanding certification. If you are not sure, ask us on WhatsApp before you pay for an assessment.',
+  },
+  {
+    q: 'Can I be mentored if I do not live in Nigeria?',
+    a: 'Yes. Sessions are live and online, so you can join from any country. We agree on times that work in your time zone.',
+  },
   {
     q: 'Can I buy three months of coaching straight away?',
     a: 'No. The assessment consultation comes first. We will not take payment for long-term coaching until we are sure we are the right fit for what you need.',
@@ -87,7 +96,7 @@ export default function CoachingPage() {
           eyebrow="By assessment only"
           title={
             <>
-              Coaching built around <em>your</em> goals, not a syllabus
+              Cybersecurity mentorship in Nigeria, built around <em>your</em> goals
             </>
           }
           lead="Not a bootcamp and not a recorded course. One-to-one mentorship that focuses on your weak spots and the career you are aiming for."
