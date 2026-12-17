@@ -346,6 +346,63 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "Staff using ChatGPT and other AI tools with company data? The real risks, why banning fails, and a simple AI use policy any small business can adopt.",
   },
+  // Cluster H — Choosing a Cybersecurity Course (2027)
+  "how-to-start-learning-cybersecurity": {
+    seoTitle: "How to Start Learning Cybersecurity in 2027 (First 30 Days)",
+    metaDescription:
+      "How to start learning cybersecurity in 2027: what I'd read, watch and practise in the first 30 days before paying for any course, even on a weak laptop.",
+  },
+  "best-cybersecurity-course-to-take": {
+    seoTitle: "Best Cybersecurity Course to Take in 2027: Honest Answer",
+    metaDescription:
+      "The best cybersecurity course to take in 2027 depends on your stage. I compare free, self-paced and live options, what each costs, and how to choose one.",
+  },
+  "cost-of-learning-cybersecurity-in-nigeria": {
+    seoTitle: "Cost of Learning Cybersecurity in Nigeria (2027 Budget)",
+    metaDescription:
+      "What it costs to learn cybersecurity in Nigeria: laptop, monthly data, courses, exams and time, with sample first-year budgets from about ₦660,000.",
+  },
+  "is-cybersecurity-still-worth-it-with-ai": {
+    seoTitle: "Is Cybersecurity Still Worth It With AI? (2027)",
+    metaDescription:
+      "Is cybersecurity still worth it with AI? AI now writes the scripts I used to write by hand. Here's what it changes, what it doesn't, and what to learn.",
+  },
+  "how-to-choose-a-cybersecurity-training-in-nigeria": {
+    seoTitle: "How to Choose a Cybersecurity Training in Nigeria",
+    metaDescription:
+      "How to choose a cybersecurity training in Nigeria: 10 questions to ask before you pay, the answers to walk away from, and how to test a school for free.",
+  },
+  "learn-cybersecurity-on-weekends": {
+    seoTitle: "Learn Cybersecurity on Weekends With a Full-Time Job",
+    metaDescription:
+      "Yes, you can learn cybersecurity on weekends with a full-time job. About 80% of my students work. Here's a weekly plan, even for shift workers.",
+  },
+  "6-vs-8-vs-16-week-cybersecurity-course": {
+    seoTitle: "6, 8 or 16 Weeks: Which Cybersecurity Course to Take?",
+    metaDescription:
+      "6, 8 or 16 weeks? Compare our three cybersecurity courses by price, topics and internship, and see what students do in the internship weeks.",
+  },
+  "cybersecurity-during-nysc": {
+    seoTitle: "Cybersecurity During NYSC: How to Use Your Service Year",
+    metaDescription:
+      "Learning cybersecurity during NYSC? I taught 2 days a week in Kano and used the rest to learn and build my company. Here's a 12-month plan for you.",
+  },
+  // Cluster I — Scams and Online Safety (2027)
+  "romance-scams-in-nigeria": {
+    seoTitle: "Romance Scams in Nigeria: Signs Before They Ask for Money",
+    metaDescription:
+      "Romance scams in Nigeria follow a pattern: too much love, then an emergency. Learn the signs before they ask for money, and how to check who it is.",
+  },
+  "jamb-score-upgrade-scams": {
+    seoTitle: "JAMB Score Upgrade: Can Your Result Really Be Changed?",
+    metaDescription:
+      "JAMB score upgrade is a scam. Nobody can increase your UTME result for money. See how the \"pay before it's sealed\" trick works and what to do instead.",
+  },
+  "how-to-protect-your-childs-phone-in-nigeria": {
+    seoTitle: "How to Protect Your Child's Phone in Nigeria",
+    metaDescription:
+      "How to protect your child's phone in Nigeria: the \"easy money\" trick, harmful groups, warning signs, free parental controls and how to talk about it.",
+  },
 };
 
 export async function generateMetadata({
