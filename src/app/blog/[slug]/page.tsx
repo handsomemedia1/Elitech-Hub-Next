@@ -517,6 +517,57 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "How much does it cost to build a school website in Nigeria? Compare a website, a result portal and school software, plus pupil data safety.",
   },
+  // Cluster L — Careers, AI Security and Hands-On Skills (2027)
+  "is-cybersecurity-a-good-career-in-nigeria": {
+    seoTitle: "Is Cybersecurity a Good Career in Nigeria? (2027)",
+    metaDescription:
+      "Is cybersecurity a good career in Nigeria? Real naira salaries, who employs people, the hard parts nobody mentions, and how to tell if it fits you.",
+  },
+  "how-to-become-an-ai-security-engineer": {
+    seoTitle: "How to Become an AI Security Engineer (Roadmap)",
+    metaDescription:
+      "Want to become an AI security engineer? See what the job involves, the skills to learn in order, three projects to build and how long it takes.",
+  },
+  "python-for-cybersecurity-beginners": {
+    seoTitle: "Python for Cybersecurity: What Beginners Should Learn",
+    metaDescription:
+      "Do you need Python for cybersecurity? See how much to learn, a simple order to learn it in, and a working script that finds failed logins in a log.",
+  },
+  "prompt-injection-explained": {
+    seoTitle: "Prompt Injection Explained With Simple Examples",
+    metaDescription:
+      "Prompt injection tricks an AI app into following the wrong person's instructions. See simple examples, the two types and how to reduce the risk.",
+  },
+  "how-to-learn-reverse-engineering": {
+    seoTitle: "How to Learn Reverse Engineering From Scratch",
+    metaDescription:
+      "Learn reverse engineering from scratch: what it is, what to learn first, a tiny exercise you can do in Python, and when to open Ghidra.",
+  },
+  "business-automation-in-nigeria": {
+    seoTitle: "Business Automation in Nigeria: 10 Tasks to Automate",
+    metaDescription:
+      "Business automation in Nigeria: 10 tasks to stop doing by hand, from Excel reports to backups, how to choose the first one and what it costs.",
+  },
+  "malware-analysis-for-beginners": {
+    seoTitle: "Malware Analysis for Beginners: How to Start Safely",
+    metaDescription:
+      "Malware analysis for beginners: what it is, how to build a safe lab, the first checks to make on a file, and how to practise without real malware.",
+  },
+  "bash-scripting-for-cybersecurity": {
+    seoTitle: "Bash Scripting for Cybersecurity: 3 Beginner Scripts",
+    metaDescription:
+      "Learn Bash scripting for cybersecurity with 3 small scripts: count failed logins, check disk space and back up a folder. Each line is explained.",
+  },
+  "what-is-vulnerability-research": {
+    seoTitle: "What Is Vulnerability Research? A Beginner's Guide",
+    metaDescription:
+      "What is vulnerability research? Learn how researchers find software weaknesses, what CVE means, how to report a bug properly and how to begin.",
+  },
+  "free-vs-paid-cybersecurity-training": {
+    seoTitle: "Free vs Paid Cybersecurity Training: Which Do You Need?",
+    metaDescription:
+      "Free cybersecurity training can take you far. See what you can learn without paying, when a paid class is worth it and a simple plan to use both.",
+  },
 };
 
 /**
