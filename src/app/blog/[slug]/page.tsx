@@ -490,6 +490,33 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "How to protect your child's phone in Nigeria: the \"easy money\" trick, harmful groups, warning signs, free parental controls and how to talk about it.",
   },
+  // Cluster J — Learn With Elitech Hub (2027)
+  "best-place-to-learn-cybersecurity-in-nigeria": {
+    seoTitle: "Best Place to Learn Cybersecurity in Nigeria (2027)",
+    metaDescription:
+      "Best place to learn cybersecurity in Nigeria? Compare university, self-study, physical classes and live online training, and see how I teach beginners.",
+  },
+  "cybersecurity-mentorship-in-nigeria": {
+    seoTitle: "Cybersecurity Mentorship in Nigeria: How It Works",
+    metaDescription:
+      "Looking for cybersecurity mentorship in Nigeria? See what a mentor really does, what to ask, what it costs and three ways you can learn with me.",
+  },
+  // Cluster K — Website Costs in Nigeria (2027)
+  "ecommerce-website-price-in-nigeria": {
+    seoTitle: "E-commerce Website Price in Nigeria (2027 Guide)",
+    metaDescription:
+      "E-commerce website price in Nigeria for 2027: store apps, custom online stores, Paystack fees, yearly costs, and how to know which one you need.",
+  },
+  "cost-of-owning-a-website-in-nigeria": {
+    seoTitle: "Cost of Owning a Website in Nigeria Per Year (2027)",
+    metaDescription:
+      "The cost of owning a website in Nigeria doesn't end at launch. See yearly prices for a domain, hosting, email and maintenance, and the renewal trap.",
+  },
+  "cost-to-build-a-school-website-in-nigeria": {
+    seoTitle: "Cost to Build a School Website in Nigeria (2027)",
+    metaDescription:
+      "How much does it cost to build a school website in Nigeria? Compare a website, a result portal and school software, plus pupil data safety.",
+  },
 };
 
 /**
