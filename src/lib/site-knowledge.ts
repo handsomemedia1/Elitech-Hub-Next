@@ -32,7 +32,7 @@ export async function getSiteFacts(): Promise<string> {
 export async function getNextClassLine(): Promise<string> {
   const cohort = await getNextCohort();
   return cohort
-    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}.`
+    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Vulnerability class starts on the same day.`
     : 'The next class date is not set yet. Ask on WhatsApp: +234 708 196 8062.';
 }
 

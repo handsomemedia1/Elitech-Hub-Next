@@ -409,7 +409,7 @@ export default async function ProgramsPage() {
                 <div className={styles.pricingPrice}>
                   <PriceDisplay courseId="ai_security" fallback="₦200,000" />
                 </div>
-                <span className={styles.pricingPeriod}>one-time payment (8 weeks)</span>
+                <span className={styles.pricingPeriod}>one-time payment (8 weeks){cohort && <><br />Starts {cohort.label}</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> 6 weeks intensive training</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Reverse vulnerability research</li>

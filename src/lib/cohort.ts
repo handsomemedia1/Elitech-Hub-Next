@@ -1,7 +1,8 @@
 import { getSupabaseServerClient } from '@/lib/supabase';
 
 /**
- * The next 6-week class start date and seats, used everywhere on the site.
+ * The next start date, shared by the 6-week and 8-week classes. Seats are for the
+ * 6-week class only.
  *
  * Change it in Admin > Settings. DEFAULT_COHORT is only used while the admin
  * setting is empty, unreadable or already in the past. Once a date has passed,

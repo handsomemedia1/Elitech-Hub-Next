@@ -3,6 +3,7 @@ import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
 import PriceDisplay from '@/components/PriceDisplay';
+import { getNextCohort } from '@/lib/cohort';
 import { ArrowRight, Calendar, CheckCircle2, Clock, Laptop, Shield } from '@/components/icons';
 import course from '../../ai-training/ai-training.module.css';
 import styles from './ai-security.module.css';
@@ -13,7 +14,7 @@ const DESCRIPTION =
   'AI security course, live online: prompt injection, AI red teaming, reverse engineering and vulnerability research. 6 weeks training, 2 weeks internship.';
 const APPLY = '/apply?program=ai_security';
 const WHATSAPP =
-  "https://wa.me/2347081968062?text=Hi%20Elitech%20Hub%2C%20I'm%20interested%20in%20the%208-week%20AI%20Security%20course.%20When%20does%20the%20next%20class%20start%3F";
+  "https://wa.me/2347081968062?text=Hi%20Elitech%20Hub%2C%20I'm%20interested%20in%20the%208-week%20AI%20Security%20course.%20I%20have%20a%20question%3A";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -97,7 +98,9 @@ const WEEKS = [
   },
 ];
 
-const FAQS = [
+const START_QUESTION = 'When does the next class start?';
+
+const BASE_FAQS = [
   {
     q: 'What will I learn in this AI security course?',
     a: 'You learn how AI apps are attacked and defended, including prompt injection, data leaks and agents with too many permissions. Then you learn the basics of reverse engineering and how to find the cause of a software vulnerability.',
@@ -127,7 +130,7 @@ const FAQS = [
     a: 'No. You use practice programs and systems built for training, inside your own lab.',
   },
   {
-    q: 'When does the next class start?',
+    q: START_QUESTION,
     a: 'Ask us on WhatsApp for the next start date before you pay.',
   },
   {
@@ -148,7 +151,16 @@ const FAQS = [
   },
 ];
 
-export default function AISecurityPage() {
+// Refresh hourly, so a new start date saved in Admin > Settings shows up here.
+export const revalidate = 3600;
+
+export default async function AISecurityPage() {
+  const cohort = await getNextCohort();
+  const FAQS = BASE_FAQS.map((f) =>
+    f.q === START_QUESTION && cohort
+      ? { ...f, a: `The next class starts on ${cohort.longLabel}. The days and times after that are chosen by a class vote.` }
+      : f,
+  );
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -169,7 +181,7 @@ export default function AISecurityPage() {
       inLanguage: 'en',
       coursePrerequisites: 'Basic Linux, networking and a little Python',
       provider: { '@type': 'Organization', '@id': 'https://www.elitechub.com/#organization', name: 'Elitech Hub', sameAs: 'https://www.elitechub.com' },
-      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT36H' },
+      hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT36H', ...(cohort && { startDate: cohort.iso }) },
       offers: {
         '@type': 'Offer',
         category: 'Paid',
@@ -202,7 +214,8 @@ export default function AISecurityPage() {
             Learn how AI apps are attacked and how to protect them. Then learn to take a program apart and find the weakness inside it. Live online classes, with a lab every week.
           </p>
           <div className={course.heroMeta}>
-            <span><Calendar size={18} aria-hidden="true" /> 6 weeks training + 2 weeks internship</span>
+            {cohort && <span><Calendar size={18} aria-hidden="true" /> Starts {cohort.longLabel}</span>}
+            <span><CheckCircle2 size={18} aria-hidden="true" /> 6 weeks training + 2 weeks internship</span>
             <span><Clock size={18} aria-hidden="true" /> 6 to 8 hours a week</span>
             <span><Laptop size={18} aria-hidden="true" /> Basic Linux and Python needed</span>
           </div>
@@ -211,7 +224,7 @@ export default function AISecurityPage() {
               Apply for This Course <ArrowRight size={20} aria-hidden="true" />
             </Link>
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={styles.secondary}>
-              Ask for the next start date
+              Ask a question on WhatsApp
             </a>
           </div>
         </div>
@@ -289,7 +302,7 @@ export default function AISecurityPage() {
           <div className={course.pricingBox}>
             <h2 style={{ color: 'var(--color-text-primary)', fontSize: '1.75rem', margin: '0 0 0.5rem' }}>Course fee</h2>
             <div className={course.priceTag}><PriceDisplay courseId="ai_security" fallback="₦200,000" /></div>
-            <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>One payment for the full 8 weeks</p>
+            <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>One payment for the full 8 weeks{cohort ? ` · Starts ${cohort.label}` : ''}</p>
             <ul className={course.checklist}>
               <li><CheckCircle2 size={22} aria-hidden="true" /> 6 weeks of live online training, recorded if you miss a class</li>
               <li><CheckCircle2 size={22} aria-hidden="true" /> One-to-one mentoring while the course is running</li>

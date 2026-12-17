@@ -61,7 +61,7 @@ export default function AdminSettings() {
         </div>
         <div className={styles.cardBody}>
           <div className={styles.formGroup}>
-            <label>Next 6-week class start date, with day and year (e.g., January 30 2027). Shown on the homepage, course and apply pages within an hour, and hidden once it passes.</label>
+            <label>Next start date for the 6-week and 8-week classes, with day and year (e.g., January 30 2027). Shown on the homepage, course and apply pages within an hour, and hidden once it passes.</label>
             <input 
               type="text" 
               className={styles.input} 
@@ -70,7 +70,7 @@ export default function AdminSettings() {
             />
           </div>
           <div className={styles.formGroup}>
-            <label>Seats Available</label>
+            <label>Seats Available (6-week class)</label>
             <input 
               type="text" 
               className={styles.input} 

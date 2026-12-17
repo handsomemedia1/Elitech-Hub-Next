@@ -101,7 +101,7 @@ export default async function ApplyPage() {
         {/* Page Hero */}
         <section className={styles.hero}>
           <AnimateOnScroll direction="fade">
-            <span className={styles.label}>{cohort ? `6-Week Class Starts ${cohort.label}` : 'Join The Next Class'}</span>
+            <span className={styles.label}>{cohort ? `6 and 8-Week Classes Start ${cohort.label}` : 'Join The Next Class'}</span>
             <h1 className={styles.title}>Begin Your Cybersecurity Journey</h1>
             <p className={styles.subtitle}>
               300+ students trained. Live classes, hands-on labs and internship experience.
@@ -147,7 +147,7 @@ export default async function ApplyPage() {
               </div>
               <h3 className={styles.cardTitle}>{cohort?.seats ? `${cohort.seats} Seats` : 'Small Classes'}</h3>
               <p className={styles.cardText}>
-                We keep class sizes small so every student gets personal attention.
+                {cohort?.seats ? `The next 6-week class has ${cohort.seats} seats. ` : ''}We keep class sizes small so every student gets personal attention.
               </p>
             </div>
           </AnimateOnScroll>
@@ -159,7 +159,7 @@ export default async function ApplyPage() {
               <h3 className={styles.cardTitle}>{cohort ? `Starts ${cohort.label}` : 'Next Class'}</h3>
               <p className={styles.cardText}>
                 {cohort
-                  ? `The next 6-week class begins on ${cohort.longLabel}. Classes are live and online, and your class votes on the days and times.`
+                  ? `The next 6-week and 8-week classes begin on ${cohort.longLabel}. Classes are live and online, and your class votes on the days and times.`
                   : 'Apply now and we will tell you the next start date. Classes are live and online.'}
               </p>
             </div>
