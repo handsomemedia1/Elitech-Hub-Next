@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { movedSlug } from '@/lib/new-year-2027';
 
 /**
  * Next.js Proxy (formerly Middleware)
@@ -107,6 +108,16 @@ export function proxy(request: NextRequest) {
     response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     response.headers.set('Access-Control-Allow-Credentials', 'true');
+  }
+
+  // ── Article address moves (from 1 January 2027) ──────────────
+  if (path.startsWith('/blog/')) {
+    const to = movedSlug(path.slice('/blog/'.length));
+    if (to) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/blog/${to}`;
+      return NextResponse.redirect(url, 301);
+    }
   }
 
   // ── Route Protection (Basic Cookie Check) ──────────────────────

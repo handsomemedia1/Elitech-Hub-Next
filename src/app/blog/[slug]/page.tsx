@@ -1,3 +1,4 @@
+import { rollYear, previousSlug } from "@/lib/new-year-2027";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -604,9 +605,14 @@ export async function generateMetadata({
     const { data: post } = await supabase
       .from("blog_posts")
       .select("title, excerpt, thumbnail, category, author, published_at, created_at, updated_at, tags, writer_id")
-      .eq("slug", slug)
+      .in("slug", [slug, previousSlug(slug)].filter((x): x is string => !!x))
       .or(getPublishedOrDueFilter())
-      .single();
+      .limit(1)
+      .maybeSingle();
+    if (post) {
+      post.title = rollYear(post.title, slug);
+      post.excerpt = rollYear(post.excerpt, slug);
+    }
   
     if (!post) {
       return {
@@ -615,9 +621,9 @@ export async function generateMetadata({
     }
   
     const authorCanonicalUrl = resolveAuthor(post.author, await getPublicWriter(post.writer_id)).url;
-    const seoOverride = BLOG_SEO_OVERRIDES[slug];
-    const metaTitle = seoOverride?.seoTitle || post.title;
-    const metaDescription = trimDescription(seoOverride?.metaDescription || post.excerpt || "Cybersecurity insights from Elitech Hub.");
+    const seoOverride = BLOG_SEO_OVERRIDES[slug] ?? BLOG_SEO_OVERRIDES[previousSlug(slug) ?? ""];
+    const metaTitle = rollYear(seoOverride?.seoTitle, slug) || post.title;
+    const metaDescription = trimDescription(rollYear(seoOverride?.metaDescription, slug) || post.excerpt || "Cybersecurity insights from Elitech Hub.");
 
     const rawThumbnail = post.thumbnail || 'https://www.elitechub.com/images/og-default.jpg';
     const absoluteThumbnail = rawThumbnail.startsWith('http')
@@ -790,13 +796,16 @@ export default async function BlogPostPage({
   const { data: post, error } = await supabase
     .from("blog_posts")
     .select("id, title, slug, excerpt, content, category, author, thumbnail, published_at, created_at, updated_at, views, tags, word_count, status, writer_id")
-    .eq("slug", slug)
+    .in("slug", [slug, previousSlug(slug)].filter((x): x is string => !!x))
     .or(visibilityFilter)
-    .single();
+    .limit(1)
+    .maybeSingle();
 
   if (!post || error) {
     notFound();
   }
+  post.title = rollYear(post.title, slug);
+  post.excerpt = rollYear(post.excerpt, slug);
 
   // Related posts: same category first, topped up with the latest articles.
   // Categories are inconsistent (e.g. "Cybersecurity, News"), so an exact
@@ -807,7 +816,7 @@ export default async function BlogPostPage({
     .select(RELATED_FIELDS)
     .or(visibilityFilter)
     .eq("category", post.category)
-    .neq("slug", slug)
+    .neq("slug", post.slug)
     .limit(3);
   let related = sameCategory || [];
   if (related.length < 3) {
@@ -815,7 +824,7 @@ export default async function BlogPostPage({
       .from("blog_posts")
       .select(RELATED_FIELDS)
       .or(visibilityFilter)
-      .neq("slug", slug)
+      .neq("slug", post.slug)
       .order("published_at", { ascending: false })
       .limit(6);
     const seen = new Set(related.map((r) => r.slug));
