@@ -5,6 +5,7 @@
 
 import { Resend } from 'resend';
 import { CONTACT_EMAILS } from '@/lib/constants/contact';
+import { unsubscribeUrl } from '@/lib/newsletter/core';
 
 const resend = new Resend(process.env.RESEND_API_KEY || '');
 const FROM = process.env.RESEND_FROM_EMAIL || 'Elitech Hub <onboarding@resend.dev>';
@@ -182,11 +183,11 @@ export async function sendNewsletterWelcome({ to }: { to: string }) {
       html: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:20px;">
           <h2 style="color:#c3151c;">You're subscribed! 🎉</h2>
-          <p>Welcome to the Elitech Hub community. You'll receive cybersecurity tips, program updates, and industry news straight to your inbox.</p>
+          <p>Welcome to the Elitech Hub community. Every two weeks I'll send you one useful cybersecurity lesson, a thing to try, and what's new on the blog. If it stops being useful, unsubscribe with one click.</p>
           <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
           <p style="color:#9ca3af;font-size:12px;text-align:center;">
             <a href="https://www.elitechub.com" style="color:#c3151c;">elitechub.com</a> · 
-            <a href="https://www.elitechub.com/policies" style="color:#9ca3af;">Unsubscribe</a>
+            <a href="${unsubscribeUrl(to)}" style="color:#9ca3af;">Unsubscribe</a>
           </p>
         </div>`,
     });

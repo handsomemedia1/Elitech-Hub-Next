@@ -34,6 +34,7 @@ export default function ProgramsApplyForm({ whatsappMessage }: { whatsappMessage
           skillLevel: form.get("skillLevel"),
           motivation: form.get("motivation"),
           source: "Programs page form",
+          newsletter: form.get("newsletter") === "on",
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -118,6 +119,10 @@ export default function ProgramsApplyForm({ whatsappMessage }: { whatsappMessage
           required
         />
       </div>
+      <label style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start", fontSize: "0.9rem", lineHeight: 1.5, color: "var(--color-text-secondary, #cbd5e1)", margin: "0.25rem 0 1rem", cursor: "pointer" }}>
+        <input type="checkbox" name="newsletter" style={{ marginTop: "0.25rem", accentColor: "#c3151c" }} />
+        <span>Send me the free Elitech Hub newsletter every two weeks (one lesson, one thing to try, new articles). Unsubscribe any time.</span>
+      </label>
       {error && (
         <p className={styles.applyError} role="alert">
           {error}

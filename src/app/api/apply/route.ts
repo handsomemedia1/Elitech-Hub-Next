@@ -10,6 +10,7 @@ import { createServiceClient } from '@/lib/supabase-server';
 import { validateEmail, validateField, sanitizeText } from '@/lib/validators';
 import { sendApplicationConfirmation, sendApplicationNotification } from '@/lib/email';
 import { formLimit, getClientIp } from '@/lib/rate-limit';
+import { addSubscriber } from '@/lib/newsletter/core';
 
 const PROGRAMS_FALLBACK: Record<string, { name: string; courseId: string; defaultPrice: number }> = {
   // Active programmes
@@ -97,6 +98,12 @@ export async function POST(request: Request) {
     } else {
       applicationId = data?.id ?? null;
     }
+  }
+
+  // ── Newsletter (only when the applicant ticked the box) ─────────
+  if (body.newsletter === true) {
+    await addSubscriber(emailResult.value, { whatsapp: phoneResult.value, source: 'apply-form' })
+      .catch((e) => console.error('[Apply] newsletter opt-in failed:', e));
   }
 
   // ── Send emails (Safe settlement: failure never aborts application submission) ──

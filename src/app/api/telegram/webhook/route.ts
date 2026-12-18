@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
+import { approve, createDraft, reviseLatest, sendTest, skip, tellElijah } from '@/lib/newsletter/flow';
 import { supabaseAdmin } from '@/lib/supabase-server';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
@@ -13,6 +14,10 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { getNextClassLine, getSiteFacts } from '@/lib/site-knowledge';
 
 const ADMIN_CHAT_ID = process.env.TELEGRAM_CHAT_ID || '1141577136';
+
+// Newsletter work (writing with Gemini, sending email) runs after Telegram gets
+// its answer, so Telegram doesn't time out and resend the update.
+export const maxDuration = 300;
 
 // AI Integration via Vercel AI SDK (Groq Provider setup)
 const groq = createOpenAI({
@@ -57,6 +62,23 @@ export async function POST(req: Request) {
                 return NextResponse.json({ success: true });
             }
 
+            if (data.startsWith('nl_')) {
+                const [action, id] = data.split(':');
+                await answerCallbackQuery(query.id, action === 'nl_ok' ? 'Approving…' : action === 'nl_test' ? 'Sending a test…' : 'Skipping…');
+                after(async () => {
+                    try {
+                        const result = action === 'nl_ok' ? await approve(id) : action === 'nl_test' ? await sendTest(id) : await skip(id);
+                        if (action !== 'nl_test') {
+                            await editMessageText(query.message.chat.id, query.message.message_id, (query.message.text || 'Newsletter draft').slice(0, 3500).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + `\n\n<b>${result}</b>`);
+                        }
+                        await tellElijah(result);
+                    } catch (e: any) {
+                        await tellElijah('⚠️ Newsletter: ' + e.message).catch(() => undefined);
+                    }
+                });
+                return NextResponse.json({ success: true });
+            }
+
             if (data.startsWith('approve_post:')) {
                 const postId = data.split(':')[1];
                 await handleApprovePost(postId, query);
@@ -86,6 +108,31 @@ export async function POST(req: Request) {
             }
 
             const text = msg.text.trim();
+
+            // NEWSLETTER: /newsletter writes a draft now; a reply to a draft asks for a change.
+            if (text === '/newsletter') {
+                after(async () => {
+                    try {
+                        await tellElijah('✍️ Writing a newsletter draft from the last two weeks of articles…');
+                        await createDraft(null);
+                    } catch (e: any) {
+                        await tellElijah('⚠️ Newsletter: ' + e.message).catch(() => undefined);
+                    }
+                });
+                return NextResponse.json({ success: true });
+            }
+            if (msg.reply_to_message?.message_id) {
+                const replyTo = msg.reply_to_message.message_id;
+                after(async () => {
+                    try {
+                        const handled = await reviseLatest(replyTo, text);
+                        if (!handled) await tellElijah('Reply to the latest newsletter draft to change it.');
+                    } catch (e: any) {
+                        await tellElijah('⚠️ Newsletter: ' + e.message).catch(() => undefined);
+                    }
+                });
+                return NextResponse.json({ success: true });
+            }
             
             // COMMAND: /lockdown
             if (text === '/lockdown') {

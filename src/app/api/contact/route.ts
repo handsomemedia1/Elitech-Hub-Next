@@ -11,6 +11,7 @@ import { validateEmail, validateField, sanitizeText } from '@/lib/validators';
 import { sendContactConfirmation, sendContactNotification } from '@/lib/email';
 import { sendTelegramPing } from '@/lib/telegram';
 import { formLimit, getClientIp } from '@/lib/rate-limit';
+import { addSubscriber } from '@/lib/newsletter/core';
 
 export async function POST(request: Request) {
   // ── Rate limiting ──────────────────────────────────────────────
@@ -56,6 +57,12 @@ export async function POST(request: Request) {
       created_at: new Date().toISOString(),
     }]);
     if (error) console.error('[Contact] DB insert error:', error.message);
+  }
+
+  // ── Newsletter (only when they ticked the box) ─────────────────
+  if (body.newsletter === true) {
+    await addSubscriber(emailResult.value, { whatsapp: phone, source: 'contact-form' })
+      .catch((e) => console.error('[Contact] newsletter opt-in failed:', e));
   }
 
   // ── Send notifications ─────────────────────────────────────────

@@ -11,6 +11,7 @@ interface FormData {
   phone: string;
   program: string;
   message: string;
+  newsletter: boolean;
 }
 
 interface FormErrors {
@@ -25,7 +26,8 @@ export default function ContactForm() {
     email: '',
     phone: '',
     program: '6-Week AI-Powered Cybersecurity',
-    message: ''
+    message: '',
+    newsletter: false
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -47,8 +49,9 @@ export default function ContactForm() {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const { name, value, type } = e.target;
+    const next = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
+    setFormData(prev => ({ ...prev, [name]: next }));
     if (errors[name as keyof FormErrors]) {
       setErrors(prev => ({ ...prev, [name]: undefined }));
     }
@@ -87,7 +90,7 @@ export default function ContactForm() {
   };
 
   const resetForm = () => {
-    setFormData({ name: '', email: '', phone: '', program: '6-Week AI-Powered Cybersecurity', message: '' });
+    setFormData({ name: '', email: '', phone: '', program: '6-Week AI-Powered Cybersecurity', message: '', newsletter: false });
     setIsSubmitted(false);
     setServerError('');
   };
@@ -184,6 +187,11 @@ export default function ContactForm() {
           />
           {errors.message && <span className={styles.errorText}><IconAlertTriangle size="1em" className="inline-icon" aria-hidden="true" /> {errors.message}</span>}
         </div>
+
+        <label style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start', fontSize: '0.9rem', lineHeight: 1.5, color: '#cbd5e1', margin: '0 0 1rem', cursor: 'pointer' }}>
+          <input type="checkbox" name="newsletter" checked={formData.newsletter} onChange={handleChange} style={{ marginTop: '0.25rem', accentColor: '#c3151c' }} />
+          <span>Send me the free Elitech Hub newsletter every two weeks (one lesson, one thing to try, new articles). Unsubscribe any time.</span>
+        </label>
 
         {serverError && (
           <div className={styles.errorText} style={{ marginBottom: '1rem', display: 'block' }}>

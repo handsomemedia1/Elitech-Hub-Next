@@ -6,7 +6,7 @@ export const runtime = 'nodejs';
 
 
 import { NextResponse } from 'next/server';
-import { createServiceClient } from '@/lib/supabase-server';
+import { addSubscriber } from '@/lib/newsletter/core';
 import { validateEmail } from '@/lib/validators';
 import { sendNewsletterWelcome } from '@/lib/email';
 import { newsletterLimit, getClientIp } from '@/lib/rate-limit';
@@ -35,29 +35,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: emailResult.error }, { status: 400 });
   }
 
-  // ── Upsert to leads table (duplicate-safe) ─────────────────────
-  const supabase = createServiceClient();
+  // ── Add to the list (also re-subscribes someone who left earlier) ──
   let alreadySubscribed = false;
-
-  if (supabase) {
-    const { data: existing } = await supabase
-      .from('leads')
-      .select('id')
-      .eq('email', emailResult.value)
-      .single();
-
-    if (existing) {
-      alreadySubscribed = true;
-    } else {
-      const { error } = await supabase.from('leads').insert([{
-        email: emailResult.value,
-        whatsapp: body.whatsapp || null,
-        segment: 'newsletter',
-        source_page: body.source || 'footer',
-        created_at: new Date().toISOString(),
-      }]);
-      if (error) console.error('[Newsletter] DB insert error:', error.message);
-    }
+  try {
+    const source = typeof body.source === 'string' ? body.source.slice(0, 100) : 'footer';
+    const whatsapp = typeof body.whatsapp === 'string' ? body.whatsapp.slice(0, 30) : null;
+    alreadySubscribed = !(await addSubscriber(emailResult.value, { whatsapp, source }));
+  } catch (e) {
+    console.error('[Newsletter] could not add subscriber:', e);
   }
 
   // ── Send welcome email only for new subscribers ────────────────

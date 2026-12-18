@@ -21,6 +21,7 @@ interface FormData {
   skillLevel: string;
   motivation: string;
   agreedToTerms: boolean;
+  newsletter: boolean;
 }
 
 const initialFormData: FormData = {
@@ -34,6 +35,7 @@ const initialFormData: FormData = {
   skillLevel: '',
   motivation: '',
   agreedToTerms: false,
+  newsletter: false,
 };
 
 export default function ApplyForm() {
@@ -393,6 +395,13 @@ export default function ApplyForm() {
                   <input type="checkbox" id="agreedToTerms" name="agreedToTerms" checked={formData.agreedToTerms} onChange={handleInputChange} required />
                   <label htmlFor="agreedToTerms">
                     I confirm that the information provided is accurate. I understand that submitting this application does not guarantee admission, that all payments are strictly non-refundable, and I agree to Elitech Hub&apos;s terms of service and privacy policy.
+                  </label>
+                </div>
+
+                <div className={styles.checkbox}>
+                  <input type="checkbox" id="newsletter" name="newsletter" checked={formData.newsletter} onChange={handleInputChange} />
+                  <label htmlFor="newsletter">
+                    Send me the free Elitech Hub newsletter every two weeks (one lesson, one thing to try, new articles). Unsubscribe any time.
                   </label>
                 </div>
 
