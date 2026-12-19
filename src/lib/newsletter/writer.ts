@@ -13,7 +13,7 @@ import { NEWSLETTER_NAME, SIGN_OFF, SITE, type IssueContent } from './core';
 
 const MODELS = [process.env.GEMINI_NEWSLETTER_MODEL || 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
 
-export type Source = { slug: string; title: string; excerpt: string; text: string; published_at: string };
+export type Source = { slug: string; title: string; excerpt: string; text: string; published_at: string; thumbnail: string | null };
 
 function plain(html: string): string {
   return html
@@ -34,7 +34,7 @@ export async function getRecentArticles(days = 15, now = new Date()): Promise<So
   const since = new Date(now.getTime() - days * 86400000).toISOString();
   const { data, error } = await supabase
     .from('blog_posts')
-    .select('slug, title, excerpt, content, published_at')
+    .select('slug, title, excerpt, content, published_at, thumbnail')
     .or(getPublishedOrDueFilter(now.toISOString()))
     .gte('published_at', since)
     .lte('published_at', now.toISOString())
@@ -47,6 +47,7 @@ export async function getRecentArticles(days = 15, now = new Date()): Promise<So
     excerpt: p.excerpt || '',
     text: plain(p.content || '').slice(0, 3500),
     published_at: p.published_at,
+    thumbnail: p.thumbnail || null,
   }));
 }
 
@@ -170,62 +171,157 @@ export async function writeIssue(sources: Source[], opts: { previous?: IssueCont
   return { content, warnings: problems };
 }
 
-// ── Email layout ──────────────────────────────────────────────────────────
+// ── Email layout (the website's dark navy and Elitech red) ───────────────
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function articleUrl(slug: string, campaign: string): string {
-  return `${SITE}/blog/${slug}?utm_source=newsletter&utm_medium=email&utm_campaign=${encodeURIComponent(campaign)}`;
+function track(url: string, campaign: string, content: string): string {
+  const sep = url.includes('?') ? '&' : '?';
+  return `${url}${sep}utm_source=newsletter&utm_medium=email&utm_campaign=${encodeURIComponent(campaign)}&utm_content=${encodeURIComponent(content)}`;
 }
 
-function paragraphs(text: string, style: string): string {
-  return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p style="${style}">${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+function articleUrl(slug: string, campaign: string, content = 'article'): string {
+  return track(`${SITE}/blog/${slug}`, campaign, content);
+}
+
+function absolute(src: string | null | undefined): string | null {
+  if (!src || src.startsWith('data:')) return null;
+  return src.startsWith('http') ? src : `${SITE}${src.startsWith('/') ? '' : '/'}${src}`;
+}
+
+const C = {
+  page: '#0a0c10', card: '#111317', raised: '#161b22', line: '#232a33',
+  text: '#cbd5e1', muted: '#94a3b8', white: '#ffffff', red: '#c3151c', redBright: '#ef4444', redDim: '#1d0e10', whatsapp: '#25D366',
+};
+const FONT = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
+
+function paragraphs(text: string, color = C.text): string {
+  return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    .map((p) => `<p style="margin:0 0 16px;${FONT}font-size:16px;line-height:1.7;color:${color};">${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+function button(href: string, label: string, bg: string, color = C.white, border = bg): string {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="display:inline-table;margin:4px 8px 4px 0;"><tr><td bgcolor="${bg}" style="border-radius:8px;border:1px solid ${border};">
+<a href="${href}" style="display:inline-block;padding:13px 22px;${FONT}font-size:15px;font-weight:700;color:${color};text-decoration:none;border-radius:8px;">${label}</a></td></tr></table>`;
+}
+
+function label(text: string, color = C.redBright): string {
+  return `<p style="margin:0 0 10px;${FONT}font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${color};">${text}</p>`;
 }
 
 /** Placeholder replaced with each reader's own unsubscribe link when sending. */
 export const UNSUBSCRIBE_PLACEHOLDER = '%%UNSUBSCRIBE_URL%%';
 
-export function renderIssue(c: IssueContent, sources: { slug: string; title: string }[], campaign: string): { html: string; text: string } {
-  const title = (slug: string) => sources.find((s) => s.slug === slug)?.title || slug;
-  const P = 'margin:0 0 16px;font-size:16px;line-height:1.65;color:#1f2933;';
-  const H = 'margin:28px 0 12px;font-size:19px;line-height:1.35;color:#111827;font-family:Georgia,serif;';
-  const A = 'color:#c3151c;font-weight:bold;text-decoration:underline;';
+export function renderIssue(
+  c: IssueContent,
+  sources: { slug: string; title: string; thumbnail?: string | null }[],
+  campaign: string,
+): { html: string; text: string } {
+  const src = (slug: string) => sources.find((s) => s.slug === slug);
+  const title = (slug: string) => src(slug)?.title || slug;
+  const lessonImg = absolute(src(c.lesson_slug)?.thumbnail);
 
-  const more = c.more_reading.map((m) => `<li style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#1f2933;"><a href="${articleUrl(m.slug, campaign)}" style="${A}">${esc(title(m.slug))}</a><br>${esc(m.why)}</li>`).join('');
+  const more = c.more_reading.map((m) => {
+    const img = absolute(src(m.slug)?.thumbnail);
+    const href = articleUrl(m.slug, campaign, 'more-reading');
+    return `<tr><td style="padding:0 0 14px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:12px;"><tr>
+${img ? `<td width="132" valign="top" style="padding:14px 0 14px 14px;"><a href="${href}"><img src="${img}" width="118" height="78" alt="" style="display:block;width:118px;height:78px;object-fit:cover;border-radius:8px;border:0;"></a></td>` : ''}
+<td valign="top" style="padding:14px 16px;">
+<a href="${href}" style="${FONT}font-size:16px;font-weight:700;line-height:1.4;color:${C.white};text-decoration:none;">${esc(title(m.slug))}</a>
+<p style="margin:6px 0 8px;${FONT}font-size:14px;line-height:1.55;color:${C.muted};">${esc(m.why)}</p>
+<a href="${href}" style="${FONT}font-size:14px;font-weight:700;color:${C.redBright};text-decoration:none;">Read it &rarr;</a>
+</td></tr></table></td></tr>`;
+  }).join('');
 
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.subject)}</title></head>
-<body style="margin:0;padding:0;background:#f4f4f2;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(c.preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f2;"><tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:8px;"><tr><td style="padding:32px 28px;font-family:Arial,Helvetica,sans-serif;">
-<p style="margin:0 0 24px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#c3151c;font-weight:bold;">${esc(NEWSLETTER_NAME)}</p>
-${paragraphs(c.opening, P)}
-<h2 style="${H}">${esc(c.lesson_title)}</h2>
-${paragraphs(c.lesson, P)}
-<p style="${P}"><a href="${articleUrl(c.lesson_slug, campaign)}" style="${A}">Read the full article: ${esc(title(c.lesson_slug))}</a></p>
-<h2 style="${H}">Try this week</h2>
-${paragraphs(c.try_this, P)}
-${more ? `<h2 style="${H}">Also new on the blog</h2><ul style="margin:0 0 16px;padding-left:20px;">${more}</ul>` : ''}
-<h2 style="${H}">Classes</h2>
-${paragraphs(c.class_note, P)}
-<p style="${P}">You can reply to this email or message me on <a href="https://wa.me/2347081968062" style="${A}">WhatsApp</a>.</p>
-<p style="margin:28px 0 0;font-size:16px;line-height:1.6;color:#1f2933;">${SIGN_OFF.map(esc).join('<br>')}</p>
-</td></tr></table>
-<p style="max-width:600px;margin:16px auto 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7280;text-align:center;">You get this because you joined the newsletter at elitechub.com.<br><a href="${UNSUBSCRIBE_PLACEHOLDER}" style="color:#6b7280;">Unsubscribe</a> · <a href="${SITE}/policies" style="color:#6b7280;">Privacy</a></p>
-</td></tr></table></body></html>`;
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${esc(c.subject)}</title>
+<style>@media (max-width:620px){.px{padding-left:18px!important;padding-right:18px!important}.h1{font-size:26px!important}}</style></head>
+<body style="margin:0;padding:0;background:${C.page};">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.page};">${esc(c.preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.page}" style="background:${C.page};"><tr><td align="center" style="padding:20px 10px 32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
+
+<!-- Header -->
+<tr><td class="px" style="padding:8px 28px 18px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td valign="middle"><a href="${track(SITE, campaign, 'logo')}" style="text-decoration:none;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<td bgcolor="#ffffff" style="background:#ffffff;border-radius:10px;padding:3px;"><img src="${SITE}/images/logo.png" width="40" height="40" alt="Elitech Hub" style="display:block;width:40px;height:40px;border:0;border-radius:8px;"></td>
+<td style="padding-left:10px;${FONT}font-size:20px;font-weight:800;color:${C.white};">Elitech <span style="color:${C.redBright};">Hub</span></td>
+</tr></table></a></td>
+<td align="right" valign="middle" style="${FONT}font-size:12px;color:${C.muted};">${esc(NEWSLETTER_NAME)}</td>
+</tr></table></td></tr>
+<tr><td style="height:3px;line-height:3px;font-size:0;background:${C.red};border-radius:3px;">&nbsp;</td></tr>
+
+<!-- Intro -->
+<tr><td class="px" style="padding:30px 28px 8px;">
+<h1 class="h1" style="margin:0 0 16px;${FONT}font-size:30px;line-height:1.25;font-weight:800;color:${C.white};">${esc(c.subject)}</h1>
+${paragraphs(c.opening)}
+</td></tr>
+
+<!-- Lesson -->
+<tr><td class="px" style="padding:8px 28px 8px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:14px;overflow:hidden;">
+${lessonImg ? `<tr><td><a href="${articleUrl(c.lesson_slug, campaign, 'lesson-image')}"><img src="${lessonImg}" width="600" alt="${esc(title(c.lesson_slug))}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px 14px 0 0;"></a></td></tr>` : ''}
+<tr><td style="padding:24px 24px 10px;">
+${label("This week's lesson")}
+<h2 style="margin:0 0 14px;${FONT}font-size:22px;line-height:1.3;font-weight:800;color:${C.white};">${esc(c.lesson_title)}</h2>
+${paragraphs(c.lesson)}
+${button(articleUrl(c.lesson_slug, campaign, 'lesson-button'), 'Read the full article &rarr;', C.red)}
+<div style="height:14px;line-height:14px;">&nbsp;</div>
+</td></tr></table></td></tr>
+
+<!-- Try this -->
+<tr><td class="px" style="padding:14px 28px 8px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.redDim}" style="background:${C.redDim};border-left:4px solid ${C.red};border-radius:10px;"><tr><td style="padding:18px 20px 4px;">
+${label('&#10003;&nbsp; Try this week')}
+${paragraphs(c.try_this, C.white)}
+</td></tr></table></td></tr>
+
+${more ? `<!-- More reading -->
+<tr><td class="px" style="padding:22px 28px 0;">${label('Also new on the blog', C.muted)}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${more}</table></td></tr>` : ''}
+
+<!-- Classes -->
+<tr><td class="px" style="padding:12px 28px 8px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.raised}" style="background:${C.raised};border:1px solid ${C.line};border-top:3px solid ${C.red};border-radius:14px;"><tr><td style="padding:22px 24px 16px;">
+${label('Classes')}
+${paragraphs(c.class_note, C.white)}
+${button(track(`${SITE}/apply`, campaign, 'apply'), 'Apply now', C.red)}${button('https://wa.me/2347081968062', 'Chat on WhatsApp', C.raised, C.whatsapp, C.whatsapp)}
+</td></tr></table></td></tr>
+
+<!-- Sign-off -->
+<tr><td class="px" style="padding:22px 28px 8px;">
+<p style="margin:0 0 16px;${FONT}font-size:15px;line-height:1.7;color:${C.muted};">Questions? Just reply to this email.</p>
+<p style="margin:0;${FONT}font-size:16px;line-height:1.6;color:${C.white};"><strong>${esc(SIGN_OFF[0])}</strong><br><span style="color:${C.muted};">${SIGN_OFF.slice(1).map(esc).join('<br>')}</span></p>
+</td></tr>
+
+<!-- Footer -->
+<tr><td class="px" style="padding:30px 28px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${C.line};"><tr><td align="center" style="padding:20px 0 0;${FONT}font-size:13px;line-height:1.8;color:${C.muted};">
+<a href="${track(`${SITE}/blog`, campaign, 'footer')}" style="color:${C.text};text-decoration:none;">Blog</a> &nbsp;·&nbsp;
+<a href="${track(`${SITE}/programs`, campaign, 'footer')}" style="color:${C.text};text-decoration:none;">Programs</a> &nbsp;·&nbsp;
+<a href="https://whatsapp.com/channel/0029VaPC3IhISTkBgIlKzE06" style="color:${C.text};text-decoration:none;">Free scam alerts on WhatsApp</a><br>
+You get this because you joined the newsletter at elitechub.com.<br>
+<a href="${UNSUBSCRIBE_PLACEHOLDER}" style="color:${C.muted};text-decoration:underline;">Unsubscribe</a> &nbsp;·&nbsp; <a href="${SITE}/policies" style="color:${C.muted};text-decoration:underline;">Privacy</a>
+</td></tr></table></td></tr>
+
+</table></td></tr></table></body></html>`;
 
   const text = [
     NEWSLETTER_NAME.toUpperCase(), '',
+    c.subject, '',
     c.opening, '',
-    c.lesson_title, '',
+    `THIS WEEK'S LESSON: ${c.lesson_title}`, '',
     c.lesson, '',
     `Read the full article: ${articleUrl(c.lesson_slug, campaign)}`, '',
-    'Try this week', c.try_this, '',
-    ...(c.more_reading.length ? ['Also new on the blog', ...c.more_reading.map((m) => `- ${title(m.slug)}: ${articleUrl(m.slug, campaign)}\n  ${m.why}`), ''] : []),
-    'Classes', c.class_note, '',
-    'Reply to this email or message me on WhatsApp: https://wa.me/2347081968062', '',
+    'TRY THIS WEEK', c.try_this, '',
+    ...(c.more_reading.length ? ['ALSO NEW ON THE BLOG', ...c.more_reading.map((m) => `- ${title(m.slug)}: ${articleUrl(m.slug, campaign)}\n  ${m.why}`), ''] : []),
+    'CLASSES', c.class_note, `Apply: ${SITE}/apply`, 'WhatsApp: https://wa.me/2347081968062', '',
+    'Questions? Just reply to this email.', '',
     ...SIGN_OFF, '',
     `Unsubscribe: ${UNSUBSCRIBE_PLACEHOLDER}`,
   ].join('\n');

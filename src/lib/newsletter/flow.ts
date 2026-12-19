@@ -99,7 +99,7 @@ export async function createDraft(sendOn: string | null): Promise<Issue | null> 
   const { content, warnings } = await writeIssue(sources);
   const issue: Issue = {
     id, sendOn, status: 'draft', content, warnings, changes: [],
-    sources: sources.map((s) => ({ slug: s.slug, title: s.title })),
+    sources: sources.map((s) => ({ slug: s.slug, title: s.title, thumbnail: s.thumbnail })),
     createdAt: new Date().toISOString(),
   };
   await saveIssue(issue);

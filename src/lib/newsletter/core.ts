@@ -137,7 +137,7 @@ export type Issue = {
   sendOn: string | null;
   status: IssueStatus;
   content: IssueContent;
-  sources: { slug: string; title: string }[];
+  sources: { slug: string; title: string; thumbnail?: string | null }[];
   warnings: string[];
   changes: string[];
   createdAt: string;
