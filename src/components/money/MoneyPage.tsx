@@ -211,9 +211,11 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
     },
   ];
 
-  const actions = (
+  // The source names the page and position, so we can see which pages bring in chats.
+  const pageName = page.path.split('/').pop();
+  const actions = (position: 'hero' | 'closing') => (
     <div className={styles.actions}>
-      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={styles.primary}>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={styles.primary} data-wa-source={`money_${pageName}_${position}`}>
         Message Us on WhatsApp <ArrowRight size={18} aria-hidden="true" />
       </a>
       <Link href={page.action.href} className={styles.secondary}>{page.action.label}</Link>
@@ -244,7 +246,7 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
               </li>
             ))}
           </ul>
-          {actions}
+          {actions('hero')}
         </div>
       </section>
 
@@ -261,7 +263,13 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
           <div className={styles.closing}>
             <h2>{page.closing.title}</h2>
             <p>{page.closing.text}</p>
-            {actions}
+            <h3>What happens when you message us</h3>
+            <ol className={styles.next}>
+              {page.next.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ol>
+            {actions('closing')}
             <p className={styles.proof}>
               See for yourself: <Link href="/testimonials">what people say</Link>, <Link href="/portfolio">our work</Link>, <Link href="/verify">verify a certificate</Link> or <Link href="/founder">meet the founder</Link>.
             </p>

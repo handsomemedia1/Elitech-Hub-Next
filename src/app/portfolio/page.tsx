@@ -34,14 +34,24 @@ export const metadata = {
 };
 
 
-const projects = [
+type Project = {
+  id: number;
+  title: string;
+  tag: string;
+  description: string;
+  image: string;
+  /** Leave out when the website is no longer online. */
+  link?: string;
+  external: boolean;
+};
+
+const projects: Project[] = [
   {
     id: 1,
     title: 'Mercy Ogunwale',
     tag: 'Personal Portfolio',
     description: 'A premium, dynamic portfolio website featuring a dark-theme claymorphism aesthetic and vibrant orange accents. Designed for high impact and modern typography.',
-    image: '/assets/images/portfolio/mercy-ogunwale.webp',
-    link: 'https://comfy-tanuki-d6a142.netlify.app/',
+    image: '/assets/images/money/mercy-ogunwale.webp',
     external: true
   },
   {
@@ -49,7 +59,7 @@ const projects = [
     title: 'Primero Solutions',
     tag: 'Corporate Website',
     description: 'A professional business website focusing on clean corporate identity, providing clear navigation, and a strong professional presence for B2B engagement.',
-    image: '/assets/images/portfolio/primero.webp',
+    image: '/assets/images/money/primero.webp',
     link: 'https://primerosolutionsllc.com/',
     external: true
   },
@@ -58,7 +68,7 @@ const projects = [
     title: 'Dr. Yemi Adeyeye',
     tag: 'Professional Profile',
     description: 'An academic and professional portfolio with advanced integrations, highlighting research, publications, and professional background.',
-    image: '/assets/images/portfolio/dr-yemi.webp',
+    image: '/assets/images/money/dr-yemi.webp',
     link: 'https://yemiadeyeye.com/',
     external: true
   },
@@ -67,8 +77,7 @@ const projects = [
     title: 'EPIX Initiative',
     tag: 'Organization / Initiative',
     description: 'A completely optimized, mobile-responsive organization platform featuring modern UI components, smooth navigation, and dynamic content presentation.',
-    image: '/assets/images/portfolio/epix.webp',
-    link: 'https://epix-initiative.vercel.app/',
+    image: '/assets/images/money/epix.webp',
     external: true
   },
   {
@@ -76,7 +85,7 @@ const projects = [
     title: 'Cee Writing',
     tag: 'Service Platform',
     description: 'A streamlined, conversion-focused service platform for professional writing services, featuring sleek UI and robust order management integrations.',
-    image: '/assets/images/portfolio/cee-writing.webp',
+    image: '/assets/images/money/cee-writing.webp',
     link: 'https://ceewriting.com/',
     external: true
   },
@@ -85,7 +94,7 @@ const projects = [
     title: 'HIIM',
     tag: 'Web Application',
     description: 'A modern web application built for seamless user interaction. It features highly responsive interfaces and state-of-the-art web performance optimizations.',
-    image: '/assets/images/portfolio/hiim.webp',
+    image: '/assets/images/money/hiim.webp',
     link: 'https://hiim.vercel.app/',
     external: true
   },
@@ -94,7 +103,7 @@ const projects = [
     title: 'Elijah Adeyeye',
     tag: 'Professional Profile',
     description: 'A premium personal portfolio for a Cybersecurity Researcher, Behavioral Scientist & Founder. Features a dynamic layout highlighting research and technical expertise.',
-    image: '/assets/images/portfolio/elijah-adeyeye.webp',
+    image: '/assets/images/money/elijah-adeyeye.webp',
     link: 'https://elijahadeyeye.vercel.app/',
     external: true
   },
@@ -103,7 +112,7 @@ const projects = [
     title: 'CyberOutreach Agent v2.0',
     tag: 'Agentic AI',
     description: 'An autonomous AI system for discovering prospects, generating content, and automating complex outreach workflows. Features real-time system health monitoring and action tracking.',
-    image: '/assets/images/portfolio/cyberoutreach.webp',
+    image: '/assets/images/money/cyberoutreach.webp',
     link: '/portfolio/cyberoutreach-agent',
     external: false
   },
@@ -112,7 +121,7 @@ const projects = [
     title: 'Mama DD\'s',
     tag: 'E-Commerce / Restaurant',
     description: 'An authentic, visually rich e-commerce and restaurant website for Mama DD\'s African Cuisine, featuring an integrated menu and food ordering system.',
-    image: '/assets/images/portfolio/mamadd.webp',
+    image: '/assets/images/money/mamadd.webp',
     link: 'https://mamadd.com/',
     external: true
   },
@@ -121,7 +130,7 @@ const projects = [
     title: 'TwineCord',
     tag: 'SaaS / Platform',
     description: 'A premium Christian digital matchmaking platform built with modern web technologies. Focuses on faith-centered connections with a sleek, user-friendly interface.',
-    image: '/assets/images/portfolio/twinecord.webp',
+    image: '/assets/images/money/twinecord.webp',
     link: 'https://twinecor.netlify.app/',
     external: true
   },
@@ -194,7 +203,7 @@ export default function PortfolioPage() {
                       className={styles.portfolioImage}
                       loading="lazy"
                     />
-                    <div className={styles.overlay}>
+                    {project.link && <div className={styles.overlay}>
                       <a
                         href={project.link}
                         target={project.external ? '_blank' : '_self'}
@@ -203,13 +212,13 @@ export default function PortfolioPage() {
                       >
                         {project.external ? <><ExternalLink size={14} /> Visit Site</> : <><ExternalLink size={14} /> View Case Study</>}
                       </a>
-                    </div>
+                    </div>}
                   </div>
                   <div className={styles.cardContent}>
                     <span className={styles.tag}>{project.tag}</span>
                     <h3 className={styles.title}>{project.title}</h3>
                     <p className={styles.description}>{project.description}</p>
-                    <a
+                    {project.link && <a
                       href={project.link}
                       target={project.external ? '_blank' : '_self'}
                       rel={project.external ? 'noopener noreferrer' : ''}
@@ -217,7 +226,7 @@ export default function PortfolioPage() {
                     >
                       {project.external ? 'View Live Project' : 'View Case Study'}
                       {project.external ? <ExternalLink size={16} /> : <ExternalLink size={16} />}
-                    </a>
+                    </a>}
                   </div>
                 </div>
               </AnimateOnScroll>

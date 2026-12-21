@@ -379,6 +379,25 @@
   max-width: 640px;
 }
 
+.closing h3 {
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 2rem 0 0.75rem;
+}
+
+.next {
+  color: var(--color-text-secondary);
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.6;
+  list-style: decimal;
+  margin: 0 auto;
+  max-width: 520px;
+  padding-left: 1.4rem;
+  text-align: left;
+}
+
 .closing .proof {
   font-size: 0.95rem;
   margin-top: 1.5rem;

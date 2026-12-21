@@ -99,7 +99,7 @@ export const KEY_PAGES: Array<[string, string, string]> = [
   ['/coaching', 'Coaching and mentorship', 'Personalised cybersecurity coaching.'],
   ['/services', 'Services', 'Penetration testing, secure web development, AI chatbots and custom scripts for businesses.'],
   ['/services/penetration-testing', 'Penetration testing', 'Web, network and mobile security assessments in Nigeria.'],
-  ['/programs/ethical-hacking', 'Ethical hacking course', 'How ethical hacking is taught inside the 16-week programme.'],
+  ['/programs/ethical-hacking', 'Learn ethical hacking', 'How ethical hacking is taught inside the 16-week programme.'],
   ['/cybersecurity-training/lagos', 'Cybersecurity training in Lagos', 'Live online classes for people in Lagos, with fees and a study plan.'],
   ['/cybersecurity-training/abuja', 'Cybersecurity training in Abuja', 'Live online classes for people in Abuja, with every cost.'],
   ['/services/business-website', 'Business website design', 'Prices, examples and when a website builder is enough.'],

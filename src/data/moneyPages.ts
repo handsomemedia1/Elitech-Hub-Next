@@ -25,6 +25,8 @@ export type MoneyPageData = {
   facts: string[];
   /** Shows the next start date of the 6-week and 8-week classes. */
   showStartDate?: boolean;
+  /** What happens after they message us. Answers the last worry before contact. */
+  next: string[];
   /** The second button. The first is always WhatsApp. */
   action: { label: string; href: string };
   whatsapp: string;
@@ -43,27 +45,32 @@ const PROGRAMS = { name: 'Programs', path: '/programs' };
 
 const ethicalHacking: MoneyPageData = {
   path: '/programs/ethical-hacking',
-  crumb: 'Ethical Hacking Course',
+  crumb: 'Ethical Hacking',
   parent: PROGRAMS,
-  title: 'Ethical Hacking Course in Nigeria: 16 Weeks, Live Online',
+  title: 'Learn Ethical Hacking in Nigeria: 16-Week Live Programme',
   description:
-    'Learn to find weaknesses legally, then defend against them. Live ethical hacking classes in our 16-week programme, with labs and CEH preparation. ₦350,000.',
-  badge: 'Part of the 16-Week Professional Programme',
-  h1: 'Ethical Hacking Course in Nigeria',
+    'Learn ethical hacking as one part of our 16-week Professional Programme. Live classes, a legal lab and mentoring for ₦350,000. Message us to check your level.',
+  badge: 'Taught in our 16-Week Professional Cybersecurity Programme',
+  h1: 'Learn Ethical Hacking in Nigeria',
   intro:
-    'Learn how attackers think, practise on systems you have permission to test, and write a report a client can use. You start from the basics, so you know why an attack works and not only which button to press.',
-  facts: ['12 weeks of live classes', '4 weeks of unpaid internship experience', 'No IT degree needed'],
-  action: { label: 'Apply for This Course', href: '/apply?program=professional' },
+    'Ethical hacking is one of the four parts of our 16-week programme. You learn how systems work, attack them legally in a lab, defend them, and finish with an internship. So you leave with more than hacking tools.',
+  facts: ['₦350,000, in 2 payments at most', '12 weeks of live classes', '4 weeks of unpaid internship experience', 'No IT degree needed'],
+  next: [
+    'Tell us your level, your work hours and what you want to do.',
+    'We tell you which course fits, or if you should wait.',
+    'If you agree, you apply, pay and join the class group.',
+  ],
+  action: { label: 'Apply for the 16-Week Programme', href: '/apply?program=professional' },
   whatsapp: 'Hi Elitech Hub, I want to learn ethical hacking. I have a question about the 16-week programme:',
   sections: [
     {
       kind: 'steps',
-      title: 'How you go from beginner to ethical hacker',
-      intro: 'We teach ethical hacking inside our 16-week programme. You cannot test a network you do not understand, so the hacking part starts in week 5.',
+      title: 'What you learn in the 16 weeks',
+      intro: 'We do not run a separate ethical hacking course. You cannot test a network you do not understand, so the hacking part starts in week 5 and the defence part follows it.',
       items: [
-        { title: 'Weeks 1 to 4: how systems work', text: 'Networking, Linux and Windows security, the command line and security ethics.' },
-        { title: 'Weeks 5 to 8: how they are attacked', text: 'Reconnaissance, network and web app weaknesses, Metasploit, wireless attacks and social engineering, all inside a practice lab.' },
-        { title: 'Weeks 9 to 12: how they are defended', text: 'Intrusion detection, SIEM basics, incident response and malware analysis. A good tester can also explain the fix.' },
+        { title: 'Weeks 1 to 4: foundations', text: 'How networks work, Linux and Windows security, the command line and security ethics.' },
+        { title: 'Weeks 5 to 8: ethical hacking', text: 'Reconnaissance, network and web app weaknesses, Metasploit, wireless attacks and social engineering, all inside a practice lab.' },
+        { title: 'Weeks 9 to 12: defending systems', text: 'Intrusion detection, SIEM basics, incident response and malware analysis. This is the daily work of many security teams.' },
         { title: 'Weeks 13 to 16: internship and projects', text: 'Unpaid internship experience on a task from a partner company, your final projects and CV preparation.' },
       ],
     },
@@ -81,7 +88,7 @@ const ethicalHacking: MoneyPageData = {
           note: "Without permission, it can be a crime, even if you meant well. Nigeria's Cybercrimes Act covers unlawful access to computers.",
         },
         {
-          title: 'This course is not for you if',
+          title: 'This programme is not for you if',
           items: [
             "You want to enter somebody's phone, WhatsApp or bank account.",
             'You want a guaranteed job at the end.',
@@ -114,7 +121,8 @@ const ethicalHacking: MoneyPageData = {
   faqs: [
     { q: 'Is ethical hacking legal in Nigeria?', a: "Yes, when the owner of the system gives you permission. Testing a system without permission can be an offence under Nigeria's Cybercrimes Act." },
     { q: 'Can a complete beginner learn ethical hacking?', a: 'Yes. The first 4 weeks cover networking, Linux and the command line. If you want to test your interest first, our 6-week beginner course costs ₦100,000.' },
-    { q: 'How much does the ethical hacking course cost?', a: 'It is part of the 16-week Professional Programme, which costs ₦350,000 in a maximum of 2 payments. We do not sell the ethical hacking weeks on their own.' },
+    { q: 'Is this only an ethical hacking course?', a: 'No. The course is called the 16-Week Professional Cybersecurity Programme. Ethical hacking is weeks 5 to 8. You also learn networking, Linux, defence, incident response and malware analysis, then do the internship.' },
+    { q: 'How much does it cost to learn ethical hacking with you?', a: '₦350,000 for the whole 16-week programme, in a maximum of 2 payments. We do not sell the ethical hacking weeks on their own.' },
     { q: 'Do I get a CEH certificate?', a: 'No. You get an Elitech Hub certificate that anyone can verify on our website. We prepare you for CEH, but you register for that exam and pay for it separately.' },
     { q: 'Do I need to know programming?', a: 'Not at the start. You learn shell scripting during the course. Reading a little Python helps later.' },
     { q: 'Will I get a job after the course?', a: 'We cannot promise that. You finish with projects and internship experience to show, and we help you prepare your CV and practise for interviews.' },
@@ -130,22 +138,27 @@ const ethicalHacking: MoneyPageData = {
     { href: '/ai-training', label: 'Start with the 6-week beginner course' },
     { href: '/services/penetration-testing', label: 'Need your own business tested?' },
   ],
-  schema: { type: 'Course', name: 'Ethical Hacking Course (16-Week Professional Programme)', price: '350000', url: '/apply?program=professional' },
+  schema: { type: 'Course', name: '16-Week Professional Cybersecurity Programme', price: '350000', url: '/apply?program=professional' },
 };
 
 const lagos: MoneyPageData = {
   path: '/cybersecurity-training/lagos',
   crumb: 'Cybersecurity Training in Lagos',
   parent: PROGRAMS,
-  title: 'Cybersecurity Training in Lagos: Live, Without the Traffic',
+  title: 'Cybersecurity Training in Lagos: Live Classes From ₦100,000',
   description:
-    'Learn cybersecurity in Lagos without crossing the city for class. Live online lessons that fit around work, from ₦100,000, with labs and mentoring.',
+    'Cybersecurity training in Lagos without crossing the city for class. Live online lessons from ₦100,000, with labs and mentoring. Tell us your work hours first.',
   badge: 'Live online classes for people in Lagos',
   h1: 'Cybersecurity Training in Lagos',
   intro:
     'You close from work in the evening, and the training centre is on the other side of the city. That is why our classes are live and online. Join from Ikeja, Lekki, Ikorodu or Badagry, ask your questions and skip the traffic.',
   facts: ['Fees from ₦100,000', 'Your class chooses the days', 'Recorded if you miss one'],
   showStartDate: true,
+  next: [
+    'Tell us your level, your work hours and what you want to do.',
+    'We tell you which course fits, or if you should wait.',
+    'If you agree, you apply, pay and join the class group.',
+  ],
   action: { label: 'Apply for a Course', href: '/apply' },
   whatsapp: 'Hi Elitech Hub, I live in Lagos and I want to learn cybersecurity. My work schedule is:',
   sections: [
@@ -227,15 +240,20 @@ const abuja: MoneyPageData = {
   path: '/cybersecurity-training/abuja',
   crumb: 'Cybersecurity Training in Abuja',
   parent: PROGRAMS,
-  title: 'Cybersecurity Training in Abuja: Prices and What You Get',
+  title: 'Cybersecurity Training in Abuja: 3 Live Courses and Prices',
   description:
-    'See the full price of cybersecurity training in Abuja before you call anyone: ₦100,000, ₦200,000 or ₦350,000, live online, with labs and mentoring.',
+    'See every price for cybersecurity training in Abuja before you call. Live online courses for ₦100,000, ₦200,000 or ₦350,000. Ask us which one fits your job.',
   badge: 'Live online classes for people in Abuja',
   h1: 'Cybersecurity Training in Abuja',
   intro:
     'If you want to know the price first, here it is: ₦100,000 for 6 weeks, ₦200,000 for 8 weeks or ₦350,000 for 16 weeks. Classes are live and online, so you can join from Garki, Kubwa, Lugbe or Gwagwalada.',
   facts: ['Every price shown', 'Live classes, also recorded', 'Two courses start from the basics'],
   showStartDate: true,
+  next: [
+    'Tell us your level, your work hours and what you want to do.',
+    'We tell you which course fits, or if you should wait.',
+    'If you agree, you apply, pay and join the class group.',
+  ],
   action: { label: 'Apply for a Course', href: '/apply' },
   whatsapp: 'Hi Elitech Hub, I live in Abuja and I want to learn cybersecurity. My current work is:',
   sections: [
@@ -320,12 +338,17 @@ const businessWebsite: MoneyPageData = {
   parent: SERVICES,
   title: 'Business Website Design in Nigeria, From ₦250,000',
   description:
-    'Need someone to build your business website? See what ₦250,000, ₦400,000 and ₦700,000 get you, and when a free website builder is enough.',
+    "Business website design from ₦250,000, usually ready in 2 to 4 weeks. See websites we've built and when a free one is enough. Send us your idea for a price.",
   badge: 'We build it for you',
   h1: 'Business Website Design in Nigeria',
   intro:
     'A customer hears about you and searches your name. What do they find? We design and build a website that answers their questions, works well on a phone and sends them to your WhatsApp.',
   facts: ['From ₦250,000', 'Usually ready in 2 to 4 weeks', 'Built by a cybersecurity team'],
+  next: [
+    'Tell us what you sell and who buys it.',
+    'We send two prices: one to build it and one to run it for a year.',
+    'You approve the design before we build the full website.',
+  ],
   action: { label: 'See Our Work', href: '/portfolio' },
   whatsapp: 'Hi Elitech Hub, I need a website for my business. What we do:',
   sections: [
@@ -417,12 +440,17 @@ const onlineStore: MoneyPageData = {
   parent: SERVICES,
   title: 'Ecommerce Website Design in Nigeria, From ₦1.2 Million',
   description:
-    'A custom online store with cart, Paystack or Flutterwave checkout, stock and staff accounts, from ₦1.2 million. See when a cheaper store app is enough.',
+    'A custom store with cart, Paystack or Flutterwave checkout, stock and staff accounts, from ₦1.2 million. See if a cheaper app is enough. Then ask for a price.',
   badge: 'Custom online stores',
   h1: 'Ecommerce Website Design in Nigeria',
   intro:
     'When you answer "how much?" all day and still lose orders in your chats, you may be ready for your own store. We build one that shows your products, takes payment and tracks your stock.',
   facts: ['From ₦1,200,000', 'Paystack or Flutterwave checkout', 'Stock and staff accounts'],
+  next: [
+    'Tell us what you sell and how many orders you get.',
+    'We say honestly if you need a store now or a cheaper app.',
+    'If you need one, you get a price before any work starts.',
+  ],
   action: { label: 'See Our Work', href: '/portfolio' },
   whatsapp: 'Hi Elitech Hub, I want an online store. What I sell, how many products I have and my orders in a month:',
   sections: [
@@ -506,14 +534,19 @@ const schoolWebsite: MoneyPageData = {
   path: '/services/school-website',
   crumb: 'School Website and Portal',
   parent: SERVICES,
-  title: 'School Website and Portal Design in Nigeria',
+  title: 'School Website Design in Nigeria, From ₦250,000',
   description:
-    'School websites from ₦250,000 and custom portals from ₦800,000. See which one your school needs, and when to rent school software instead.',
+    'School websites from ₦250,000 and custom portals from ₦800,000. See which one your school needs, or when to rent software. Tell us your number of pupils.',
   badge: 'For school owners and administrators',
   h1: 'School Website and Portal Design in Nigeria',
   intro:
     'A parent should be able to find your address, admission steps and official payment details without calling three people. We build school websites, and custom portals for schools that need results and records behind a login.',
   facts: ['Websites from ₦250,000', 'Custom portals from ₦800,000', 'Built by a cybersecurity team'],
+  next: [
+    'Tell us your number of pupils and what you need online.',
+    'We tell you which option fits: website, portal or rented software.',
+    'If we build it, you get a price before any work starts.',
+  ],
   action: { label: 'Ask for a Quote', href: '/contact' },
   whatsapp: 'Hi Elitech Hub, I am asking for a school. Our number of pupils and what we need:',
   sections: [
@@ -597,12 +630,17 @@ const portfolioWebsite: MoneyPageData = {
   parent: SERVICES,
   title: 'Portfolio Website Design in Nigeria, From ₦250,000',
   description:
-    'A personal website that shows your work when people search your name. See portfolios we built, what to put on yours, and when a free one is enough.',
+    "Show your work when people search your name, from ₦250,000. See portfolios we've built and when a free one is enough. Send us your best work for a price.",
   badge: 'For professionals and creatives',
   h1: 'Portfolio Website Design in Nigeria',
   intro:
     'Before someone hires you, invites you to speak or funds your research, they may search your name. A portfolio website helps you choose what they see.',
   facts: ['From ₦250,000', 'Usually ready in 2 to 4 weeks', 'Designed for you'],
+  next: [
+    'Send us your best work and a website you like.',
+    'We suggest a layout and give you a price.',
+    'You approve the design before we build it.',
+  ],
   action: { label: 'See All Our Work', href: '/portfolio' },
   whatsapp: 'Hi Elitech Hub, I want a portfolio website. The work I do:',
   sections: [
@@ -667,14 +705,19 @@ const websiteMaintenance: MoneyPageData = {
   path: '/services/website-maintenance',
   crumb: 'Website Maintenance',
   parent: SERVICES,
-  title: 'Website Maintenance in Nigeria: Cost and What You Get',
+  title: 'Website Maintenance in Nigeria, From ₦50,000 a Month',
   description:
-    'Website maintenance from ₦50,000 a month: updates, backups, security checks and someone to call. See if your website needs it before you pay.',
+    'Website maintenance from ₦50,000 a month covers updates, backups and security checks. See if your website needs it before you pay. Send us your link to start.',
   badge: 'Looked after by a cybersecurity team',
   h1: 'Website Maintenance in Nigeria',
   intro:
     'One morning your website shows strange text, or you cannot log in. We keep websites updated, backed up and checked, to lower the chance of that and make recovery faster if it happens.',
   facts: ['From ₦50,000 a month', 'Updates and backups', 'Security checks'],
+  next: [
+    'Send us your website link and what is worrying you.',
+    'We check what we can see from the outside.',
+    'We tell you if you need monthly care, one repair or nothing yet.',
+  ],
   action: { label: 'Try the Free Security Check', href: '/security-check' },
   whatsapp: 'Hi Elitech Hub, I need help with my website. The link and the problem:',
   sections: [

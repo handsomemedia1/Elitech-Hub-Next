@@ -271,7 +271,7 @@ export default async function ProgramsPage() {
             Choose Your <span className="text-gradient-primary">Career Path</span>
           </h1>
           <p className={layoutStyles.pageHeroSub}>
-            Three programs. One goal: Get you a cybersecurity job.
+            Three programs. One goal: build skills you can prove.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', margin: '1.5rem 0 0.5rem' }}>
             <WhatsAppLink message={ADMISSIONS_MESSAGE} source="programs_hero" className="premium-button-outline">
@@ -369,7 +369,7 @@ export default async function ProgramsPage() {
             </AnimateOnScroll>
           </div>
           <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.8, margin: '2rem auto 0', maxWidth: '760px', textAlign: 'center' }}>
-            Want to learn hacking the legal way? See our <Link href="/programs/ethical-hacking" style={{ color: 'white', textDecoration: 'underline' }}>ethical hacking course</Link>. You can also read how training works if you live in <Link href="/cybersecurity-training/lagos" style={{ color: 'white', textDecoration: 'underline' }}>Lagos</Link> or <Link href="/cybersecurity-training/abuja" style={{ color: 'white', textDecoration: 'underline' }}>Abuja</Link>.
+            Want to learn hacking the legal way? See <Link href="/programs/ethical-hacking" style={{ color: 'white', textDecoration: 'underline' }}>how we teach ethical hacking</Link>. You can also read how training works if you live in <Link href="/cybersecurity-training/lagos" style={{ color: 'white', textDecoration: 'underline' }}>Lagos</Link> or <Link href="/cybersecurity-training/abuja" style={{ color: 'white', textDecoration: 'underline' }}>Abuja</Link>.
           </p>
         </section>
 
