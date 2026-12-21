@@ -13,8 +13,8 @@ const google = createGoogleGenerativeAI({
 // gemini-1.5-flash was shut down by Google, which made every reply come back
 // empty. Models are tried in order, each with a time limit, so one retired or
 // overloaded model can't break or hang the chat. GEMINI_CHAT_MODEL overrides the first.
-const CHAT_MODELS = [process.env.GEMINI_CHAT_MODEL || 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
-const MODEL_TIMEOUT_MS = 12_000;
+const CHAT_MODELS = [process.env.GEMINI_CHAT_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.5-flash'];
+const MODEL_TIMEOUT_MS = 10_000;
 
 const MAX_MESSAGES = 12;
 const MAX_CHARS = 2000;

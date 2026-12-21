@@ -11,7 +11,7 @@ import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { getNextClassLine, getSiteFacts } from '@/lib/site-knowledge';
 import { NEWSLETTER_NAME, SIGN_OFF, SITE, type IssueContent } from './core';
 
-const MODELS = [process.env.GEMINI_NEWSLETTER_MODEL || 'gemini-3.5-flash', 'gemini-3.1-flash-lite'];
+const MODELS = [process.env.GEMINI_NEWSLETTER_MODEL || 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
 export type Source = { slug: string; title: string; excerpt: string; text: string; published_at: string; thumbnail: string | null };
 
