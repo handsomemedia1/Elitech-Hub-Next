@@ -52,6 +52,9 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - SEO-optimised, fast, secure websites built from scratch
 - Prices: one-page websites from ₦250,000; websites of up to 3 pages ₦400,000; full-stack websites with a database from ₦700,000; custom portals, such as school portals, from ₦800,000; online stores from ₦1,200,000
 - Monthly maintenance (optional), by what the website cost to build: ₦50,000 a month for less than ₦500,000; from ₦100,000 a month for ₦500,000 and above; from ₦200,000 a month for ₦800,000 and above, such as portals and stores
+- Guarantee: for 1 year after launch, we fix faults in a website we built. Monthly maintenance is separate.
+- Domain: we can buy and manage it, or the client can own it and be available for login codes and approvals.
+- Websites built by someone else: we don't repair them. We can check one and give a report, rebuild it if the owner has the full source code, or build a new one.
 - Details: https://www.elitechub.com/services/business-website, https://www.elitechub.com/services/online-store, https://www.elitechub.com/services/school-website, https://www.elitechub.com/services/portfolio-website and https://www.elitechub.com/services/website-maintenance
 
 ### AI & Agentic AI Applications

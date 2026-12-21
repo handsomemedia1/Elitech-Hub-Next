@@ -385,7 +385,7 @@ const businessWebsite: MoneyPageData = {
             'You collect customer details and must protect them.',
             'You want someone to call when something breaks.',
           ],
-          note: 'The domain, the hosting and the accounts should stay in your name.',
+          note: 'We fix faults in what we built for 1 year after launch.',
         },
       ],
     },
@@ -415,10 +415,12 @@ const businessWebsite: MoneyPageData = {
   },
   faqs: [
     { q: 'How much does a business website cost in Nigeria?', a: 'With us, one page starts at ₦250,000, a website of up to 3 pages is ₦400,000, and a website with a database starts at ₦700,000. Domain and hosting are paid every year.' },
-    { q: 'Who will own the website?', a: 'The domain, hosting and admin accounts should be in your name, with your email and phone number. We can have access, but we should not be the only ones with it.' },
+    { q: 'What if something breaks after launch?', a: 'For 1 year after launch, we fix faults in what we built. Monthly maintenance is separate: it covers updates, backups, security checks and small changes.' },
+    { q: 'Who buys the domain?', a: 'It is your choice. We can buy and manage it for you, which is usually easier. If you want to own it yourself, that is fine too. Just be available when we need a login code or an approval from you.' },
     { q: 'How long does it take?', a: 'A standard business website usually takes 2 to 4 weeks. Sending your text, logo and photos early makes it faster.' },
     { q: 'Will my website appear on Google?', a: 'We build with good SEO basics, so Google can read and understand it. Nobody can honestly promise you first place, because that also depends on your content and competitors.' },
-    { q: 'Can you redesign my old website?', a: 'Yes. Send us the link, and we will tell you if it needs a repair or a new build.' },
+    { q: 'Can you redesign my old website?', a: 'Yes. If you can give us the full source code and access, we can rebuild it. We move it to hosting we manage and remove every old login. If you do not have the code, we build a new one from scratch.' },
+    { q: 'Can you fix a website someone else built?', a: 'We do not patch websites we did not build. We can check yours and give you a report of what is wrong. If it was hacked, something harmful may still be hidden inside, so a quick fix can fail the next day. A clean rebuild is safer.' },
   ],
   articles: [
     { slug: 'how-much-does-a-business-website-cost-in-nigeria', title: 'What a business website costs in Nigeria' },
@@ -512,6 +514,7 @@ const onlineStore: MoneyPageData = {
   },
   faqs: [
     { q: 'How much does an ecommerce website cost in Nigeria?', a: 'A custom online store starts at ₦1,200,000 with us. The final price depends on your products and features. Store apps cost less, at about ₦5,000 to ₦10,000 a month when we checked in December 2026.' },
+    { q: 'What if something breaks after launch?', a: 'For 1 year after launch, we fix faults in what we built. Monthly maintenance is separate: it covers updates, backups, security checks and small changes.' },
     { q: 'How long does it take to build an online store?', a: 'Bigger projects with a database can take 6 to 12 weeks. It depends on your features and how quickly you send products and photos.' },
     { q: 'How will customers pay?', a: 'Through Paystack or Flutterwave. The payment choices your customers see depend on your account with that company.' },
     { q: 'Can I add products myself?', a: 'Yes. You can manage products, prices and stock, and give staff only the permissions they need.' },
@@ -606,6 +609,7 @@ const schoolWebsite: MoneyPageData = {
   },
   faqs: [
     { q: 'How much does a school website cost in Nigeria?', a: 'With us, a one-page school website starts at ₦250,000, and a website of up to 3 pages is ₦400,000. A website with a custom portal starts at ₦800,000.' },
+    { q: 'What if something breaks after launch?', a: 'For 1 year after launch, we fix faults in what we built. Monthly maintenance is separate: it covers updates, backups, security checks and small changes.' },
     { q: 'What is the difference between a school website and a school portal?', a: 'A website is for everybody: contacts, classes and admission details. A portal is for people with a login: results, records and attendance.' },
     { q: 'How long does it take?', a: 'A standard website usually takes 2 to 4 weeks. A custom portal can take 6 to 12 weeks.' },
     { q: 'Can our school use a .sch.ng address?', a: "Yes, schools can ask for a .sch.ng name. We saw it at about ₦9,000 in December 2026. Register it in the school's name." },
@@ -685,6 +689,7 @@ const portfolioWebsite: MoneyPageData = {
   },
   faqs: [
     { q: 'How much does a portfolio website cost in Nigeria?', a: 'With us, a one-page portfolio starts at ₦250,000, and one of up to 3 pages is ₦400,000. You also pay for a domain and hosting every year.' },
+    { q: 'What if something breaks after launch?', a: 'For 1 year after launch, we fix faults in what we built. Monthly maintenance is separate: it covers updates, backups, security checks and small changes.' },
     { q: 'What should I send you?', a: 'Your best work, a short description of each piece, a clear photo, your contact details and links to websites you like.' },
     { q: 'Can I use my own name as the address?', a: 'Yes, if the name is still available. Register it with your own email and phone number so that it stays yours.' },
     { q: 'Can I add new work later?', a: 'Yes. Tell us how often you expect to update it before we start, so we can plan for it. We also offer monthly maintenance.' },
@@ -775,8 +780,8 @@ const websiteMaintenance: MoneyPageData = {
   },
   faqs: [
     { q: 'How much does website maintenance cost in Nigeria?', a: 'With us, it is ₦50,000 a month for websites that cost less than ₦500,000 to build, from ₦100,000 for those from ₦500,000, and from ₦200,000 for those from ₦800,000, such as portals and stores.' },
-    { q: 'Can you maintain a website you did not build?', a: 'Ask us to check it first. Some websites need repairs before a monthly plan makes sense, and we will tell you that before you pay.' },
-    { q: 'Does maintenance include domain and hosting?', a: 'No. You pay for those every year, and they should stay in your name.' },
+    { q: 'Can you maintain a website you did not build?', a: 'Usually not. We can check it and give you a report. To look after it properly, we need the full source code so we can rebuild it and remove every old login. After that, we can maintain it.' },
+    { q: 'Does maintenance include domain and hosting?', a: 'No. You pay for those every year. We can buy and manage the domain for you, or you can keep it in your own name.' },
     { q: 'Does it include writing new articles?', a: 'No. Maintenance covers updates, backups, security and small changes. If you also want regular content or SEO work, ask us for a separate price.' },
     { q: 'Can you guarantee my website will never be hacked?', a: 'No, and be careful with anyone who does. Updates, backups and good permissions lower the risk and make recovery faster.' },
   ],
