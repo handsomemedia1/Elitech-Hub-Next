@@ -466,10 +466,20 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
   "patch-everything-week-your-digital-life-might-be-more-exposed-mo690dji": {
     seoTitle: "Patch Everything Week: Is Your Digital Life Exposed?",
   },
-  "best-premium-laptops-for-learning-cybersecurity-in-2026": {
-    seoTitle: "Best Premium Laptops for Learning Cybersecurity in 2026",
+  "best-laptop-for-virtualization-cybersecurity": {
+    seoTitle: "Best Laptop for Virtualization: Is 16GB RAM Enough?",
     metaDescription:
-      "Looking for a premium cybersecurity laptop? Here are 4 machines worth the money, from privacy-first ThinkPads to repairable workstations.",
+      "Your laptop feels fast until you open Kali and Windows together. See the RAM, CPU and storage that virtual machines need, and what to check before you pay.",
+  },
+  "how-much-ram-do-i-need-for-cybersecurity": {
+    seoTitle: "How Much RAM for Cybersecurity? 8GB vs 16GB vs 32GB",
+    metaDescription:
+      "A normal lab session can use 10 to 15GB. See what 8GB can still run, when 16GB is enough, and who really needs 32GB before you spend more.",
+  },
+  "best-premium-laptops-for-learning-cybersecurity-in-2026": {
+    seoTitle: "Best Cybersecurity Laptops 2026: 4 Worth the Extra Money",
+    metaDescription:
+      "Got the budget? See which of these 4 laptops suits privacy, repairs or heavy labs, and why most beginners shouldn't buy any of them yet.",
   },
   "best-cybersecurity-laptops-in-nigeria-2026-guide": {
     seoTitle: "Best Cybersecurity Laptops in Nigeria (2026 Guide)",
