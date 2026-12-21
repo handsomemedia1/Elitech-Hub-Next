@@ -4,152 +4,86 @@ import { createServiceClient } from '@/lib/supabase-server';
 import { revalidatePath } from 'next/cache';
 import { getServerUser } from '@/lib/auth';
 
-// Define the type to match what the client expects
-type CollectionRequest = {
+export type AdminReview = {
   id: string;
-  token: string;
-  recipient_name: string;
-  recipient_email: string;
-  relationship_type: string;
-  context: string;
-  status: 'active' | 'submitted' | 'expired' | 'revoked';
+  author_name: string;
+  author_role: string | null;
+  organization: string | null;
+  quote: string;
+  rating: number | null;
+  relationship_context: string | null;
+  external_url: string | null;
+  status: 'pending' | 'approved' | 'rejected' | 'archived';
+  featured: boolean;
   created_at: string;
+  /** Private: only shown in the admin page */
+  full_name: string | null;
+  contact: string | null;
 };
 
-export async function fetchAdminTestimonialsData(): Promise<{
-  testimonials: any[];
-  collectionRequests: any[];
-  error?: string;
-}> {
+const STATUSES = ['pending', 'approved', 'rejected', 'archived'];
+
+async function adminClient() {
   const user = await getServerUser();
-  if (!user || user.role !== 'admin') return { testimonials: [], collectionRequests: [], error: 'Unauthorized' };
+  return user?.role === 'admin' ? createServiceClient() : null;
+}
 
-  const supabaseAdmin = createServiceClient();
-  if (!supabaseAdmin) return { testimonials: [], collectionRequests: [], error: 'No DB connection' };
+export async function fetchReviewsAction(): Promise<{ reviews: AdminReview[]; error?: string }> {
+  const db = await adminClient();
+  if (!db) return { reviews: [], error: 'Please sign in again as an admin.' };
 
-  const [{ data: testimonials, error: te }, { data: requests, error: re }] = await Promise.all([
-    supabaseAdmin.from('testimonials').select('*').order('created_at', { ascending: false }),
-    supabaseAdmin.from('testimonial_collection_requests').select('*').order('created_at', { ascending: false }),
+  const [reviews, requests] = await Promise.all([
+    db.from('testimonials').select('*').order('created_at', { ascending: false }),
+    db.from('testimonial_collection_requests').select('token, recipient_name, recipient_email'),
   ]);
+  if (reviews.error) return { reviews: [], error: reviews.error.message };
+  if (requests.error) console.error('[admin reviews] contacts:', requests.error.message);
 
-  if (te) console.error('testimonials fetch error:', te);
-  if (re) console.error('requests fetch error:', re);
-
+  const byToken = new Map((requests.data || []).map((r) => [r.token, r]));
   return {
-    testimonials: (testimonials || []).map(t => ({
-      ...t,
-      status: t.status || (t.is_published ? 'approved' : 'pending'),
-    })),
-    collectionRequests: requests || [],
+    reviews: (reviews.data || []).map((t) => {
+      const request = byToken.get(t.collection_token);
+      return {
+        id: t.id,
+        author_name: t.author_name,
+        author_role: t.author_role,
+        organization: t.organization,
+        quote: t.quote,
+        rating: t.rating,
+        relationship_context: t.relationship_context,
+        external_url: t.external_url,
+        status: t.status || (t.is_published ? 'approved' : 'pending'),
+        featured: Boolean(t.featured),
+        created_at: t.created_at,
+        full_name: request?.recipient_name || null,
+        contact: request?.recipient_email || t.email || null,
+      };
+    }),
   };
 }
 
+export async function updateReviewAction(
+  id: string,
+  change: { status?: string; featured?: boolean },
+): Promise<{ success: boolean; error?: string }> {
+  const db = await adminClient();
+  if (!db) return { success: false, error: 'Please sign in again as an admin.' };
 
-export async function createCollectionRequestAction(
-  name: string, 
-  email: string, 
-  relationship: string, 
-  context: string
-): Promise<{ success: boolean; data?: CollectionRequest; error?: string }> {
-  try {
-    const user = await getServerUser();
-    if (!user || user.role !== 'admin') {
-      return { success: false, error: 'Unauthorized' };
-    }
-
-    const supabaseAdmin = createServiceClient();
-    if (!supabaseAdmin) {
-      return { success: false, error: 'Database connection failed' };
-    }
-
-    // Insert using admin privileges (bypasses RLS)
-    const { data, error } = await supabaseAdmin
-      .from('testimonial_collection_requests')
-      .insert([{
-        recipient_name: name,
-        recipient_email: email,
-        relationship_type: relationship,
-        context: context,
-        status: 'active'
-      }])
-      .select()
-      .single();
-
-    if (error) {
-      console.error('Supabase Insert Error:', error);
-      return { success: false, error: error.message };
-    }
-
-    revalidatePath('/admin/testimonials');
-    return { success: true, data };
-  } catch (err: any) {
-    console.error('Action Error:', err);
-    return { success: false, error: err.message || 'Internal Server Error' };
+  const update: Record<string, unknown> = {};
+  if (change.status !== undefined) {
+    if (!STATUSES.includes(change.status)) return { success: false, error: 'Unknown status.' };
+    const now = new Date().toISOString();
+    update.status = change.status;
+    update.is_published = change.status === 'approved';
+    update.approved_at = change.status === 'approved' ? now : null;
+    update.rejected_at = change.status === 'rejected' ? now : null;
   }
-}
+  if (change.featured !== undefined) update.featured = Boolean(change.featured);
 
-export async function revokeCollectionRequestAction(id: string) {
-  try {
-    const user = await getServerUser();
-    if (!user || user.role !== 'admin') return { success: false, error: 'Unauthorized' };
+  const { error } = await db.from('testimonials').update(update).eq('id', id);
+  if (error) return { success: false, error: error.message };
 
-    const supabaseAdmin = createServiceClient();
-    if (!supabaseAdmin) return { success: false, error: 'Database connection failed' };
-
-    const { error } = await supabaseAdmin
-      .from('testimonial_collection_requests')
-      .update({ status: 'revoked' })
-      .eq('id', id);
-
-    if (error) return { success: false, error: error.message };
-    
-    revalidatePath('/admin/testimonials');
-    return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message };
-  }
-}
-
-export async function updateTestimonialStatusAction(id: string, newStatus: string) {
-  try {
-    const user = await getServerUser();
-    if (!user || user.role !== 'admin') return { success: false, error: 'Unauthorized' };
-
-    const supabaseAdmin = createServiceClient();
-    if (!supabaseAdmin) return { success: false, error: 'Database connection failed' };
-
-    const { error } = await supabaseAdmin
-      .from('testimonials')
-      .update({ status: newStatus })
-      .eq('id', id);
-
-    if (error) return { success: false, error: error.message };
-    
-    revalidatePath('/admin/testimonials');
-    return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message };
-  }
-}
-
-export async function toggleTestimonialFeaturedAction(id: string, currentValue: boolean) {
-  try {
-    const user = await getServerUser();
-    if (!user || user.role !== 'admin') return { success: false, error: 'Unauthorized' };
-
-    const supabaseAdmin = createServiceClient();
-    if (!supabaseAdmin) return { success: false, error: 'Database connection failed' };
-
-    const { error } = await supabaseAdmin
-      .from('testimonials')
-      .update({ featured: !currentValue })
-      .eq('id', id);
-
-    if (error) return { success: false, error: error.message };
-    
-    revalidatePath('/admin/testimonials');
-    return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message };
-  }
+  // Reviews appear on the reviews page, the homepage and many service pages.
+  revalidatePath('/', 'layout');
+  return { success: true };
 }

@@ -4,7 +4,7 @@ import ApplyForm from './ApplyForm';
 import styles from './apply.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
-import { AI_SECURITY_SEATS, getNextCohort } from '@/lib/cohort';
+import { getNextCohort } from '@/lib/cohort';
 import { 
   Rocket, 
   Users, 
@@ -147,7 +147,7 @@ export default async function ApplyPage() {
               </div>
               <h3 className={styles.cardTitle}>Small Classes</h3>
               <p className={styles.cardText}>
-                {cohort?.seats ? `The next 6-week class has ${cohort.seats} seats, and the 8-week class has ${AI_SECURITY_SEATS}. ` : ''}We keep class sizes small so every student gets personal attention.
+                {cohort?.seats && cohort.aiSecuritySeats ? `The next 6-week class has ${cohort.seats} seats, and the 8-week class has ${cohort.aiSecuritySeats}. ` : ''}We keep class sizes small so every student gets personal attention.
               </p>
             </div>
           </AnimateOnScroll>

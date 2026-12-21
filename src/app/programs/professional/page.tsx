@@ -6,6 +6,11 @@ import layoutStyles from '@/components/PageLayout.module.css';
 import styles from './professional.module.css';
 import { Crown, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Award, Shield, Code, Target, Briefcase, Users, UserPlus, Network, FileSearch, Star, Clock, Calendar, BookOpen, Repeat } from '@/components/icons';
 
+import { getProfessionalStart } from '@/lib/cohort';
+import { COURSE_REVIEWS } from '@/lib/reviews';
+import NextClassPill from '@/components/NextClassPill';
+import ReviewStrip from '@/components/ReviewStrip';
+
 export const metadata = {
   title: '16-Week Professional Cybersecurity Program',
   description: 'A 16-week cybersecurity programme: 12 weeks of live training, then 4 weeks of internship experience, with Security+ and CEH preparation and mentorship.',
@@ -37,7 +42,11 @@ export const metadata = {
   },
 };
 
-export default function ProfessionalProgramPage() {
+export const revalidate = 3600;
+
+export default async function ProfessionalProgramPage() {
+  const start = await getProfessionalStart();
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -204,6 +213,7 @@ export default function ProfessionalProgramPage() {
               </div>
             </div>
 
+            {start && <NextClassPill text={`Next class starts ${start.label}. Apply now`} href="/apply?program=prof16" />}
             <div className={styles.heroCta}>
               <Link href="/apply?program=prof16" className="premium-button">
                 Apply Now <ArrowRight size={18} />
@@ -477,6 +487,8 @@ export default function ProfessionalProgramPage() {
             </div>
           </AnimateOnScroll>
         </section>
+
+        <ReviewStrip services={COURSE_REVIEWS} title="What our students say" />
 
         {/* Bottom CTA */}
         <section className={styles.bottomCta}>

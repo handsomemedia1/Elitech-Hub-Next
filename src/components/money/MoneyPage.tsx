@@ -7,6 +7,8 @@ import { ArrowRight, Calendar, CheckCircle2 } from '@/components/icons';
 import type { MoneyPageData, MoneySection } from '@/data/moneyPages';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { getNextCohort } from '@/lib/cohort';
+import { COURSE_REVIEWS } from '@/lib/reviews';
+import ReviewStrip from '@/components/ReviewStrip';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import styles from './money.module.css';
 
@@ -257,6 +259,11 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
           </div>
         </section>
       ))}
+
+      <ReviewStrip
+        services={s.type === 'Course' || page.showStartDate ? COURSE_REVIEWS : ['website']}
+        title={s.type === 'Course' || page.showStartDate ? 'What our students say' : 'What our website clients say'}
+      />
 
       <section className={styles.section}>
         <div className={styles.container}>

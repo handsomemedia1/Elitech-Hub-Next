@@ -8,7 +8,7 @@ import path from 'path';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import { createServiceClient } from '@/lib/supabase-server';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
-import { AI_SECURITY_SEATS, getNextCohort } from '@/lib/cohort';
+import { getNextCohort, getProfessionalStart } from '@/lib/cohort';
 
 export const SITE_URL = 'https://www.elitechub.com';
 
@@ -30,10 +30,11 @@ export async function getSiteFacts(): Promise<string> {
 
 /** The next class date, which is set in the admin settings rather than in /llms.txt. */
 export async function getNextClassLine(): Promise<string> {
-  const cohort = await getNextCohort();
+  const [cohort, professional] = await Promise.all([getNextCohort(), getProfessionalStart()]);
+  const sixteen = professional ? ` The next 16-week programme starts on ${professional.longLabel}.` : '';
   return cohort
-    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Engineering class starts on the same day with ${AI_SECURITY_SEATS} seats.`
-    : 'The next class date is not set yet. Ask on WhatsApp: +234 708 196 8062.';
+    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Engineering class starts on the same day${cohort.aiSecuritySeats ? ` with ${cohort.aiSecuritySeats} seats` : ''}.${sixteen}`
+    : `The next 6-week and 8-week class date is not set yet. Ask on WhatsApp: +234 708 196 8062.${sixteen}`;
 }
 
 export type KnowledgePost = {

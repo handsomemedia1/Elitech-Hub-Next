@@ -9,7 +9,8 @@ import { WhatsappLogo } from '@/components/icons';
 import layoutStyles from '@/components/PageLayout.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
-import { AI_SECURITY_SEATS, getNextCohort } from '@/lib/cohort';
+import { getNextCohort, getProfessionalStart } from '@/lib/cohort';
+import NextClassPill from '@/components/NextClassPill';
 import { 
   GraduationCap, ShieldCheck, Briefcase, Zap, Crown, Building2, 
   ArrowRight, ShieldAlert, CheckCircle2, ChevronDown, Terminal,
@@ -93,7 +94,7 @@ export const metadata = {
 export const revalidate = 3600;
 
 export default async function ProgramsPage() {
-  const cohort = await getNextCohort();
+  const [cohort, professional] = await Promise.all([getNextCohort(), getProfessionalStart()]);
   const jsonLd = [
     // ——— COURSE 1: AI 6-Week with pricing ———
     {
@@ -273,6 +274,7 @@ export default async function ProgramsPage() {
           <p className={layoutStyles.pageHeroSub}>
             Three programs. One goal: build skills you can prove.
           </p>
+          {cohort && <div style={{ marginTop: '1.5rem' }}><NextClassPill text={`6 and 8-week classes start ${cohort.label}. Apply now`} /></div>}
           <div style={{ display: 'flex', justifyContent: 'center', margin: '1.5rem 0 0.5rem' }}>
             <WhatsAppLink message={ADMISSIONS_MESSAGE} source="programs_hero" className="premium-button-outline">
               <WhatsappLogo size={18} aria-hidden="true" /> Not sure which program? Chat with admissions
@@ -412,7 +414,7 @@ export default async function ProgramsPage() {
                 <div className={styles.pricingPrice}>
                   <PriceDisplay courseId="ai_security" fallback="₦200,000" />
                 </div>
-                <span className={styles.pricingPeriod}>one-time payment (8 weeks){cohort && <><br />Starts {cohort.label} · {AI_SECURITY_SEATS} seats</>}</span>
+                <span className={styles.pricingPeriod}>one-time payment (8 weeks){cohort && <><br />Starts {cohort.label}{cohort.aiSecuritySeats ? ` · ${cohort.aiSecuritySeats} seats` : ''}</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> 6 weeks intensive training</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Reverse engineering with Ghidra</li>
@@ -437,7 +439,7 @@ export default async function ProgramsPage() {
                 <div className={styles.pricingPrice}>
                   <PriceDisplay courseId="professional" fallback="₦350,000" />
                 </div>
-                <span className={styles.pricingPeriod}>flexible payments available</span>
+                <span className={styles.pricingPeriod}>flexible payments available{professional && <><br />Starts {professional.label}</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#ef4444" /> 12 weeks of training, 3× per week</li>
                   <li><Award size={18} color="#ef4444" /> <strong>4 weeks unpaid internship experience</strong></li>

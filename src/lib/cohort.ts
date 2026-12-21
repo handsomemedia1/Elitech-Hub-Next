@@ -1,79 +1,87 @@
 import { getSupabaseServerClient } from '@/lib/supabase';
 
 /**
- * The next start date, shared by the 6-week and 8-week classes. The seats in
- * Admin > Settings are for the 6-week class; AI_SECURITY_SEATS is for the 8-week one.
+ * Class start dates and seats, set in Admin > Settings > Class Dates.
  *
- * Change it in Admin > Settings. DEFAULT_COHORT is only used while the admin
- * setting is empty, unreadable or already in the past. Once a date has passed,
- * pages stop showing it, so the site never advertises a class that has started.
+ * The 6-week and 8-week classes start on the same day. The 16-week programme
+ * has its own optional date. Once a date has passed, pages stop showing it, so
+ * the site never advertises a class that has already started.
  */
-const DEFAULT_COHORT = { date: 'January 30', year: '2027', seats: '10' };
+export const CLASS_DATES_KEY = 'elitechub_cohort';
 
-/** Seats in each 8-week AI Security class. */
-export const AI_SECURITY_SEATS = 15;
+/** Used only until the admin page has been saved once. */
+export const DEFAULT_CLASS_DATES: ClassDates = { date: '2027-01-30', seats: 10, aiSecuritySeats: 15, professionalDate: '' };
 
-export type Cohort = {
+export type ClassDates = {
+  /** YYYY-MM-DD for the 6-week and 8-week classes, or empty when none is planned */
+  date: string;
+  /** Seats in the 6-week class */
+  seats: number;
+  /** Seats in the 8-week class */
+  aiSecuritySeats: number;
+  /** YYYY-MM-DD for the 16-week programme, or empty */
+  professionalDate: string;
+};
+
+export type ClassStart = {
   /** 2027-01-30, for search engines */
   iso: string;
   /** 30 January 2027 */
   label: string;
   /** Saturday 30 January 2027 */
   longLabel: string;
-  seats: number | null;
 };
 
-type CohortSetting = { month?: string; year?: string; seats?: string | number } | null | undefined;
+export type Cohort = ClassStart & { seats: number | null; aiSecuritySeats: number | null };
 
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const isIsoDate = (v: unknown): v is string =>
+  typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
 
-/** Midnight UTC for "January 30", "30th January" or "Jan 30 2027"; null when there is no exact day. */
-function parseStart(text: string, year: string | undefined, today: number): number | null {
-  const month = MONTHS.findIndex((m) => new RegExp(`\\b${m.slice(0, 3)}`, 'i').test(text));
-  const day = Number(text.match(/\b(\d{1,2})(?:st|nd|rd|th)?\b/i)?.[1]);
-  if (month < 0 || !day || day > 31) return null;
+const seatCount = (v: unknown) => Math.min(500, Math.max(0, Math.floor(Number(v)) || 0));
 
-  const thisYear = new Date(today).getUTCFullYear();
-  const explicit = Number(text.match(/\b(20\d{2})\b/)?.[1]);
-  const years = explicit ? [explicit] : [Number(year) || thisYear, thisYear, thisYear + 1];
-  for (const y of years) {
-    const start = Date.UTC(y, month, day);
-    const days = (start - today) / 86400000;
-    if (new Date(start).getUTCMonth() === month && days >= 0 && days <= 180) return start;
-  }
-  return null;
+/** The saved setting, cleaned. Settings saved before the date picker existed have no `date`. */
+export function readClassDates(setting: unknown): ClassDates {
+  const s = (setting ?? {}) as Partial<ClassDates>;
+  if (typeof s.date !== 'string') return DEFAULT_CLASS_DATES;
+  return {
+    date: isIsoDate(s.date) ? s.date : '',
+    seats: seatCount(s.seats),
+    aiSecuritySeats: seatCount(s.aiSecuritySeats),
+    professionalDate: isIsoDate(s.professionalDate) ? s.professionalDate : '',
+  };
 }
 
-/** The upcoming class, or null when no future date is set. */
-export function resolveCohort(setting: CohortSetting, now: Date = new Date()): Cohort | null {
-  // "Today" in Nigeria (UTC+1).
-  const wat = new Date(now.getTime() + 3600000);
-  const today = Date.UTC(wat.getUTCFullYear(), wat.getUTCMonth(), wat.getUTCDate());
-
-  let seatsText = setting?.seats;
-  let start = setting?.month ? parseStart(setting.month, setting.year, today) : null;
-  if (start === null) {
-    start = parseStart(DEFAULT_COHORT.date, DEFAULT_COHORT.year, today);
-    seatsText = DEFAULT_COHORT.seats;
-  }
-  if (start === null) return null;
-
-  const date = new Date(start);
+/** The date in words, or null when it is empty or before today in Nigeria (UTC+1). */
+export function toClassStart(iso: string, now: Date = new Date()): ClassStart | null {
+  const today = new Date(now.getTime() + 3600000).toISOString().slice(0, 10);
+  if (!isIsoDate(iso) || iso < today) return null;
+  const date = new Date(`${iso}T00:00:00Z`);
   const label = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const weekday = date.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
-  const seats = parseInt(String(seatsText ?? ''), 10);
-  return { iso: date.toISOString().slice(0, 10), label, longLabel: `${weekday} ${label}`, seats: seats > 0 ? seats : null };
+  return { iso, label, longLabel: `${weekday} ${label}` };
 }
 
-export async function getNextCohort(): Promise<Cohort | null> {
+async function loadClassDates(): Promise<ClassDates> {
   try {
     const { data } = await getSupabaseServerClient()
       .from('site_settings')
       .select('setting_value')
-      .eq('setting_key', 'elitechub_cohort')
+      .eq('setting_key', CLASS_DATES_KEY)
       .maybeSingle();
-    return resolveCohort(data?.setting_value);
+    return readClassDates(data?.setting_value);
   } catch {
-    return resolveCohort(null);
+    return DEFAULT_CLASS_DATES;
   }
+}
+
+/** The next 6-week and 8-week class, or null when no future date is set. */
+export async function getNextCohort(): Promise<Cohort | null> {
+  const dates = await loadClassDates();
+  const start = toClassStart(dates.date);
+  return start && { ...start, seats: dates.seats || null, aiSecuritySeats: dates.aiSecuritySeats || null };
+}
+
+/** The next 16-week programme, or null when no future date is set. */
+export async function getProfessionalStart(): Promise<ClassStart | null> {
+  return toClassStart((await loadClassDates()).professionalDate);
 }

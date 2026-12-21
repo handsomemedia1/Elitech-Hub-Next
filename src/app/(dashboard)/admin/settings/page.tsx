@@ -4,47 +4,39 @@ import React, { useEffect, useState } from 'react';
 import { Save, Globe, Calendar } from '@/components/icons';
 import styles from './settings.module.css';
 
-import { fetchSiteSettingAction, upsertSiteSettingAction } from './actions';
+import { CLASS_DATES_KEY, DEFAULT_CLASS_DATES, readClassDates, toClassStart, type ClassDates } from '@/lib/cohort';
+import { fetchSiteSettingAction, saveClassDatesAction } from './actions';
 
 export default function AdminSettings() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState('');
   
-  // Cohort state
-  const [cohortMonth, setCohortMonth] = useState('');
-  const [cohortSeats, setCohortSeats] = useState('10');
-
-  const fetchSettings = async () => {
-    setLoading(true);
-    const { data } = await fetchSiteSettingAction('elitechub_cohort');
-
-    if (data && data.setting_value) {
-      setCohortMonth(data.setting_value.month || '');
-      setCohortSeats(data.setting_value.seats || '10');
-    }
-    setLoading(false);
-  };
+  const [dates, setDates] = useState<ClassDates>(DEFAULT_CLASS_DATES);
 
   useEffect(() => {
-    fetchSettings();
+    fetchSiteSettingAction(CLASS_DATES_KEY)
+      .then(({ data }) => setDates(readClassDates(data?.setting_value)))
+      .finally(() => setLoading(false));
   }, []);
+
+  const change = (update: Partial<ClassDates>) => setDates((d) => ({ ...d, ...update }));
 
   const handleSave = async () => {
     setSaving(true);
     setSuccess('');
-    const newValue = { month: cohortMonth, seats: cohortSeats, year: cohortMonth.match(/20\d{2}/)?.[0] || '' };
-    
-    const { success: saved, error } = await upsertSiteSettingAction('elitechub_cohort', newValue);
-
+    const { success: saved, error } = await saveClassDatesAction(dates).catch(() => ({ success: false, error: 'Please try again.' }));
     setSaving(false);
     if (saved) {
-      setSuccess('Settings saved successfully!');
-      setTimeout(() => setSuccess(''), 3000);
+      setSuccess('Saved. The website now shows the new dates.');
+      setTimeout(() => setSuccess(''), 5000);
     } else {
       alert(`Error saving settings: ${error}`);
     }
   };
+
+  const start = toClassStart(dates.date);
+  const professional = toClassStart(dates.professionalDate);
 
   if (loading) return <div className={styles.container}>Loading settings...</div>;
 
@@ -57,26 +49,26 @@ export default function AdminSettings() {
 
       <div className={styles.card}>
         <div className={styles.cardHeader}>
-          <h2><Calendar size={18} /> Cohort Configuration</h2>
+          <h2><Calendar size={18} /> Class Dates</h2>
         </div>
         <div className={styles.cardBody}>
           <div className={styles.formGroup}>
-            <label>Next start date for the 6-week and 8-week classes, with day and year (e.g., January 30 2027). Shown on the homepage, course and apply pages within an hour, and hidden once it passes.</label>
-            <input 
-              type="text" 
-              className={styles.input} 
-              value={cohortMonth}
-              onChange={(e) => setCohortMonth(e.target.value)}
-            />
+            <label htmlFor="class-date">Next start date: 6-week and 8-week classes</label>
+            <input id="class-date" type="date" className={styles.input} value={dates.date} onChange={(e) => change({ date: e.target.value })} />
+            <p className={styles.preview}>{start ? `The website says: ${start.longLabel}` : dates.date ? 'This date has passed, so the website shows no date.' : 'No date set, so the website shows no date.'}</p>
           </div>
           <div className={styles.formGroup}>
-            <label>Seats Available (6-week class)</label>
-            <input 
-              type="text" 
-              className={styles.input} 
-              value={cohortSeats}
-              onChange={(e) => setCohortSeats(e.target.value)}
-            />
+            <label htmlFor="seats-6">Seats in the 6-week class</label>
+            <input id="seats-6" type="number" min={0} max={500} className={styles.input} value={dates.seats} onChange={(e) => change({ seats: Number(e.target.value) })} />
+          </div>
+          <div className={styles.formGroup}>
+            <label htmlFor="seats-8">Seats in the 8-week class</label>
+            <input id="seats-8" type="number" min={0} max={500} className={styles.input} value={dates.aiSecuritySeats} onChange={(e) => change({ aiSecuritySeats: Number(e.target.value) })} />
+          </div>
+          <div className={styles.formGroup}>
+            <label htmlFor="professional-date">Next start date: 16-week programme (leave empty if not decided)</label>
+            <input id="professional-date" type="date" className={styles.input} value={dates.professionalDate} onChange={(e) => change({ professionalDate: e.target.value })} />
+            <p className={styles.preview}>{professional ? `The website says: ${professional.longLabel}` : 'The website shows no date for the 16-week programme.'}</p>
           </div>
         </div>
       </div>

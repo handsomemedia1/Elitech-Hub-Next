@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
+import ReviewStrip from '@/components/ReviewStrip';
 import ConsultationBookingSection from './ConsultationBookingSection';
 import {
   Compare,
@@ -219,6 +220,8 @@ export default function ConsultationPage() {
             />
           </div>
         </section>
+
+        <ReviewStrip services={['security', 'corporate']} title="What our clients say" />
 
         <section className={styles.sectionAlt}>
           <div className={styles.container}>

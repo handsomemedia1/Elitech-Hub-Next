@@ -3,6 +3,7 @@
 import { createServiceClient } from '@/lib/supabase-server';
 import { revalidatePath } from 'next/cache';
 import { getServerUser } from '@/lib/auth';
+import { CLASS_DATES_KEY, readClassDates, type ClassDates } from '@/lib/cohort';
 
 export async function fetchSiteSettingAction(key: string) {
   const user = await getServerUser();
@@ -49,4 +50,15 @@ export async function upsertSiteSettingAction(key: string, value: any) {
 
   revalidatePath('/admin/settings');
   return { success: true };
+}
+
+/** Saves the class dates and refreshes every page that shows them. */
+export async function saveClassDatesAction(input: ClassDates): Promise<{ success: boolean; error?: string }> {
+  const dates = readClassDates(input);
+  if (dates.date !== input.date || dates.professionalDate !== input.professionalDate) {
+    return { success: false, error: 'Please choose a real date.' };
+  }
+  const res = await upsertSiteSettingAction(CLASS_DATES_KEY, dates);
+  if (res.success) revalidatePath('/', 'layout');
+  return res;
 }

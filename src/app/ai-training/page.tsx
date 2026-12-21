@@ -6,6 +6,8 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import Link from 'next/link';
 import PriceDisplay from '@/components/PriceDisplay';
 import { getNextCohort } from '@/lib/cohort';
+import ReviewStrip from '@/components/ReviewStrip';
+import { COURSE_REVIEWS } from '@/lib/reviews';
 import { 
   Zap, Calendar, Clock, Laptop, Flame, ArrowRight,
   Briefcase, Bot, Award, GraduationCap, Code2, Shield,
@@ -299,6 +301,8 @@ export default async function AITrainingPage() {
           </div>
         </section>
       </AnimateOnScroll>
+
+      <ReviewStrip services={COURSE_REVIEWS} title="What our students say" />
 
       {/* Questions people ask before paying */}
       <AnimateOnScroll>

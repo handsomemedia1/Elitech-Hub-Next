@@ -1,0 +1,138 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #cbd5e1;
+}
+
+.page h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.share,
+.review {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.share h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.share p {
+  margin: 0 0 1rem;
+}
+
+.page a {
+  color: #93c5fd;
+  overflow-wrap: anywhere;
+}
+
+.buttons,
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tabs {
+  margin: 1.75rem 0 1.25rem;
+}
+
+.buttons button,
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buttons button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.tabs button[aria-pressed='true'] {
+  background: #c3151c;
+  border-color: #c3151c;
+  color: #fff;
+}
+
+.buttons .approve {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
+
+.review header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.review header strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.quote {
+  margin: 1rem 0;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.review dl {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+}
+
+.review dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  padding: 0.2rem 0;
+}
+
+.review dt {
+  color: #94a3b8;
+}
+
+.review dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+.empty {
+  padding: 2rem 0;
+  text-align: center;
+  color: #94a3b8;
+}

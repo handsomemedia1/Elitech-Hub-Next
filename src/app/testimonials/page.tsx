@@ -1,8 +1,10 @@
 import React from 'react';
 import PageLayout from '@/components/PageLayout';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
-import { Star, MessageCircle, Heart, Quote } from '@/components/icons';
+import { MessageCircle, Heart } from '@/components/icons';
 import { getSupabaseServerClient } from '@/lib/supabase';
+import { REVIEW_COLUMNS, type Review } from '@/lib/reviews';
+import { ReviewCard } from '@/components/ReviewStrip';
 import styles from '../about/about.module.css';
 import Link from 'next/link';
 
@@ -29,16 +31,19 @@ export const metadata = {
   }
 };
 
+export const revalidate = 3600;
+
 export default async function TestimonialsPage() {
   const supabase = getSupabaseServerClient();
   
-  const { data: testimonials } = await supabase
+  const { data } = await supabase
     .from('testimonials')
-    .select('*')
+    .select(REVIEW_COLUMNS)
     .eq('status', 'approved')
     .order('featured', { ascending: false })
     .order('created_at', { ascending: false });
 
+  const testimonials = data as Review[] | null;
   const featuredTestimonials = testimonials?.filter(t => t.featured) || [];
   const standardTestimonials = testimonials?.filter(t => !t.featured) || [];
 
@@ -68,33 +73,8 @@ export default async function TestimonialsPage() {
               <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)', fontWeight: 800, color: 'var(--color-text-primary)' }}>Featured Stories</h2>
               <div style={{ width: '60px', height: '4px', background: 'var(--color-primary)', margin: '1.5rem auto' }}></div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '2rem' }}>
-              {featuredTestimonials.map(t => (
-                <div key={t.id} style={{ background: '#111317', border: '1px solid var(--color-border)', borderRadius: '1rem', padding: '2rem', display: 'flex', flexDirection: 'column' }}>
-                  <Quote size={32} style={{ color: 'var(--color-primary)', opacity: 0.5, marginBottom: '1rem' }} />
-                  <p style={{ fontSize: '1.125rem', color: 'var(--color-text-primary)', fontStyle: 'italic', marginBottom: '2rem', flex: 1 }}>"{t.quote}"</p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'var(--color-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                      {t.avatar_url ? (
-                        <img src={t.avatar_url} alt={t.author_name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      ) : (
-                        <span style={{ fontWeight: 'bold', color: 'var(--color-text-muted)' }}>{t.avatar_initials || t.author_name.charAt(0)}</span>
-                      )}
-                    </div>
-                    <div>
-                      <h4 style={{ fontWeight: 'bold', color: 'var(--color-text-primary)' }}>{t.author_name}</h4>
-                      <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)' }}>
-                        {t.author_role} {t.organization ? `at ${t.organization}` : ''}
-                      </p>
-                      <div style={{ display: 'flex', gap: '4px', marginTop: '4px' }}>
-                        {[...Array(t.rating || 5)].map((_, i) => (
-                          <Star key={i} size={14} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
+              {featuredTestimonials.map((t) => <ReviewCard key={t.id} review={t} />)}
             </div>
           </div>
         </section>
@@ -115,37 +95,8 @@ export default async function TestimonialsPage() {
           
           <div style={{ padding: '2rem 0' }}>
             {standardTestimonials.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-                {standardTestimonials.map(t => (
-                  <div key={t.id} style={{ background: '#111317', border: '1px solid var(--color-border)', borderRadius: '12px', padding: '1.5rem' }}>
-                    <div style={{ display: 'flex', gap: '4px', marginBottom: '1rem' }}>
-                      {[...Array(t.rating || 5)].map((_, i) => (
-                        <Star key={i} size={14} style={{ color: '#f59e0b', fill: '#f59e0b' }} />
-                      ))}
-                    </div>
-                    <p style={{ fontSize: '1rem', color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>"{t.quote}"</p>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--color-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                        {t.avatar_url ? (
-                          <img src={t.avatar_url} alt={t.author_name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                        ) : (
-                          <span style={{ fontWeight: 'bold', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>{t.avatar_initials || t.author_name.charAt(0)}</span>
-                        )}
-                      </div>
-                      <div>
-                        <h4 style={{ fontWeight: 'bold', fontSize: '0.9rem', color: 'var(--color-text-primary)' }}>{t.author_name}</h4>
-                        <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
-                          {t.author_role} {t.organization ? `at ${t.organization}` : ''}
-                        </p>
-                      </div>
-                    </div>
-                    {t.source && t.source !== 'manual' && (
-                      <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--color-border)', fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                        Verified via {t.source.charAt(0).toUpperCase() + t.source.slice(1)}
-                      </div>
-                    )}
-                  </div>
-                ))}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
+                {standardTestimonials.map((t) => <ReviewCard key={t.id} review={t} />)}
               </div>
             ) : (
               <p style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>More testimonials coming soon.</p>

@@ -68,7 +68,15 @@
   border-radius: 0.5rem;
   font-size: 0.95rem;
   background: #0f172a;
+  color: #fff;
+  color-scheme: dark;
   transition: all 0.2s;
+}
+
+.preview {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #94a3b8;
 }
 
 .input:focus {

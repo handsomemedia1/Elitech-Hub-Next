@@ -1,4 +1,5 @@
 import PageLayout from '@/components/PageLayout';
+import ReviewStrip from '@/components/ReviewStrip';
 import Link from 'next/link';
 import ReleasedPostLink from '@/components/ReleasedPostLink';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
@@ -495,6 +496,8 @@ export default function WebDevelopmentPage() {
             </div>
           </AnimateOnScroll>
         </section>
+
+        <ReviewStrip services={['website']} title="What our website clients say" />
 
         {/* CTA Section */}
         <section className={styles.ctaSection}>

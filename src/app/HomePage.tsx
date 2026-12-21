@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "./page.module.css";
 import AnimateOnScroll from "@/components/AnimateOnScroll";
-import { getNextCohort, type Cohort } from "@/lib/cohort";
+import type { Cohort } from "@/lib/cohort";
+import NextClassPill from "@/components/NextClassPill";
 import FAQAccordion from "@/components/FAQAccordion";
 import NewsletterForm from "@/components/NewsletterForm";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -23,9 +24,8 @@ import {
 } from '@/components/icons';
 import { Flame as IconFlame, Star as IconStar } from '@/components/icons';
 
-export default function Home() {
+export default function Home({ cohort, reviews }: { cohort: Cohort | null; reviews: React.ReactNode }) {
   const [latestPost, setLatestPost] = React.useState<any>(null);
-  const [cohort, setCohort] = React.useState<Cohort | null>(null);
 
   React.useEffect(() => {
     async function fetchData() {
@@ -42,8 +42,6 @@ export default function Home() {
       if (posts && posts.length > 0) {
         setLatestPost(posts[0]);
       }
-
-      setCohort(await getNextCohort());
     }
     fetchData();
   }, []);
@@ -119,6 +117,7 @@ export default function Home() {
             <p className={styles.heroSubtitle}>
               Live, instructor-led programmes with hands-on labs and internship experience. We also help Nigerian businesses test and secure their systems.
             </p>
+            {cohort && <NextClassPill text={`Next classes start ${cohort.label}. Apply now`} />}
           </AnimateOnScroll>
 
           <AnimateOnScroll direction="up" delay={350}>
@@ -409,6 +408,8 @@ export default function Home() {
           </div>
         </AnimateOnScroll>
       </section>
+
+      {reviews}
 
       {/* ─── VERIFIABLE CERTIFICATION ──────────────────────────── */}
       <section className={styles.section} style={{ background: 'var(--color-bg-base)' }}>

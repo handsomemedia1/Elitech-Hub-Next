@@ -530,3 +530,21 @@ export async function sendBeforeCybersecurityConfirmation({
     return { success: false, error: err };
   }
 }
+
+// ─── REVIEWS ───────────────────────────────────────────────────────────────
+
+/** Tells the admin a review is waiting. The review itself is read in the admin page. */
+export async function sendReviewNotification({ name, service, rating }: { name: string; service: string; rating: number }) {
+  if (!isEmailConfigured()) return;
+  try {
+    const { error } = await resend.emails.send({
+      from: FROM,
+      to: [ADMIN],
+      subject: `New review from ${name.replace(/[\r\n]+/g, ' ')}`,
+      text: `${name} left a ${rating}-star review.\nAbout: ${service}\n\nRead and approve it: https://www.elitechub.com/admin/testimonials`,
+    });
+    if (error) console.error('[Email] Review notification failed:', error.message);
+  } catch (err) {
+    console.error('[Email] Review notification failed:', err);
+  }
+}
