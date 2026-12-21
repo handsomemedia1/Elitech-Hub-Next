@@ -68,7 +68,7 @@ function isProgramMatch(
     );
   }
   if (prod === 'ai_training') {
-    // Exclude AI Security and Reverse Vulnerability applications
+    // Exclude AI Security and Reverse Engineering applications
     const isAiSecurity =
       combined.includes('reverse') ||
       combined.includes('vulnerability') ||

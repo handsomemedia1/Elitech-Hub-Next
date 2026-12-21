@@ -75,8 +75,9 @@ export default function ScrollNavbar() {
       dropdown: [
         { href: "/programs", label: "View All Programs" },
         { href: "/ai-training", label: "AI Cybersecurity (6 Weeks)" },
-        { href: "/programs/ai-security", label: "AI Security and Reverse Vulnerability" },
+        { href: "/programs/ai-security", label: "AI Security and Reverse Engineering" },
         { href: "/programs/professional", label: "16-Week Professional" },
+        { href: "/programs/ethical-hacking", label: "Ethical Hacking" },
         { href: "/programs/corporate-training", label: "Corporate Training" },
       ]
     },
@@ -92,6 +93,11 @@ export default function ScrollNavbar() {
       dropdown: [
         { href: "/services", label: "View All Services" },
         { href: "/services/web-development", label: "Web Development" },
+        { href: "/services/business-website", label: "Business Websites" },
+        { href: "/services/online-store", label: "Online Stores" },
+        { href: "/services/school-website", label: "School Websites" },
+        { href: "/services/portfolio-website", label: "Portfolio Websites" },
+        { href: "/services/website-maintenance", label: "Website Maintenance" },
         { href: "/services/ai-chatbots", label: "AI Chatbots" },
         { href: "/services/penetration-testing", label: "Penetration Testing" },
         { href: "/services/custom-scripts", label: "Custom Scripts" },

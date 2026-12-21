@@ -32,7 +32,7 @@ export async function getSiteFacts(): Promise<string> {
 export async function getNextClassLine(): Promise<string> {
   const cohort = await getNextCohort();
   return cohort
-    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Vulnerability class starts on the same day with ${AI_SECURITY_SEATS} seats.`
+    ? `The next 6-week class starts on ${cohort.longLabel}${cohort.seats ? ` with ${cohort.seats} seats` : ''}. The next 8-week AI Security and Reverse Engineering class starts on the same day with ${AI_SECURITY_SEATS} seats.`
     : 'The next class date is not set yet. Ask on WhatsApp: +234 708 196 8062.';
 }
 
@@ -99,6 +99,14 @@ export const KEY_PAGES: Array<[string, string, string]> = [
   ['/coaching', 'Coaching and mentorship', 'Personalised cybersecurity coaching.'],
   ['/services', 'Services', 'Penetration testing, secure web development, AI chatbots and custom scripts for businesses.'],
   ['/services/penetration-testing', 'Penetration testing', 'Web, network and mobile security assessments in Nigeria.'],
+  ['/programs/ethical-hacking', 'Ethical hacking course', 'How ethical hacking is taught inside the 16-week programme.'],
+  ['/cybersecurity-training/lagos', 'Cybersecurity training in Lagos', 'Live online classes for people in Lagos, with fees and a study plan.'],
+  ['/cybersecurity-training/abuja', 'Cybersecurity training in Abuja', 'Live online classes for people in Abuja, with every cost.'],
+  ['/services/business-website', 'Business website design', 'Prices, examples and when a website builder is enough.'],
+  ['/services/online-store', 'Online store design', 'Custom online stores from ₦1,200,000.'],
+  ['/services/school-website', 'School website and portal', 'School websites from ₦250,000 and portals from ₦800,000.'],
+  ['/services/portfolio-website', 'Portfolio website design', 'Personal portfolio websites from ₦250,000.'],
+  ['/services/website-maintenance', 'Website maintenance', 'Monthly maintenance prices and what they cover.'],
   ['/services/web-development', 'Web development', 'Secure, fast business websites and web applications.'],
   ['/services/ai-chatbots', 'AI chatbots', 'Custom AI chatbots and agentic AI applications.'],
   ['/services/custom-scripts', 'Custom scripts', 'Python, PowerShell and Bash automation for organisations.'],

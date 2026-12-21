@@ -132,12 +132,12 @@ export default async function ProgramsPage() {
         url: 'https://www.elitechub.com/apply?program=ai6week',
       },
     },
-    // ——— COURSE 2: 8-Week AI Security and Reverse Vulnerability ———
+    // ——— COURSE 2: 8-Week AI Security and Reverse Engineering ———
     {
       '@context': 'https://schema.org',
       '@type': 'Course',
       '@id': 'https://www.elitechub.com/programs#aisecurity',
-      name: 'AI Security and Reverse Vulnerability',
+      name: 'AI Security and Reverse Engineering',
       description:
         'An 8-week specialization (6 weeks of training, then 2 weeks of unpaid internship experience) covering AI security, prompt injection, reverse engineering and vulnerability research.',
       url: 'https://www.elitechub.com/programs/ai-security',
@@ -224,7 +224,7 @@ export default async function ProgramsPage() {
           name: 'How much does the Elitech Hub cybersecurity course cost in Nigeria?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'The AI-Powered Cybersecurity Programme is ₦100,000 (6 weeks). The AI Security and Reverse Vulnerability programme is ₦200,000 (8 weeks). The 16-Week Professional Cybersecurity Programme is ₦350,000 with flexible payment plans available.',
+            text: 'The AI-Powered Cybersecurity Programme is ₦100,000 (6 weeks). The AI Security and Reverse Engineering programme is ₦200,000 (8 weeks). The 16-Week Professional Cybersecurity Programme is ₦350,000 with flexible payment plans available.',
           },
         },
         {
@@ -325,11 +325,11 @@ export default async function ProgramsPage() {
             <AnimateOnScroll direction="up" delay={150}>
               <Link href="/programs/ai-security" className={styles.hubCard}>
                 <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' }}><Shield size={28} /></div>
-                <div className={styles.hubCardBadge} style={{ background: '#7c3aed' }}>AI VULNERABILITY</div>
-                <h3>AI Security and Reverse Vulnerability</h3>
+                <div className={styles.hubCardBadge} style={{ background: '#7c3aed' }}>AI SECURITY</div>
+                <h3>AI Security and Reverse Engineering</h3>
                 <p>6 Weeks Training + 2 Weeks Internship · <PriceDisplay courseId="ai_security" fallback="₦200,000" /></p>
                 <ul className={styles.hubCardFeatures}>
-                  <li><CheckCircle2 size={14} color="#8b5cf6" /> Reverse vulnerability research</li>
+                  <li><CheckCircle2 size={14} color="#8b5cf6" /> Reverse engineering with Ghidra</li>
                   <li><CheckCircle2 size={14} color="#8b5cf6" /> LLM &amp; agentic attack defense</li>
                   <li><CheckCircle2 size={14} color="#8b5cf6" /> Binary analysis &amp; security auditing</li>
                 </ul>
@@ -368,6 +368,9 @@ export default async function ProgramsPage() {
               </Link>
             </AnimateOnScroll>
           </div>
+          <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.8, margin: '2rem auto 0', maxWidth: '760px', textAlign: 'center' }}>
+            Want to learn hacking the legal way? See our <Link href="/programs/ethical-hacking" style={{ color: 'white', textDecoration: 'underline' }}>ethical hacking course</Link>. You can also read how training works if you live in <Link href="/cybersecurity-training/lagos" style={{ color: 'white', textDecoration: 'underline' }}>Lagos</Link> or <Link href="/cybersecurity-training/abuja" style={{ color: 'white', textDecoration: 'underline' }}>Abuja</Link>.
+          </p>
         </section>
 
 
@@ -398,12 +401,12 @@ export default async function ProgramsPage() {
               </div>
             </AnimateOnScroll>
 
-            {/* AI Security and Reverse Vulnerability */}
+            {/* AI Security and Reverse Engineering */}
             <AnimateOnScroll direction="up" delay={150}>
               <div id="ai-security" className={styles.pricingCard} style={{ scrollMarginTop: '100px' }}>
                 <div className={styles.pricingIcon} style={{ color: '#8b5cf6' }}><Shield size={32} /></div>
                 <div className={styles.pricingHeader}>
-                  <h3>AI Security and Reverse Vulnerability</h3>
+                  <h3>AI Security and Reverse Engineering</h3>
                   <p className={styles.pricingSubtitle}>Advanced Vulnerability Research</p>
                 </div>
                 <div className={styles.pricingPrice}>
@@ -412,7 +415,7 @@ export default async function ProgramsPage() {
                 <span className={styles.pricingPeriod}>one-time payment (8 weeks){cohort && <><br />Starts {cohort.label} · {AI_SECURITY_SEATS} seats</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> 6 weeks intensive training</li>
-                  <li><CheckCircle2 size={18} color="#8b5cf6" /> Reverse vulnerability research</li>
+                  <li><CheckCircle2 size={18} color="#8b5cf6" /> Reverse engineering with Ghidra</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> LLM &amp; agentic attack defense</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> Binary analysis &amp; security auditing</li>
                   <li><CheckCircle2 size={18} color="#8b5cf6" /> 2 weeks unpaid internship experience</li>
@@ -1017,7 +1020,7 @@ export default async function ProgramsPage() {
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>What's the difference between the 6-week and 16-week programs? <ChevronDown size={20} /></summary>
                 <div className={styles.faqAnswer}>
-                  The 6-week AI-Powered Cybersecurity Programme focuses on rapid foundational skills and autonomous AI security systems. The 8-week AI Security and Reverse Vulnerability Programme specializes in advanced vulnerability research and binary auditing. The 16-week Professional Programme is our complete career transformation journey, featuring 1-on-1 mentorship, comprehensive defense &amp; offensive certification prep, and practical internship experience.
+                  The 6-week AI-Powered Cybersecurity Programme focuses on rapid foundational skills and autonomous AI security systems. The 8-week AI Security and Reverse Engineering Programme specializes in advanced vulnerability research and binary auditing. The 16-week Professional Programme is our complete career transformation journey, featuring 1-on-1 mentorship, comprehensive defense &amp; offensive certification prep, and practical internship experience.
                 </div>
               </details>
             </div>

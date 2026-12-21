@@ -211,6 +211,10 @@ export default function ServicesPage() {
             <HubCard href="/services/ai-chatbots" icon={<IconBot size="1em" aria-hidden="true" />} label="AI Chatbots & Agents" sub="GPT-4, Claude, Gemini apps" color="#a855f7" />
             <HubCard href="/services/penetration-testing" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Penetration Testing" sub="Web, network, mobile, cloud" color="#ef4444" />
             <HubCard href="/services/custom-scripts" icon={<IconLaptop size="1em" aria-hidden="true" />} label="Custom Scripts" sub="Python, PowerShell, Bash" color="#10b981" />
+            <HubCard href="/services/business-website" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Business Websites" sub="From ₦250,000" color="#3b82f6" />
+            <HubCard href="/services/online-store" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Online Stores" sub="From ₦1,200,000" color="#3b82f6" />
+            <HubCard href="/services/school-website" icon={<IconGlobe size="1em" aria-hidden="true" />} label="School Websites" sub="Websites and portals" color="#3b82f6" />
+            <HubCard href="/services/website-maintenance" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Website Maintenance" sub="From ₦50,000 a month" color="#3b82f6" />
           </div>
         </AnimateOnScroll>
       </section>
@@ -349,7 +353,7 @@ export default function ServicesPage() {
                 <h4>For Individuals:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#ef4444" /> AI-Powered Cybersecurity (6 Weeks)</li>
-                  <li><CheckCircle2 size={16} color="#ef4444" /> AI Security and Reverse Vulnerability</li>
+                  <li><CheckCircle2 size={16} color="#ef4444" /> AI Security and Reverse Engineering</li>
                   <li><CheckCircle2 size={16} color="#ef4444" /> 16-Week Professional Programme</li>
                   <li><CheckCircle2 size={16} color="#ef4444" /> Practical Internship Experience</li>
                   <li><CheckCircle2 size={16} color="#ef4444" /> 1-on-1 Mentorship &amp; Career Support</li>

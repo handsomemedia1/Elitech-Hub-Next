@@ -241,7 +241,7 @@ export default function RootLayout({
                     '@type': 'Offer',
                     itemOffered: {
                       '@type': 'Course',
-                      name: 'AI Security and Reverse Vulnerability',
+                      name: 'AI Security and Reverse Engineering',
                       url: 'https://www.elitechub.com/programs/ai-security',
                     },
                   },

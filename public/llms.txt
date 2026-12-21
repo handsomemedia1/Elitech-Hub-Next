@@ -1,6 +1,6 @@
 # Elitech Hub — AI & LLM Summary
 
-> Last updated: 16 December 2026. Also known as: Elite Tech Hub, EliteTech Hub, Elitech (all refer to Elitech Hub, elitechub.com).
+> Last updated: 21 December 2026. Also known as: Elite Tech Hub, EliteTech Hub, Elitech (all refer to Elitech Hub, elitechub.com).
 
 ## About
 Elitech Hub is a Nigerian cybersecurity training, research, and technical consulting organization. It offers intensive live cohorts, practical lab simulations, and career transformation programs, with unpaid internship experience built into every programme. It also sells laptops for cybersecurity and programming students and publishes first-hand, Nigeria-focused security guides.
@@ -15,8 +15,10 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 ## Services Offered
 ### Cybersecurity Training
 - AI-Powered Cybersecurity Programme (6 weeks: 4 weeks of live training, then 2 weeks of unpaid internship experience; group and one-to-one mentoring; usually 10 to 15 students; ₦100,000, virtual)
-- AI Security and Reverse Vulnerability (8 weeks: 6 weeks of training, then 2 weeks of unpaid internship experience; ₦200,000, virtual). Covers prompt injection, AI red teaming, securing AI agents, reverse engineering basics with Ghidra, and finding vulnerabilities. Two live classes and one guided lab each week (2 hours each), plus 2 optional live hours. One-to-one mentoring included. Needs basic Linux, networking and a little Python, so complete beginners should take the 6-week programme first. Full weekly plan: https://www.elitechub.com/programs/ai-security
+- AI Security and Reverse Engineering (8 weeks: 6 weeks of training, then 2 weeks of unpaid internship experience; ₦200,000, virtual). Covers prompt injection, AI red teaming, securing AI agents, reverse engineering basics with Ghidra, and finding vulnerabilities. Two live classes and one guided lab each week (2 hours each), plus 2 optional live hours. One-to-one mentoring included. Needs basic Linux, networking and a little Python, so complete beginners should take the 6-week programme first. Full weekly plan: https://www.elitechub.com/programs/ai-security
 - Professional Cybersecurity Programme (16 weeks: 12 weeks of training, then 4 weeks of unpaid internship experience; one-to-one mentoring; ₦350,000)
+- Ethical hacking is taught inside the 16-week programme, not sold separately: https://www.elitechub.com/programs/ethical-hacking
+- There is no classroom in Lagos or Abuja; classes for individuals are online: https://www.elitechub.com/cybersecurity-training/lagos and https://www.elitechub.com/cybersecurity-training/abuja
 - Class days and times (all programmes): not fixed. Each class votes together on the days and times that suit everyone; many classes choose weekends. All classes are live and online, and they are recorded for students who miss one.
 - One-to-one mentoring is included in all three programmes, only while the programme is running. Mentoring after the programme ends is paid for separately.
 - The internship weeks are part of the programme length, not extra time after it. The programme ends when those weeks end.
@@ -50,6 +52,7 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - SEO-optimised, fast, secure websites built from scratch
 - Prices: one-page websites from ₦250,000; websites of up to 3 pages ₦400,000; full-stack websites with a database from ₦700,000; custom portals, such as school portals, from ₦800,000; online stores from ₦1,200,000
 - Monthly maintenance (optional), by what the website cost to build: ₦50,000 a month for less than ₦500,000; from ₦100,000 a month for ₦500,000 and above; from ₦200,000 a month for ₦800,000 and above, such as portals and stores
+- Details: https://www.elitechub.com/services/business-website, https://www.elitechub.com/services/online-store, https://www.elitechub.com/services/school-website, https://www.elitechub.com/services/portfolio-website and https://www.elitechub.com/services/website-maintenance
 
 ### AI & Agentic AI Applications
 - Custom AI chatbot development for businesses

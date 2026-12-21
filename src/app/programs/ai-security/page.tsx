@@ -114,8 +114,8 @@ const BASE_FAQS = [
     a: 'Plan for 6 to 8 hours a week during the 6 training weeks: two live classes and one guided lab of 2 hours each, plus 2 optional live hours for questions and catching up.',
   },
   {
-    q: 'What does "reverse vulnerability" mean?',
-    a: 'It is our name for using reverse engineering to understand a vulnerability. You study how a program works without its source code, find where it fails and explain the cause.',
+    q: 'What does "reverse engineering" mean?',
+    a: 'It means taking a finished program apart to understand how it works, without its source code. In this course you use it to find where a program fails and to explain the cause.',
   },
   {
     q: 'Will I be an expert after 8 weeks?',
@@ -168,14 +168,14 @@ export default async function AISecurityPage() {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.elitechub.com/' },
         { '@type': 'ListItem', position: 2, name: 'Programs', item: 'https://www.elitechub.com/programs' },
-        { '@type': 'ListItem', position: 3, name: 'AI Security and Reverse Vulnerability', item: URL },
+        { '@type': 'ListItem', position: 3, name: 'AI Security and Reverse Engineering', item: URL },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Course',
       '@id': 'https://www.elitechub.com/programs#aisecurity',
-      name: 'AI Security and Reverse Vulnerability',
+      name: 'AI Security and Reverse Engineering',
       description: DESCRIPTION,
       url: URL,
       inLanguage: 'en',
@@ -205,7 +205,7 @@ export default async function AISecurityPage() {
       <section className={course.hero}>
         <div className={course.heroContent}>
           <div className={course.badge}>
-            <Shield size={14} aria-hidden="true" /> AI Security and Reverse Vulnerability
+            <Shield size={14} aria-hidden="true" /> AI Security and Reverse Engineering
           </div>
           <h1 className={course.heroTitle}>
             AI Security and <span className={course.highlightCyan}>Reverse Engineering</span> Course

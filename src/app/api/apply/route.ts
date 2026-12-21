@@ -15,11 +15,13 @@ import { addSubscriber } from '@/lib/newsletter/core';
 const PROGRAMS_FALLBACK: Record<string, { name: string; courseId: string; defaultPrice: number }> = {
   // Active programmes
   'ai_training':          { name: 'AI-Powered Cybersecurity Programme', courseId: 'ai_training', defaultPrice: 100000 },
-  'ai_security':          { name: 'AI Security and Reverse Vulnerability', courseId: 'ai_security', defaultPrice: 200000 },
+  'ai_security':          { name: 'AI Security and Reverse Engineering', courseId: 'ai_security', defaultPrice: 200000 },
   'professional':         { name: '16-Week Professional Cybersecurity Programme', courseId: 'professional', defaultPrice: 350000 },
   // Human-readable form option values
   'AI-Powered Cybersecurity': { name: 'AI-Powered Cybersecurity Programme', courseId: 'ai_training', defaultPrice: 100000 },
-  'AI Security and Reverse Vulnerability': { name: 'AI Security and Reverse Vulnerability', courseId: 'ai_security', defaultPrice: 200000 },
+  'AI Security and Reverse Engineering': { name: 'AI Security and Reverse Engineering', courseId: 'ai_security', defaultPrice: 200000 },
+  // The course's old name, still sent by pages opened before the rename
+  'AI Security and Reverse Vulnerability': { name: 'AI Security and Reverse Engineering', courseId: 'ai_security', defaultPrice: 200000 },
   '16-Week Professional': { name: '16-Week Professional Cybersecurity Programme', courseId: 'professional', defaultPrice: 350000 },
   // Legacy: retained for historical application records only (bootcamp was retired Oct 2026)
   'bootcamp':             { name: '6-Week Cybersecurity Bootcamp', courseId: 'bootcamp', defaultPrice: 100000 },

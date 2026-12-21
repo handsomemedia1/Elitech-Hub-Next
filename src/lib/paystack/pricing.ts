@@ -77,7 +77,7 @@ export const CANONICAL_PRODUCTS: Record<string, ProductDefinition> = Object.free
   'ai_security': {
     id: 'ai_security',
     type: 'programme',
-    label: 'AI Security and Reverse Vulnerability',
+    label: 'AI Security and Reverse Engineering',
     ngnBaseAmount: 200000, // 8 weeks, ₦200,000
     status: 'active',
   },

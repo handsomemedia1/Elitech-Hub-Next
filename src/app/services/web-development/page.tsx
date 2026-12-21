@@ -5,6 +5,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import layoutStyles from '@/components/PageLayout.module.css';
 import styles from './web-development.module.css';
 import { Globe, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Code, Zap, Shield, Star, Layout, Smartphone, Search, TrendingUp, Lock } from '@/components/icons';
+import { HubCard } from '@/components/HubCard';
 import { PricingTiers, PricingTierProps } from '@/components/PricingTiers';
 
 export const metadata = {
@@ -224,6 +225,18 @@ export default function WebDevelopmentPage() {
               </div>
             </div>
           </AnimateOnScroll>
+        </section>
+
+        {/* One page for each kind of website */}
+        <section className={layoutStyles.section}>
+          <h2 className={styles.sectionTitle}>What Do You Need?</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '1rem', maxWidth: '1100px', margin: '2rem auto 0', padding: '0 1.25rem' }}>
+            <HubCard href="/services/business-website" icon={<Globe size="1em" aria-hidden="true" />} label="Business Website" sub="From ₦250,000" color="#3b82f6" />
+            <HubCard href="/services/online-store" icon={<TrendingUp size="1em" aria-hidden="true" />} label="Online Store" sub="From ₦1,200,000" color="#10b981" />
+            <HubCard href="/services/school-website" icon={<Layout size="1em" aria-hidden="true" />} label="School Website" sub="Portals from ₦800,000" color="#a855f7" />
+            <HubCard href="/services/portfolio-website" icon={<Star size="1em" aria-hidden="true" />} label="Portfolio Website" sub="From ₦250,000" color="#f59e0b" />
+            <HubCard href="/services/website-maintenance" icon={<Shield size="1em" aria-hidden="true" />} label="Website Maintenance" sub="From ₦50,000 a month" color="#ef4444" />
+          </div>
         </section>
 
         {/* Pricing Section */}

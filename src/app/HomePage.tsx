@@ -186,13 +186,13 @@ export default function Home() {
             </div>
           </AnimateOnScroll>
 
-          {/* AI Security and Reverse Vulnerability */}
+          {/* AI Security and Reverse Engineering */}
           <AnimateOnScroll direction="up" delay={200} className={styles.bentoSecurity}>
             <div className="glass-panel" style={{ padding: '2.5rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
               <div className={styles.bentoIconBox}>
                 <ShieldAlert size={30} />
               </div>
-              <h3 className={styles.bentoTitle} style={{ fontSize: '1.35rem' }}>AI Security and Reverse Vulnerability</h3>
+              <h3 className={styles.bentoTitle} style={{ fontSize: '1.35rem' }}>AI Security and Reverse Engineering</h3>
               <p className={styles.bentoPrice}><PriceDisplay courseId="ai_security" fallback="₦200,000" /></p>
               <ul className={styles.bentoFeatures}>
                 <li><CheckCircle2 size={16} className="text-accent" /> 6 weeks training, 2 weeks internship</li>

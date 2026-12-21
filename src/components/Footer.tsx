@@ -67,8 +67,11 @@ export default function Footer() {
           <ul className={styles.footerLinks}>
             <li><Link href="/before-cybersecurity"><IconCompass size="1em" aria-hidden="true" /><span>Before Cybersecurity</span></Link></li>
             <li><Link href="/ai-training"><IconBot size="1em" aria-hidden="true" /><span>AI Cybersecurity (6 Weeks)</span></Link></li>
-            <li><Link href="/programs/ai-security"><IconShield size="1em" aria-hidden="true" /><span>AI Security and Reverse Vulnerability</span></Link></li>
+            <li><Link href="/programs/ai-security"><IconShield size="1em" aria-hidden="true" /><span>AI Security and Reverse Engineering</span></Link></li>
             <li><Link href="/programs/professional"><IconShieldCheck size="1em" aria-hidden="true" /><span>16‑Week Professional</span></Link></li>
+            <li><Link href="/programs/ethical-hacking"><IconBug size="1em" aria-hidden="true" /><span>Ethical Hacking</span></Link></li>
+            <li><Link href="/cybersecurity-training/lagos"><IconCompass size="1em" aria-hidden="true" /><span>Training in Lagos</span></Link></li>
+            <li><Link href="/cybersecurity-training/abuja"><IconCompass size="1em" aria-hidden="true" /><span>Training in Abuja</span></Link></li>
             <li><Link href="/programs/corporate-training"><IconBuilding2 size="1em" aria-hidden="true" /><span>Corporate Training</span></Link></li>
             <li><Link href="/apply"><IconRocket size="1em" aria-hidden="true" /><span>Apply Now</span></Link></li>
           </ul>
@@ -84,6 +87,8 @@ export default function Footer() {
             <li><Link href="/services/penetration-testing"><IconBug size="1em" aria-hidden="true" /><span>Penetration Testing</span></Link></li>
             <li><Link href="/services/ai-chatbots"><IconBrain size="1em" aria-hidden="true" /><span>AI Chatbots</span></Link></li>
             <li><Link href="/services/web-development"><IconLaptop size="1em" aria-hidden="true" /><span>Web Development</span></Link></li>
+            <li><Link href="/services/business-website"><IconBuilding2 size="1em" aria-hidden="true" /><span>Business Websites</span></Link></li>
+            <li><Link href="/services/website-maintenance"><IconSettings size="1em" aria-hidden="true" /><span>Website Maintenance</span></Link></li>
           </ul>
         </div>
 

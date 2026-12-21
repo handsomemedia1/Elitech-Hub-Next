@@ -23,7 +23,7 @@ const PRODUCT_LABELS: Record<string, string> = {
   'bootcamp': '6-Week Cybersecurity Bootcamp',
   'professional': '16-Week Professional Cybersecurity Programme',
   'ai_training': 'AI-Powered Cybersecurity Programme',
-  'ai_security': 'AI Security and Reverse Vulnerability',
+  'ai_security': 'AI Security and Reverse Engineering',
   'consultation-15': 'Cybersecurity Consultation – 15 Minutes',
   'consultation-30': 'Cybersecurity Consultation – 30 Minutes',
   'consultation-60': 'Cybersecurity Consultation – 60 Minutes',

@@ -3,6 +3,7 @@ import { getSupabaseServerClient } from '@/lib/supabase';
 import { createServiceClient } from '@/lib/supabase-server';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { ADVISORS } from '@/data/advisors';
+import { MONEY_PAGE_PATHS } from '@/data/moneyPages';
 
 // Safely format and validate ISO modification timestamps from genuine database records.
 // According to Google Search Central sitemap guidelines, <lastmod> should be omitted
@@ -46,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Notice: lastModified is omitted for static routes because Next.js omits <lastmod>
   // when undefined, preventing misleading static date claims per Google Search Central.
   const staticRoutes: MetadataRoute.Sitemap = [
+    ...MONEY_PAGE_PATHS.map((path) => ({ url: `${baseUrl}${path}`, changeFrequency: 'weekly' as const, priority: 0.9 })),
     {
       url: baseUrl,
       changeFrequency: 'weekly',

@@ -92,7 +92,7 @@ export default function ProgramsApplyForm({ whatsappMessage }: { whatsappMessage
           <select id="pa-program" name="program" required defaultValue="">
             <option value="" disabled>Choose a program...</option>
             <option value="AI-Powered Cybersecurity">Learn AI Powered Cybersecurity in 6 Weeks</option>
-            <option value="AI Security and Reverse Vulnerability">AI Security and Reverse Vulnerability</option>
+            <option value="AI Security and Reverse Engineering">AI Security and Reverse Engineering</option>
             <option value="16-Week Professional">16-Week Professional Programme</option>
             <option value="Corporate Training">Corporate Training</option>
             <option value="Not Sure Yet">Not sure yet</option>

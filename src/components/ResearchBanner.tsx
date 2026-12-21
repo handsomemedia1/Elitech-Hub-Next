@@ -8,6 +8,8 @@ import styles from './ResearchBanner.module.css';
 
 type BannerState = 'hidden' | 'expanded' | 'minimized';
 
+const SALES_PAGES = /^\/(cybersecurity-training\/|programs\/ethical-hacking|services\/(business-website|online-store|school-website|portfolio-website|website-maintenance))/;
+
 export default function ResearchBanner() {
   const pathname = usePathname();
   const [bannerState, setBannerState] = useState<BannerState>('hidden');
@@ -28,7 +30,9 @@ export default function ResearchBanner() {
       pathname.startsWith('/researcher') ||
       pathname === '/login' ||
       pathname === '/register' ||
-      pathname.startsWith('/apply');
+      pathname.startsWith('/apply') ||
+      // Sales pages: a researcher notice would cover the prices.
+      SALES_PAGES.test(pathname);
 
     if (isSuppressedRoute) {
       setBannerState('hidden');

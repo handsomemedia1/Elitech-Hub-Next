@@ -47,7 +47,7 @@ export default function ApplyForm() {
     if (queryCourse) {
       const lower = queryCourse.toLowerCase();
       if (lower.includes('ai-security') || lower.includes('ai_security') || lower.includes('reverse')) {
-        initialProgram = 'AI Security and Reverse Vulnerability';
+        initialProgram = 'AI Security and Reverse Engineering';
       } else if (lower.includes('ai') || lower === 'ai6' || lower.includes('bootcamp')) {
         initialProgram = 'AI-Powered Cybersecurity';
       } else if (lower.includes('prof') || lower === 'prof16') {
@@ -123,7 +123,7 @@ export default function ApplyForm() {
 
   if (isSubmitted) {
     const isAiTraining = formData.program.includes('AI-Powered Cybersecurity') || formData.program === 'ai_training';
-    const isAiSecurity = formData.program.includes('AI Security') || formData.program.includes('Reverse Vulnerability') || formData.program === 'ai_security';
+    const isAiSecurity = formData.program.includes('AI Security') || formData.program.includes('Reverse Engineering') || formData.program === 'ai_security';
     const isProfessional = formData.program.includes('Professional') || formData.program === 'professional';
     const checkoutProductId = isAiTraining ? 'ai_training' : isAiSecurity ? 'ai_security' : isProfessional ? 'professional' : null;
 
@@ -201,7 +201,7 @@ export default function ApplyForm() {
                     isAiTraining
                       ? 'AI Cybersecurity'
                       : isAiSecurity
-                      ? 'AI Security and Reverse Vulnerability'
+                      ? 'AI Security and Reverse Engineering'
                       : 'Professional'
                   } Tuition`}
                 />
@@ -321,7 +321,7 @@ export default function ApplyForm() {
                   <select id="program" name="program" value={formData.program} onChange={handleInputChange} required>
                     <option value="">Select a Program</option>
                     <option value="AI-Powered Cybersecurity">AI-Powered Cybersecurity Programme (6 Weeks)</option>
-                    <option value="AI Security and Reverse Vulnerability">AI Security and Reverse Vulnerability</option>
+                    <option value="AI Security and Reverse Engineering">AI Security and Reverse Engineering</option>
                     <option value="16-Week Professional">16-Week Professional Cybersecurity Programme</option>
                     <option value="Not Sure Yet">Not Sure Yet</option>
                   </select>
