@@ -67,12 +67,12 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
   "laptop-seller-tricks-in-nigeria": {
     seoTitle: "8 Laptop Seller Tricks in Nigeria (and How to Spot Them)",
     metaDescription:
-      'Fake batteries, swapped RAM, HDDs sold as SSDs, "OLED" screens that aren\'t: 8 real laptop seller tricks in Nigeria and the 2-minute checks that expose them.',
+      "Fake batteries, swapped RAM, HDDs sold as SSDs: 8 real laptop seller tricks in Nigeria and the 2-minute checks that expose each one.",
   },
   "fake-laptop-batteries-in-nigeria": {
     seoTitle: "Fake Laptop Batteries in Nigeria: Is Replacing Worth It?",
     metaDescription:
-      "A replacement battery that looked genuine had old cells inside. How fake laptop batteries work in Nigeria, how to check one, and when replacing is worth it.",
+      "A replacement battery that looked genuine had old cells inside. How fake laptop batteries work in Nigeria, how to check one, and when to replace.",
   },
   "can-you-use-a-laptop-without-a-battery": {
     seoTitle: "Can You Use a Laptop Without a Battery? Yes, But Read This",
@@ -127,12 +127,12 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
   "cybersecurity-gear-i-actually-use": {
     seoTitle: "Cybersecurity Gear I Actually Use (Beyond the Laptop)",
     metaDescription:
-      "The gear I actually use alongside my laptop: USB 3.0+ flash drives, an external SSD, a USB Wi-Fi adapter and a Raspberry Pi. What each is for, and what to buy.",
+      "The gear I use alongside my laptop: USB 3.0+ flash drives, an external SSD, a USB Wi-Fi adapter and a Raspberry Pi. What each is for and what to buy.",
   },
   "learning-tech-on-a-data-budget-in-nigeria": {
     seoTitle: "Learning Tech on a Data Budget in Nigeria (₦40k → ₦30k)",
     metaDescription:
-      "I used about 120GB a month and spent ₦40,000+ on MTN and Airtel bundles, then moved to unlimited MTN FlyX for ₦30,000. How to cut data costs while learning.",
+      "I used about 120GB a month and spent ₦40,000+ on MTN and Airtel bundles, then moved to unlimited MTN FlyX for ₦30,000. How to cut data costs.",
   },
   "detty-december-scams": {
     seoTitle: "Detty December Scams: 9 to Watch Out For This Season",
@@ -177,30 +177,30 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
   "cybersecurity-salary-in-nigeria": {
     seoTitle: "Cybersecurity Salary in Nigeria (2026): The Real Numbers",
     metaDescription:
-      "Entry-level cybersecurity jobs in Nigeria can pay as little as ₦80k–₦150k a month. Real entry, mid and senior salaries, which sector pays best, and the remote gap.",
+      "Entry-level cybersecurity jobs in Nigeria can pay as little as ₦80k–₦150k a month. Real entry, mid and senior salaries, top sectors and the remote gap.",
   },
   "best-cybersecurity-certifications-for-beginners": {
     seoTitle: "Best Cybersecurity Certifications for Beginners (2026)",
     metaDescription:
-      "Certifications didn't get me my jobs; projects and free learning did. Which beginner cybersecurity certifications are worth paying for, and what to do first.",
+      "Certifications didn't get me my jobs; projects did. Which beginner cybersecurity certifications are worth paying for, and what to do first.",
   },
   "how-to-land-a-remote-cybersecurity-job-from-nigeria": {
     seoTitle: "How to Land a Remote Cybersecurity Job From Nigeria",
     metaDescription:
-      "Remote cybersecurity roles can pay $750–$1,000 a month at entry level, in stable dollars. Where to find them, how to stand out from Nigeria, how to get paid, and scams to avoid.",
+      "Entry-level remote cybersecurity roles can pay $750–$1,000 a month. Where to find them from Nigeria, how to stand out, get paid and avoid job scams.",
   },
   "soc-analyst-roadmap-for-beginners": {
     seoTitle: "SOC Analyst Roadmap for Beginners (2026): Step by Step",
     metaDescription:
-      "A step-by-step SOC analyst roadmap: the networking, Windows and log skills, SIEM tools like Splunk and Wazuh, free labs, certifications and how to land a first SOC role.",
+      "A step-by-step SOC analyst roadmap: networking, Windows and log skills, SIEM tools like Splunk and Wazuh, free labs, certifications and a first role.",
   },
   "entry-level-cybersecurity-interview-questions": {
     seoTitle: "20 Entry-Level Cybersecurity Interview Questions + Answers",
     metaDescription:
-      "20 entry-level cybersecurity interview questions with sample answers, from the CIA triad to \"investigate this alert\", plus the mistakes that quietly cost candidates the job.",
+      "20 entry-level cybersecurity interview questions with sample answers, from the CIA triad to \"investigate this alert\", plus mistakes that cost the job.",
   },
   "tryhackme-vs-hack-the-box-for-beginners": {
-    seoTitle: "TryHackMe vs Hack The Box: Which Should Beginners Start With?",
+    seoTitle: "TryHackMe vs Hack The Box: Which Should Beginners Use First?",
     metaDescription:
       "TryHackMe holds your hand; Hack The Box makes you think. How they differ, free vs paid, which suits SOC or pentesting, and the order I'd use them in.",
   },
