@@ -288,3 +288,46 @@
   box-shadow: var(--shadow-glow);
 }
 
+
+.studentSection {
+  padding: 2rem 0 3rem;
+  scroll-margin-top: 80px;
+}
+
+.studentSection h2 {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.studentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.studentGrid article {
+  padding: 1.5rem;
+  background: #111317;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.studentGrid h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+}
+
+.studentGrid p {
+  margin: 0 0 1rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.studentGrid a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}

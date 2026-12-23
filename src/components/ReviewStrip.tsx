@@ -3,9 +3,9 @@ import { Star } from '@/components/icons';
 import { getReviews, type Review, type ReviewServiceId } from '@/lib/reviews';
 import styles from './ReviewStrip.module.css';
 
-export function ReviewCard({ review: r }: { review: Review }) {
+export function ReviewCard({ review: r, short = false }: { review: Review; short?: boolean }) {
   return (
-    <figure className={styles.card}>
+    <figure className={short ? `${styles.card} ${styles.short}` : styles.card}>
       {r.rating ? (
         <div className={styles.stars} role="img" aria-label={`${r.rating} out of 5 stars`}>
           {[1, 2, 3, 4, 5].map((n) => (
@@ -41,11 +41,11 @@ export default async function ReviewStrip({ services, title }: { services?: read
       <h2>{title}</h2>
       <div className={styles.grid}>
         {reviews.map((r) => (
-          <ReviewCard key={r.id} review={r} />
+          <ReviewCard key={r.id} review={r} short />
         ))}
       </div>
       <p className={styles.more}>
-        <Link href="/testimonials">Read all reviews</Link>
+        <Link href="/testimonials">Read all our reviews in full</Link>
       </p>
     </section>
   );

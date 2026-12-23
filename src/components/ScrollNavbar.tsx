@@ -110,7 +110,7 @@ export default function ScrollNavbar() {
         { href: "/resources", label: "Resources Library" },
         { href: "/laptops", label: "Laptops Catalog" },
         { href: "/about", label: "About Us" },
-        { href: "/portfolio", label: "Portfolio" },
+        { href: "/portfolio", label: "Our Work" },
         { href: "/blog", label: "Blog" },
         { href: "/testimonials", label: "Testimonials" },
         { href: "/research", label: "Research" },

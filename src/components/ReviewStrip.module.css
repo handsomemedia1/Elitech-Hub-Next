@@ -49,6 +49,20 @@
   overflow-wrap: anywhere;
 }
 
+/* On sales pages long reviews are cut; the reviews page shows them in full. */
+.short blockquote {
+  flex: 0 1 auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 10;
+  line-clamp: 10;
+  overflow: hidden;
+}
+
+.short figcaption {
+  margin-top: auto;
+}
+
 .card figcaption {
   display: flex;
   flex-direction: column;

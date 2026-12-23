@@ -3,10 +3,11 @@ import PageLayout from '@/components/PageLayout';
 import styles from './portfolio.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import Link from 'next/link';
+import ReviewStrip from '@/components/ReviewStrip';
 import { ExternalLink, Lock } from '@/components/icons';
 
 export const metadata = {
-  title: 'Portfolio: Websites, AI & Security Projects',
+  title: 'Our Work: Websites, AI & Security Projects',
   description:
     'Custom websites, AI chatbots and cybersecurity projects built by Elitech Hub for businesses in Nigeria and abroad. See the work and the results.',
   keywords: [
@@ -165,6 +166,9 @@ const projects: Project[] = [
 
 
 
+/** Shows approved reviews, so refresh every hour. */
+export const revalidate = 3600;
+
 export default function PortfolioPage() {
   return (
     <PageLayout>
@@ -179,10 +183,10 @@ export default function PortfolioPage() {
                 Featured Work
               </div>
               <h1 className={styles.heroTitle}>
-                Engineering <span className={styles.textGradient}>Excellence.</span>
+                Our <span className={styles.textGradient}>Work</span>
               </h1>
               <p className={styles.heroDescription}>
-                Explore our portfolio of high-performance, secure, and visually stunning digital experiences built for visionaries.
+                Websites, AI tools and security projects we have built, and projects our students have built with our guidance.
               </p>
             </div>
           </AnimateOnScroll>
@@ -234,6 +238,27 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      {/* Student projects */}
+      <section id="student-projects" className={styles.studentSection}>
+        <div className={styles.container}>
+          <h2>Projects our students built</h2>
+          <div className={styles.studentGrid}>
+            <article>
+              <h3>Roy: a monitoring dashboard for his MacBook</h3>
+              <p>Built with Python, Flask and SQLite. It tracks processes, logs USB devices and watches for suspicious activity.</p>
+              <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7353777252897099777" target="_blank" rel="noopener noreferrer">See Roy&apos;s post on LinkedIn</a>
+            </article>
+            <article>
+              <h3>Michael: a security dashboard that scans files</h3>
+              <p>You upload a suspicious file. It scans the file with YARA rules, then an AI explains the result with a score and a recommended action.</p>
+              <Link href="/programs">See the courses our students take</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <ReviewStrip services={['website']} title="What our website clients say" />
 
       {/* Call to Action */}
       <section className={styles.ctaSection}>

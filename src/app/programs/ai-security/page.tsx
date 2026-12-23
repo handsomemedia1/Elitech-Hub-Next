@@ -5,7 +5,6 @@ import layoutStyles from '@/components/PageLayout.module.css';
 import PriceDisplay from '@/components/PriceDisplay';
 import { getNextCohort } from '@/lib/cohort';
 import ReviewStrip from '@/components/ReviewStrip';
-import { COURSE_REVIEWS } from '@/lib/reviews';
 import { ArrowRight, Calendar, CheckCircle2, Clock, Laptop, Shield } from '@/components/icons';
 import course from '../../ai-training/ai-training.module.css';
 import styles from './ai-security.module.css';
@@ -323,7 +322,8 @@ export default async function AISecurityPage() {
         </div>
       </section>
 
-      <ReviewStrip services={COURSE_REVIEWS} title="What our students say" />
+      {/* Add '8-week' once the first class (30 January 2027) has finished. */}
+      <ReviewStrip services={['6-week', 'mentoring', 'past-class', '16-week']} title="What our students say" />
 
       <section className={layoutStyles.section}>
         <div className={course.container}>

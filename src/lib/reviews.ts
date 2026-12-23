@@ -16,7 +16,11 @@ export const REVIEW_SERVICES = [
 
 export type ReviewServiceId = (typeof REVIEW_SERVICES)[number]['id'];
 
-export const COURSE_REVIEWS: ReviewServiceId[] = ['6-week', '8-week', '16-week', 'past-class', 'mentoring'];
+/** In the order they are shown. The first 8-week class starts on 30 January 2027, so it goes last for now. */
+export const COURSE_REVIEWS: ReviewServiceId[] = ['6-week', 'past-class', 'mentoring', '16-week', '8-week'];
+
+/** Shorter reviews than this say too little to help someone decide. They still show on the reviews page. */
+export const MIN_LENGTH = 80;
 
 export type Review = {
   id: string;
@@ -34,19 +38,37 @@ export type Review = {
 export const REVIEW_COLUMNS =
   'id, author_name, author_role, organization, quote, rating, relationship_context, external_url, featured';
 
-/** Approved reviews for the given services, or the featured ones when none are given. */
+const sameText = (quote: string) => quote.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * Leaves out every review whose words also appear under another name. Two
+ * people saying exactly the same thing makes all the reviews look made up.
+ */
+export function withoutCopies<T extends { quote: string }>(reviews: T[]): T[] {
+  const counts = new Map<string, number>();
+  for (const r of reviews) counts.set(sameText(r.quote), (counts.get(sameText(r.quote)) || 0) + 1);
+  return reviews.filter((r) => counts.get(sameText(r.quote)) === 1);
+}
+
+/**
+ * Approved reviews for the given services, or the featured ones when none are
+ * given. Featured reviews come first, then the order the services are listed in.
+ */
 export async function getReviews(services?: readonly ReviewServiceId[], limit = 3): Promise<Review[]> {
-  let query = getSupabaseServerClient().from('testimonials').select(REVIEW_COLUMNS).eq('status', 'approved');
-  if (services) {
-    const labels = REVIEW_SERVICES.filter((s) => services.includes(s.id)).map((s) => s.label);
-    query = query.in('relationship_context', labels);
-  } else {
-    query = query.eq('featured', true);
-  }
-  const { data, error } = await query
-    .order('featured', { ascending: false })
-    .order('created_at', { ascending: false })
-    .limit(limit);
+  const { data, error } = await getSupabaseServerClient()
+    .from('testimonials')
+    .select(REVIEW_COLUMNS)
+    .eq('status', 'approved')
+    .order('created_at', { ascending: false });
   if (error) console.error('[reviews]', error.message);
-  return (data as Review[] | null) || [];
+
+  const reviews = withoutCopies((data as Review[] | null) || []);
+  if (!services) return reviews.filter((r) => r.featured).slice(0, limit);
+
+  const labels: string[] = services.map((id) => REVIEW_SERVICES.find((s) => s.id === id)!.label);
+  const place = (r: Review) => (r.featured ? -1 : labels.indexOf(r.relationship_context || ''));
+  return reviews
+    .filter((r) => labels.includes(r.relationship_context || '') && (r.featured || r.quote.length >= MIN_LENGTH))
+    .sort((a, b) => place(a) - place(b))
+    .slice(0, limit);
 }

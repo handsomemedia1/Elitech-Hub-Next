@@ -7,7 +7,6 @@ import styles from './professional.module.css';
 import { Crown, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Award, Shield, Code, Target, Briefcase, Users, UserPlus, Network, FileSearch, Star, Clock, Calendar, BookOpen, Repeat } from '@/components/icons';
 
 import { getProfessionalStart } from '@/lib/cohort';
-import { COURSE_REVIEWS } from '@/lib/reviews';
 import NextClassPill from '@/components/NextClassPill';
 import ReviewStrip from '@/components/ReviewStrip';
 
@@ -488,7 +487,7 @@ export default async function ProfessionalProgramPage() {
           </AnimateOnScroll>
         </section>
 
-        <ReviewStrip services={COURSE_REVIEWS} title="What our students say" />
+        <ReviewStrip services={['16-week', 'past-class', 'mentoring', '6-week']} title="What our students say" />
 
         {/* Bottom CTA */}
         <section className={styles.bottomCta}>

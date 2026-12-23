@@ -1,16 +1,27 @@
 import React from 'react';
 import PageLayout from '@/components/PageLayout';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
-import { MessageCircle, Heart } from '@/components/icons';
+import { Heart } from '@/components/icons';
 import { getSupabaseServerClient } from '@/lib/supabase';
-import { REVIEW_COLUMNS, type Review } from '@/lib/reviews';
+import { MIN_LENGTH, REVIEW_COLUMNS, REVIEW_SERVICES, type Review, type ReviewServiceId } from '@/lib/reviews';
 import { ReviewCard } from '@/components/ReviewStrip';
 import styles from '../about/about.module.css';
 import Link from 'next/link';
 
+type Group = { id: string; title: string; services: ReviewServiceId[]; link: { href: string; label: string } | null };
+
+const GROUPS: Group[] = [
+  { id: 'courses', title: 'Cybersecurity courses', services: ['6-week', '8-week', '16-week', 'past-class'], link: { href: '/programs', label: 'See our cybersecurity courses' } },
+  { id: 'mentoring', title: 'Mentoring and coaching', services: ['mentoring'], link: { href: '/coaching', label: 'See how coaching works' } },
+  { id: 'websites', title: 'Websites and online stores', services: ['website'], link: { href: '/portfolio', label: 'See websites we have built' } },
+  { id: 'security', title: 'Security checks and consultations', services: ['security'], link: { href: '/consultation', label: 'Book a consultation' } },
+  { id: 'training', title: 'Staff training and workshops', services: ['corporate'], link: { href: '/programs/corporate-training', label: 'See staff training' } },
+  { id: 'projects', title: 'Research and projects', services: ['project'], link: null },
+];
+
 export const metadata = {
-  title: 'Testimonials & Student Reviews',
-  description: 'See what our students, partners, and clients are saying about Elitech Hub. Read our verified testimonials.',
+  title: 'Elitech Hub Reviews: Students and Clients',
+  description: 'Read Elitech Hub reviews from cybersecurity students, website clients and people we have mentored, grouped by what we did for them.',
   keywords: [
     'Elitech Hub reviews',
     'Elitech Hub testimonials',
@@ -18,7 +29,7 @@ export const metadata = {
     'Web development agency reviews'
   ],
   openGraph: {
-    title: 'Testimonials | Elitech Hub',
+    title: 'Elitech Hub Reviews: Students and Clients',
     description: 'Real feedback from our students and clients.',
     url: 'https://www.elitechub.com/testimonials',
     siteName: 'Elitech Hub',
@@ -43,9 +54,17 @@ export default async function TestimonialsPage() {
     .order('featured', { ascending: false })
     .order('created_at', { ascending: false });
 
-  const testimonials = data as Review[] | null;
-  const featuredTestimonials = testimonials?.filter(t => t.featured) || [];
-  const standardTestimonials = testimonials?.filter(t => !t.featured) || [];
+  // Featured first, one-line reviews last, newest first within each.
+  const place = (r: Review) => (r.featured ? 0 : r.quote.length >= MIN_LENGTH ? 1 : 2);
+  const reviews = ((data as Review[] | null) || []).sort((a, b) => place(a) - place(b));
+  const groups = GROUPS.map((g) => {
+    const labels: string[] = REVIEW_SERVICES.filter((s) => (g.services as readonly string[]).includes(s.id)).map((s) => s.label);
+    return { ...g, reviews: reviews.filter((r) => labels.includes(r.relationship_context || '')) };
+  });
+  const placed = new Set(groups.flatMap((g) => g.reviews.map((r) => r.id)));
+  const others = reviews.filter((r) => !placed.has(r.id));
+  if (others.length) groups.push({ id: 'more', title: 'More reviews', services: [], link: null, reviews: others });
+  const shown = groups.filter((g) => g.reviews.length > 0);
 
   return (
     <PageLayout>
@@ -57,54 +76,40 @@ export default async function TestimonialsPage() {
             <span style={{ marginLeft: '8px' }}>Wall of Love</span>
           </div>
           <h1 className={styles.title}>
-            What Our <span className="text-gradient-primary">Students and Clients</span> Say
+            Elitech Hub <span className="text-gradient-primary">Reviews</span>
           </h1>
           <p className={styles.subtitle} style={{ maxWidth: '700px', margin: '0 auto' }}>
-            Don't just take our word for it. Read reviews from the interns, volunteers, students and businesses we've worked with.
+            What our students and clients say, in their own words. To see the work itself, look at <Link href="/portfolio" style={{ textDecoration: 'underline' }}>our work</Link>.
           </p>
         </AnimateOnScroll>
       </section>
 
-      {/* Featured Testimonials */}
-      {featuredTestimonials.length > 0 && (
-        <section style={{ padding: '6rem 5%', background: 'var(--color-bg-base)' }}>
-          <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-              <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)', fontWeight: 800, color: 'var(--color-text-primary)' }}>Featured Stories</h2>
-              <div style={{ width: '60px', height: '4px', background: 'var(--color-primary)', margin: '1.5rem auto' }}></div>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
-              {featuredTestimonials.map((t) => <ReviewCard key={t.id} review={t} />)}
-            </div>
-          </div>
-        </section>
+      {shown.length > 1 && (
+        <nav aria-label="Jump to reviews" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', padding: '2.5rem 5% 0' }}>
+          {shown.map((g) => (
+            <a key={g.id} href={`#${g.id}`} className="premium-button-outline">{g.title}</a>
+          ))}
+        </nav>
       )}
 
-      {/* Standard Testimonials Grid */}
-      <section style={{ padding: '6rem 5%', background: 'var(--color-bg-alt)' }}>
-        <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <MessageCircle size={48} style={{ color: 'var(--color-primary)', margin: '0 auto 1rem' }} />
-            <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)', fontWeight: 800, marginBottom: '1rem', color: 'var(--color-text-primary)' }}>
-              Community Feedback
-            </h2>
-            <p style={{ color: 'var(--color-text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
-              Direct feedback collected from our diverse community.
+      {shown.length === 0 && (
+        <p style={{ textAlign: 'center', padding: '4rem 5%', color: 'var(--color-text-secondary)' }}>Reviews are coming soon.</p>
+      )}
+
+      {shown.map((g) => (
+        <section key={g.id} id={g.id} style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 5% 1rem', scrollMarginTop: '80px' }}>
+          <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.1rem)', fontWeight: 800, marginBottom: '1.5rem', color: 'var(--color-text-primary)' }}>{g.title}</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
+            {g.reviews.map((r) => <ReviewCard key={r.id} review={r} />)}
+          </div>
+          {g.link && (
+            <p style={{ marginTop: '1.25rem' }}>
+              <Link href={g.link.href} style={{ color: 'var(--color-text-primary)', textDecoration: 'underline' }}>{g.link.label}</Link>
             </p>
-          </div>
-          
-          <div style={{ padding: '2rem 0' }}>
-            {standardTestimonials.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1.5rem' }}>
-                {standardTestimonials.map((t) => <ReviewCard key={t.id} review={t} />)}
-              </div>
-            ) : (
-              <p style={{ textAlign: 'center', color: 'var(--color-text-muted)' }}>More testimonials coming soon.</p>
-            )}
-          </div>
-        </div>
-      </section>
-      
+          )}
+        </section>
+      ))}
+
       {/* CTA Section */}
       <section style={{ padding: '4rem 5%', background: 'var(--color-bg-base)', textAlign: 'center' }}>
         <div style={{ maxWidth: '600px', margin: '0 auto', background: '#111317', border: '1px solid var(--color-border)', borderRadius: '1rem', padding: '3rem' }}>

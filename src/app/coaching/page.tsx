@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ReviewStrip from '@/components/ReviewStrip';
 import PageLayout from '@/components/PageLayout';
 import PriceDisplay from '@/components/PriceDisplay';
 import ConsultationBookingSection from '../consultation/ConsultationBookingSection';
@@ -63,6 +64,9 @@ const FAQ = [
     a: 'Goals that a standard programme does not cover well, such as preparing for a demanding certification like OSCP, working through a complex project, or moving into security management.',
   },
 ];
+
+/** Shows approved reviews, so refresh every hour. */
+export const revalidate = 3600;
 
 export default function CoachingPage() {
   const jsonLd = {
@@ -176,6 +180,8 @@ export default function CoachingPage() {
             />
           </div>
         </section>
+
+        <ReviewStrip services={['mentoring']} title="What people we mentor say" />
 
         <section id="book" className={styles.section} style={{ scrollMarginTop: '80px' }}>
           <div className={styles.container}>

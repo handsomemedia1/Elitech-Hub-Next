@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import Link from 'next/link';
+import ReviewStrip from '@/components/ReviewStrip';
 import ReleasedPostLink from '@/components/ReleasedPostLink';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import layoutStyles from '@/components/PageLayout.module.css';
@@ -409,6 +410,8 @@ export default function PenetrationTestingPage() {
       </section>
 
       {/* FAQ Section */}
+      <ReviewStrip services={['security']} title="What people say about our security checks" />
+
       <section className={styles.faqSection}>
         <div className="container">
           <AnimateOnScroll direction="fade">

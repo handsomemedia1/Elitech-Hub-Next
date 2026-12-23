@@ -1,5 +1,6 @@
 import PageLayout from '@/components/PageLayout';
 import Link from 'next/link';
+import ReviewStrip from '@/components/ReviewStrip';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import layoutStyles from '@/components/PageLayout.module.css';
 import styles from './corporate-training.module.css';
@@ -35,6 +36,9 @@ export const metadata = {
     canonical: 'https://www.elitechub.com/programs/corporate-training',
   },
 };
+
+/** Shows approved reviews, so refresh every hour. */
+export const revalidate = 3600;
 
 export default function CorporateTrainingPage() {
   const jsonLd = {
@@ -284,6 +288,8 @@ export default function CorporateTrainingPage() {
       </section>
 
       {/* Get Quote CTA */}
+      <ReviewStrip services={['corporate']} title="What our training clients say" />
+
       <section className={`${layoutStyles.section} ${styles.ctaSection}`}>
         <div className="container">
           <AnimateOnScroll>

@@ -7,13 +7,18 @@ import { ArrowRight, Calendar, CheckCircle2 } from '@/components/icons';
 import type { MoneyPageData, MoneySection } from '@/data/moneyPages';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { getNextCohort } from '@/lib/cohort';
-import { COURSE_REVIEWS } from '@/lib/reviews';
+import { COURSE_REVIEWS, type ReviewServiceId } from '@/lib/reviews';
 import ReviewStrip from '@/components/ReviewStrip';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import styles from './money.module.css';
 
 const SITE = 'https://www.elitechub.com';
 const PHONE = '2347081968062';
+
+/** Pages whose reviews are not simply "a course" or "a website". */
+const PAGE_REVIEWS: Record<string, { services: ReviewServiceId[]; title: string }> = {
+  '/programs/ethical-hacking': { services: ['past-class', '16-week', 'mentoring'], title: 'What our students say' },
+};
 
 export function moneyMetadata(page: MoneyPageData): Metadata {
   const url = `${SITE}${page.path}`;
@@ -165,6 +170,10 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
   const whatsapp = `https://wa.me/${PHONE}?text=${encodeURIComponent(`${page.whatsapp} `)}`;
   const provider = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Elitech Hub', url: SITE };
   const s = page.schema;
+  const reviews = PAGE_REVIEWS[page.path]
+    ?? (s.type === 'Course' || page.showStartDate
+      ? { services: COURSE_REVIEWS, title: 'What our students say' }
+      : { services: ['website'] as ReviewServiceId[], title: 'What our website clients say' });
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -261,8 +270,8 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
       ))}
 
       <ReviewStrip
-        services={s.type === 'Course' || page.showStartDate ? COURSE_REVIEWS : ['website']}
-        title={s.type === 'Course' || page.showStartDate ? 'What our students say' : 'What our website clients say'}
+        services={reviews.services}
+        title={reviews.title}
       />
 
       <section className={styles.section}>
