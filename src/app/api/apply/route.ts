@@ -134,6 +134,15 @@ export async function POST(request: Request) {
     }
   }
 
+  // Only say "submitted" when the application reached us, in the database or by email.
+  const notified = emailResults[1].status === 'fulfilled' && emailResults[1].value.success;
+  if (!applicationId && !notified) {
+    return NextResponse.json(
+      { error: 'We could not receive your application just now. Please try again, or message us on WhatsApp: +234 708 196 8062.' },
+      { status: 502 }
+    );
+  }
+
   return NextResponse.json({
     success: true,
     message: 'Application submitted successfully',

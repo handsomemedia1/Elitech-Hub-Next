@@ -42,7 +42,7 @@ export default function AboutPage() {
       name: 'Elitech Hub',
       url: 'https://www.elitechub.com',
       logo: 'https://www.elitechub.com/images/logo.png',
-      description: "Nigeria's leading cybersecurity training organisation, building Africa's next generation of digital defenders.",
+      description: "A cybersecurity training organisation in Ibadan, Nigeria, teaching beginners live online.",
       foundingDate: '2023',
       address: { '@type': 'PostalAddress', addressLocality: 'Ibadan', addressRegion: 'Oyo State', addressCountry: 'NG' },
       founder: { '@type': 'Person', name: 'Elijah Adeyeye', jobTitle: 'Founder & CEO' },

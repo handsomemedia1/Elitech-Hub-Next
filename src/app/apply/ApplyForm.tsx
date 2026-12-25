@@ -111,7 +111,7 @@ export default function ApplyForm() {
     }
   };
 
-  const isStep1Valid = formData.fullName && formData.email && formData.phone && formData.country && formData.city;
+  const isStep1Valid = formData.fullName && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim()) && formData.phone && formData.country && formData.city;
   const isStep2Valid = formData.program && formData.source && formData.skillLevel && formData.motivation;
   const isStep3Valid = formData.agreedToTerms;
 
@@ -320,8 +320,8 @@ export default function ApplyForm() {
                   <label htmlFor="program">Which program are you interested in?</label>
                   <select id="program" name="program" value={formData.program} onChange={handleInputChange} required>
                     <option value="">Select a Program</option>
-                    <option value="AI-Powered Cybersecurity">AI-Powered Cybersecurity Programme (6 Weeks)</option>
-                    <option value="AI Security and Reverse Engineering">AI Security and Reverse Engineering</option>
+                    <option value="AI-Powered Cybersecurity">Beginner Cybersecurity Course (6 Weeks)</option>
+                    <option value="AI Security and Reverse Engineering">AI Security and Reverse Engineering (8 Weeks)</option>
                     <option value="16-Week Professional">16-Week Professional Cybersecurity Programme</option>
                     <option value="Not Sure Yet">Not Sure Yet</option>
                   </select>

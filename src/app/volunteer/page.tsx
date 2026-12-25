@@ -6,8 +6,8 @@ import Link from 'next/link';
 import { Compass as IconCompass } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'Volunteer & Mentor',
-  description: 'Join Elitech Hub as a volunteer mentor and help shape the next generation of African cybersecurity professionals.',
+  title: 'Become a Cybersecurity Mentor in Nigeria',
+  description: 'Mentor cybersecurity students in Nigeria online, 2 to 4 hours a week on your own schedule. See what mentors do and how to apply as a volunteer.',
   keywords: 'volunteer mentor, cybersecurity mentor Nigeria, tech mentoring Africa, give back to tech community, cybersecurity instructor, Elitech Hub volunteer',
   alternates: { canonical: 'https://www.elitechub.com/volunteer' },
   openGraph: {
@@ -26,7 +26,7 @@ export default function VolunteerPage() {
         <section className={layoutStyles.pageHero}>
           <span className={layoutStyles.pageHeroLabel}>Give Back</span>
           <h1 className={layoutStyles.pageHeroTitle}>
-            Become a <span className={layoutStyles.accentRed}>Mentor</span>
+            Become a <span className={layoutStyles.accentRed}>Cybersecurity Mentor</span>
           </h1>
           <p className={layoutStyles.pageHeroSub}>
             Your cybersecurity expertise can change lives. Help guide the next generation of African cyber defenders.
@@ -51,7 +51,7 @@ export default function VolunteerPage() {
                 As an Elitech Hub mentor, you&apos;ll guide students through their cybersecurity journey — answering questions, reviewing projects, and providing career advice based on your real-world experience.
               </p>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '2rem' }}>
-                {['2–4 hours per week, fully flexible schedule', '1:1 sessions plus optional group guidance', 'Join a growing network of 20+ mentors', 'Access to Elitech Hub resources and community'].map(item => (
+                {['2–4 hours per week, fully flexible schedule', '1:1 sessions plus optional group guidance', 'Access to Elitech Hub resources and community'].map(item => (
                   <li key={item} style={{ color: '#94a3b8', paddingLeft: '1.5rem', position: 'relative' }}>
                     <span style={{ position: 'absolute', left: 0, color: '#c3151c', fontWeight: 800 }}>✓</span>
                     {item}

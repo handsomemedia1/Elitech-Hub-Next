@@ -14,9 +14,9 @@ import {
 } from '@/components/icons';
 
 export const metadata = {
-  title: 'Apply Now | Start Your Cybersecurity Career',
+  title: { absolute: 'Apply for Cybersecurity Training in Nigeria | Elitech Hub' },
   description:
-    "Apply to Elitech Hub's 6-week or 16-week cybersecurity program. Live classes, hands-on labs and internship experience. No prior IT experience needed.",
+    'Apply in 3 short steps for a 6, 8 or 16-week live online cybersecurity course, from ₦100,000. Applying is free, and you can ask questions before you pay.',
   keywords: [
     'apply cybersecurity bootcamp Nigeria',
     'enroll cybersecurity training Lagos',
@@ -29,7 +29,7 @@ export const metadata = {
   ],
   openGraph: {
     title: 'Apply to Elitech Hub | Start Your Cybersecurity Career',
-    description: '300+ trained. Unpaid internship experience. Apply now — next cohort filling fast.',
+    description: 'Live online cybersecurity courses from ₦100,000. Applying is free, and you can ask questions before you pay.',
     url: 'https://www.elitechub.com/apply',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
@@ -63,7 +63,7 @@ export default async function ApplyPage() {
       potentialAction: [
         { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=ai6', name: 'Apply for the 6-Week AI-Powered Cybersecurity Programme' },
         { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=prof16', name: 'Apply for 16-Week Professional Program' },
-        { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=corporate', name: 'Apply for Corporate Training' },
+        { '@type': 'ApplyAction', target: 'https://www.elitechub.com/apply?program=ai_security', name: 'Apply for the 8-Week AI Security and Reverse Engineering Course' },
       ],
     },
   ];
@@ -83,7 +83,7 @@ export default async function ApplyPage() {
             <p style={{ textAlign: 'center', color: 'var(--color-accent-bright)', fontWeight: 800, letterSpacing: '0.12em', fontSize: '0.78rem', marginBottom: '0.75rem' }}>CHOOSE YOUR PROGRAM</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
               {[
-                { href: '/ai-training', label: '6-Week AI-Powered Cybersecurity', price: <PriceDisplay courseId="ai_training" fallback="₦100,000" />, color: '#ef4444' },
+                { href: '/ai-training', label: '6-Week Beginner Course', price: <PriceDisplay courseId="ai_training" fallback="₦100,000" />, color: '#ef4444' },
                 { href: '/programs/ai-security', label: '8-Week AI Security', price: <PriceDisplay courseId="ai_security" fallback="₦200,000" />, color: '#8b5cf6' },
                 { href: '/programs/professional', label: '16-Week Professional', price: <><PriceDisplay courseId="professional" fallback="₦350,000" /> · Internship</>, color: '#a855f7' },
                 { href: '/programs/corporate-training', label: 'Corporate Training', price: 'Custom quote', color: '#06b6d4' },
@@ -102,9 +102,9 @@ export default async function ApplyPage() {
         <section className={styles.hero}>
           <AnimateOnScroll direction="fade">
             <span className={styles.label}>{cohort ? `6 and 8-Week Classes Start ${cohort.label}` : 'Join The Next Class'}</span>
-            <h1 className={styles.title}>Begin Your Cybersecurity Journey</h1>
+            <h1 className={styles.title}>Apply for Cybersecurity Training</h1>
             <p className={styles.subtitle}>
-              300+ students trained. Live classes, hands-on labs and internship experience.
+              Applying is free and has 3 short steps. We reply within 48 hours, and you can ask us anything before you pay.
             </p>
           </AnimateOnScroll>
         </section>
@@ -169,9 +169,9 @@ export default async function ApplyPage() {
               <div className={styles.cardIcon}>
                 <CreditCard size={40} color="#10b981" />
               </div>
-              <h3 className={styles.cardTitle}>Flexible Payment Plans</h3>
+              <h3 className={styles.cardTitle}>Pay in 2 Parts (16-Week Only)</h3>
               <p className={styles.cardText}>
-                We offer a flexible installment plan (maximum of 2 installments) for the 16-Week Professional class to make learning accessible without any financial stress. All payments are non-refundable.
+                The 16-week fee can be split into 2 payments at most. The 6 and 8-week fees are paid once. All payments are non-refundable.
               </p>
             </div>
           </AnimateOnScroll>

@@ -43,6 +43,7 @@ export async function POST(request: Request) {
     alreadySubscribed = !(await addSubscriber(emailResult.value, { whatsapp, source }));
   } catch (e) {
     console.error('[Newsletter] could not add subscriber:', e);
+    return NextResponse.json({ error: 'We could not add you just now. Please try again.' }, { status: 502 });
   }
 
   // ── Send welcome email only for new subscribers ────────────────

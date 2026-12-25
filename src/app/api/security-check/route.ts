@@ -88,8 +88,9 @@ export async function POST(request: Request) {
   if (supabase) {
     const { error } = await supabase.from('leads').insert([{
       email: emailResult.value,
-      domain: rawDomain,
-      source: 'security-check',
+      // Not "newsletter": running a check is not a request for our emails.
+      segment: 'security-check',
+      source_page: `security-check:${rawDomain}`.slice(0, 200),
       created_at: new Date().toISOString(),
     }]);
     if (error) console.error('[Security Check] DB insert error:', error.message);

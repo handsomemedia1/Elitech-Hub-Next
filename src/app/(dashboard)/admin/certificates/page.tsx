@@ -50,7 +50,11 @@ export default function AdminCertificates() {
     initCertCount();
   }, []);
 
-  const formatCertId = (num: number) => `EH-${currentYear}-${String(num).padStart(4, '0')}`;
+  // Random ending: earlier certificates were never saved, so their plain numbers may already be in use.
+  const [idEnding] = useState(() =>
+    Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n % 32]).join('')
+  );
+  const formatCertId = (num: number) => `EH-${currentYear}-${String(num).padStart(4, '0')}-${idEnding}`;
   const currentId = certCount ? formatCertId(certCount) : '...';
 
   const formatDate = (dateStr: string) => {
@@ -156,14 +160,9 @@ export default function AdminCertificates() {
   };
 
   const saveCertificateToDB = async (data: any, id: string) => {
-    try {
-      const { success, error } = await saveCertificateAction(data, id);
-      if (!success) {
-        console.error('Failed to save to verification DB:', error);
-      }
-    } catch (err) {
-      console.error(err);
-    }
+    const { success, error } = await saveCertificateAction(data, id);
+    // Stop here: a certificate that was not saved would fail its own QR check.
+    if (!success) throw new Error(`Certificate not saved, so it was not downloaded. ${error}`);
   };
 
   const handleDownloadPNG = async () => {
@@ -179,7 +178,7 @@ export default function AdminCertificates() {
       if (certCount !== null) setCertCount(certCount + 1);
     } catch (err) {
       console.error(err);
-      alert('Error generating PNG');
+      alert(err instanceof Error ? err.message : 'Error generating PNG');
     } finally {
       setLoading(false);
     }
@@ -202,7 +201,7 @@ export default function AdminCertificates() {
       if (certCount !== null) setCertCount(certCount + 1);
     } catch (err) {
       console.error(err);
-      alert('Error generating PDF');
+      alert(err instanceof Error ? err.message : 'Error generating PDF');
     } finally {
       setLoading(false);
     }
@@ -235,6 +234,9 @@ export default function AdminCertificates() {
               sigName: formData.sigName,
               sigTitle: formData.sigTitle
             });
+
+            // The printed ID and QR code come from this count.
+            setCertCount(count);
 
             // Allow React to commit the state change to the DOM
             await new Promise(resolve => setTimeout(resolve, 150));
@@ -270,7 +272,7 @@ export default function AdminCertificates() {
           }
         } catch (err) {
           console.error(err);
-          alert('Error processing bulk upload');
+          alert(err instanceof Error ? err.message : 'Error processing bulk upload');
         } finally {
           setBulkLoading(false);
           if (e.target) e.target.value = '';

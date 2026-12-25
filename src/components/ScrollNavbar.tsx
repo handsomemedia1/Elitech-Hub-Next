@@ -153,10 +153,18 @@ export default function ScrollNavbar() {
                     className={styles.navDropdown}
                     onMouseEnter={() => setActiveDropdown(item.label)}
                     onMouseLeave={() => setActiveDropdown(null)}
+                    onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setActiveDropdown(null); }}
+                    onKeyDown={(e) => { if (e.key === 'Escape') setActiveDropdown(null); }}
                   >
-                    <span className={styles.navLink}>
-                      {item.label} <span className={styles.chevron}>▾</span>
-                    </span>
+                    {/* The mouse opens it on hover; Enter or Space opens it from the keyboard. */}
+                    <button
+                      type="button"
+                      className={`${styles.navLink} ${styles.dropdownToggle}`}
+                      aria-expanded={activeDropdown === item.label}
+                      onClick={() => setActiveDropdown(item.label)}
+                    >
+                      {item.label} <span className={styles.chevron} aria-hidden="true">▾</span>
+                    </button>
                     <AnimatePresence>
                       {activeDropdown === item.label && (
                         <motion.div 

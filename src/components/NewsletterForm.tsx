@@ -5,7 +5,20 @@ import styles from "../app/page.module.css";
 import { AlertTriangle as IconAlertTriangle, CheckCircle as IconCheckCircle } from '@/components/icons';
 import { track } from "@/lib/analytics";
 
-export default function NewsletterForm() {
+interface Props {
+  /** Where the sign-up came from, saved with the subscriber. */
+  source?: string;
+  formClassName?: string;
+  inputClassName?: string;
+  buttonClassName?: string;
+}
+
+export default function NewsletterForm({
+  source = "footer",
+  formClassName = styles.footerEmailForm,
+  inputClassName = styles.footerEmailInput,
+  buttonClassName = styles.footerEmailBtn,
+}: Props) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -22,7 +35,7 @@ export default function NewsletterForm() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source }),
       });
 
       const data = await res.json();
@@ -33,7 +46,7 @@ export default function NewsletterForm() {
         return;
       }
 
-      track("sign_up", { method: "newsletter", form: "newsletter" });
+      track("sign_up", { method: "newsletter", form: source });
       setSubmitted(true);
     } catch {
       setError("An error occurred. Please try again.");
@@ -58,11 +71,12 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form className={styles.footerEmailForm} onSubmit={handleSubmit}>
+    <form className={formClassName} onSubmit={handleSubmit}>
       <input
         type="email"
         placeholder="Enter your email"
-        className={styles.footerEmailInput}
+        className={inputClassName}
+        aria-label="Your email address"
         value={email}
         onChange={(e) => {
           setEmail(e.target.value);
@@ -71,7 +85,7 @@ export default function NewsletterForm() {
         required
         disabled={isLoading}
       />
-      <button type="submit" className={styles.footerEmailBtn} disabled={isLoading}>
+      <button type="submit" className={buttonClassName} disabled={isLoading}>
         {isLoading ? "..." : "Subscribe"}
       </button>
       {error && (

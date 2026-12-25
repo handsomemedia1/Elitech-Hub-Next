@@ -45,6 +45,12 @@ const LEGACY_HTML_REDIRECTS = LEGACY_HTML_MAP.map(([source, destination]) => ({
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // A sample paper with a placeholder DOI and buttons that did nothing.
+      {
+        source: '/research-paper',
+        destination: '/research',
+        permanent: true,
+      },
       {
         source: '/services/corporate-training',
         destination: '/programs/corporate-training',
@@ -170,7 +176,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/research-paper.html',
-        destination: '/research-paper',
+        destination: '/research',
         permanent: true,
       },
       {

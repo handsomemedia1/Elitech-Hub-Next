@@ -46,6 +46,7 @@ export async function POST(request: Request) {
   const program = sanitizeText(body.program).slice(0, 100) || 'General Inquiry';
 
   // ── Persist to Supabase ────────────────────────────────────────
+  let saved = false;
   const supabase = createServiceClient();
   if (supabase) {
     const { error } = await supabase.from('messages').insert([{
@@ -57,6 +58,7 @@ export async function POST(request: Request) {
       created_at: new Date().toISOString(),
     }]);
     if (error) console.error('[Contact] DB insert error:', error.message);
+    saved = !error;
   }
 
   // ── Newsletter (only when they ticked the box) ─────────────────
@@ -66,7 +68,7 @@ export async function POST(request: Request) {
   }
 
   // ── Send notifications ─────────────────────────────────────────
-  await Promise.allSettled([
+  const [, emailed, pinged] = await Promise.allSettled([
     sendContactConfirmation({ to: emailResult.value, name: nameResult.value }),
     sendContactNotification({
       name: nameResult.value,
@@ -77,6 +79,17 @@ export async function POST(request: Request) {
     }),
     sendTelegramPing(`📬 <b>NEW CONTACT MESSAGE</b>\n\n<b>Name:</b> ${nameResult.value}\n<b>Email:</b> ${emailResult.value}\n<b>Program:</b> ${program || 'N/A'}\n\n<b>Message:</b>\n<i>${messageResult.value}</i>`)
   ]);
+
+  // Only say "sent" when the message reached us somewhere.
+  const reached = saved
+    || (emailed.status === 'fulfilled' && emailed.value)
+    || (pinged.status === 'fulfilled' && pinged.value);
+  if (!reached) {
+    return NextResponse.json(
+      { error: 'We could not receive your message just now. Please try again, or message us on WhatsApp: +234 708 196 8062.' },
+      { status: 502 }
+    );
+  }
 
   return NextResponse.json({ success: true, message: 'Message sent successfully' });
 }

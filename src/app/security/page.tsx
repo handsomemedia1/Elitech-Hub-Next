@@ -6,7 +6,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { Bug as IconBug, Database as IconDatabase, Eye as IconEye, Lock as IconLock, ShieldCheck as IconShieldCheck, Smartphone as IconSmartphone } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'Security & Trust | Verified Certifications',
+  title: 'Security & Trust',
   description: 'How Elitech Hub protects your data: our responsible disclosure policy, security practices, verified registrations and accessibility statement.',
   keywords: ['security policy Elitech Hub', 'responsible disclosure Nigeria', 'cybersecurity trust', 'Elitech Hub security practices', 'vulnerability reporting', 'WCAG accessibility Nigeria', 'data protection Elitech Hub'],
   openGraph: {

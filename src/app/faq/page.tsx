@@ -5,8 +5,8 @@ import { ChevronDown, ArrowRight } from '@/components/icons';
 import styles from './faq.module.css';
 
 export const metadata = {
-  title: 'Frequently Asked Questions',
-  description: 'Find answers to common questions about our cybersecurity training programs, web development services, and general inquiries at Elitech Hub.',
+  title: 'Cybersecurity Training FAQ: Fees, Jobs, Classes',
+  description: 'Will a short course get you a job? What does it cost? When are classes? Straight answers about our cybersecurity training and website services in Nigeria.',
   alternates: {
     canonical: 'https://www.elitechub.com/faq',
   },
@@ -24,6 +24,14 @@ export default function FAQPage() {
     {
       category: "Cybersecurity Training",
       questions: [
+        {
+          q: 'How much does your cybersecurity training cost?',
+          a: 'The 6-week beginner course is ₦100,000, the 8-week AI Security course is ₦200,000 and the 16-week professional programme is ₦350,000. All classes are live and online. Payments are non-refundable, so ask us everything first.'
+        },
+        {
+          q: 'Can I get a job after a 6-week cybersecurity course?',
+          a: 'Do not count on it, and be careful with anyone who promises it. Some people study cybersecurity for 4 years, and some roles need international certifications. A 6-week course teaches you the basics, shows you which area suits you, and gives you work to put in a portfolio.'
+        },
         {
           q: 'Can I become a cybersecurity professional in a short bootcamp?',
           a: 'Honestly, no. Short-term training is an entry point. It gives you the foundational knowledge and basic practical skills required to start. True mastery requires continuous learning and practice. We bridge this gap by transitioning you into an internship to gain workflow experience.'
@@ -80,15 +88,15 @@ export default function FAQPage() {
       questions: [
         {
           q: 'Can I pay in installments?',
-          a: 'Yes, we offer flexible payment plans for our training programs. You can pay in a maximum of 2 installments. For Web Development projects, we typically structure payments around project milestones.'
+          a: 'Only the 16-week programme can be split, into 2 payments at most. The 6-week and 8-week courses are paid once. For website projects, we usually split the payment by project stage.'
         },
         {
           q: 'Where are you located?',
-          a: 'We are a globally accessible platform, but our core team operates out of Nigeria. All our training programs and consultations are conducted 100% virtually.'
+          a: 'We are based in Ibadan, Oyo State, Nigeria. Our courses and consultations are live and online, so you can join from anywhere.'
         },
         {
           q: 'How can I get in touch?',
-          a: 'You can reach out to us via our Contact page, or directly through our official WhatsApp channels listed on the website.'
+          a: 'Message us on WhatsApp at +234 708 196 8062, or use the form on our Contact page.'
         }
       ]
     }
@@ -118,9 +126,9 @@ export default function FAQPage() {
       
       <div className={styles.container}>
         <AnimateOnScroll direction="up">
-          <h1 className={styles.title}>Frequently Asked Questions</h1>
+          <h1 className={styles.title}>Questions About Our Cybersecurity Training</h1>
           <p className={styles.subtitle}>
-            Find answers to common questions about our programs, services, and how we operate.
+            Fees, jobs, class times, certificates and website services, answered plainly.
           </p>
         </AnimateOnScroll>
 

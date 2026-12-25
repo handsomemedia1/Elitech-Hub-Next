@@ -172,7 +172,7 @@ export default function MembershipApplicationsPage() {
               {selectedApp.motivation && (
                 <div style={{ marginBottom: '1rem' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-secondary)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>Motivation</div>
-                  <p style={{ color: 'var(--color-text-primary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.5 }}>{selectedApp.motivation}</p>
+                  <p style={{ color: 'var(--color-text-primary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{selectedApp.motivation}</p>
                 </div>
               )}
               <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>

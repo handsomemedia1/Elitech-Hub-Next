@@ -117,3 +117,38 @@
   color: #f1f5f9;
   font-size: 1.2rem;
 }
+
+.idForm {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 380px;
+  margin: 1.5rem auto 0;
+  text-align: left;
+}
+
+.idForm label { color: #cbd5e1; font-weight: 600; }
+
+.idForm input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: #0f1115;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.idForm input:focus-visible,
+.idForm button:focus-visible { outline: 2px solid #f87171; outline-offset: 2px; }
+
+.idForm button {
+  padding: 0.85rem 1rem;
+  background: #c3151c;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

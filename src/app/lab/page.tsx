@@ -9,7 +9,6 @@ import {
   Terminal, ShieldCheck, CheckCircle2, ShieldAlert, FileCode2,
   Workflow, CheckSquare, Mail
 } from '@/components/icons';
-import CountUp from '@/components/CountUp';
 
 export const metadata = {
   title: 'Cybersecurity R&D Lab',
@@ -56,45 +55,6 @@ export default async function LabPage() {
           <p className={styles.heroDesc}>
             The Elitech Hub Lab is where research meets execution. We experiment with real-world threats, develop detection logic, and validate defensive controls — grounded in evidence, not assumptions.
           </p>
-
-          <div className={styles.statsGrid}>
-            <div className={styles.statCard}>
-              <div className={styles.statIcon} style={{ color: '#67e8f9' }}>
-                <FlaskConical size={28} />
-              </div>
-              <div>
-                <div className={styles.statValue}><CountUp end={4} /></div>
-                <div className={styles.statLabel}>Lab Units</div>
-              </div>
-            </div>
-            <div className={styles.statCard}>
-              <div className={styles.statIcon} style={{ color: '#8B5CF6' }}>
-                <FileText size={28} />
-              </div>
-              <div>
-                <div className={styles.statValue}><CountUp end={12} suffix="+" /></div>
-                <div className={styles.statLabel}>Papers</div>
-              </div>
-            </div>
-            <div className={styles.statCard}>
-              <div className={styles.statIcon} style={{ color: '#6ee7b7' }}>
-                <Users size={28} />
-              </div>
-              <div>
-                <div className={styles.statValue}><CountUp end={25} /></div>
-                <div className={styles.statLabel}>Researchers</div>
-              </div>
-            </div>
-            <div className={styles.statCard}>
-              <div className={styles.statIcon} style={{ color: '#F59E0B' }}>
-                <Eye size={28} />
-              </div>
-              <div>
-                <div className={styles.statValue}><CountUp end={10} suffix="k+" /></div>
-                <div className={styles.statLabel}>Views</div>
-              </div>
-            </div>
-          </div>
         </AnimateOnScroll>
       </section>
 

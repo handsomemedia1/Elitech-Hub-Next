@@ -18,7 +18,7 @@ export default function Footer() {
             <span>Elitech<span className={styles.accentRed}>Hub</span></span>
           </div>
           <p className={styles.footerDesc}>
-            Nigeria&apos;s premier AI‑powered cybersecurity training platform. Internship
+            Live online cybersecurity training from Ibadan, Nigeria. Internship
             experience · SMEDAN certified · RC: 8693883. Serving students from Ibadan to
             London, New York &amp; beyond.
           </p>

@@ -4,18 +4,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageLayout from '@/components/PageLayout';
 import { FileText, Download, Tag, Calendar, User, Search, BookOpen, Clock, File } from '@/components/icons';
+import QuestionLinks from '@/components/QuestionLinks';
 import styles from './resources.module.css';
 
 export const metadata: Metadata = {
-  title: 'Cybersecurity Resources & Guides',
-  description: 'Explore research resources, guides, reports, educational materials, and other useful documents from Elitech Hub.',
-  keywords: 'cybersecurity resources, Elitech Hub library, free cybersecurity guides, threat reports, tech educational materials Nigeria',
+  title: { absolute: 'Free Cybersecurity Resources for Beginners | Elitech Hub' },
+  description: 'Free cybersecurity guides for beginners: what to learn first, which laptop to use, home lab steps, project ideas and a free security check. No sign-up.',
   alternates: {
     canonical: 'https://www.elitechub.com/resources',
   },
   openGraph: {
-    title: 'Cybersecurity Resources & Guides | Elitech Hub',
-    description: 'Explore research resources, guides, reports, educational materials, and other useful documents from Elitech Hub.',
+    title: 'Free Cybersecurity Resources for Beginners | Elitech Hub',
+    description: 'What to learn first, which laptop to use, home lab steps, project ideas and a free security check.',
     type: 'website',
     url: 'https://www.elitechub.com/resources',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg' }],
@@ -54,20 +54,29 @@ export default async function ResourcesIndexPage() {
             fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, color: 'white',
             lineHeight: 1.2, marginBottom: '1.25rem', letterSpacing: '-0.02em',
           }}>
-            Resources <span style={{ color: '#3b82f6' }}>Library</span>
+            Free Cybersecurity Resources <span style={{ color: '#60a5fa' }}>for Beginners</span>
           </h1>
           <p style={{
             fontSize: 'clamp(1rem, 2.5vw, 1.2rem)', color: '#cbd5e1',
             maxWidth: '680px', margin: '0 auto', lineHeight: 1.7,
           }}>
-            Explore research resources, guides, reports, educational materials, and other useful documents from Elitech Hub.
+            Start with your question. Every guide here is free to read, with no sign-up.
           </p>
         </div>
       </div>
 
       {/* ── BODY ── */}
-      <div style={{ background: '#f8fafc', minHeight: '60vh', padding: '4rem 2rem' }}>
+      <div style={{ padding: '4rem 5%' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+          <QuestionLinks />
+
+          <h2 style={{ color: 'white', fontSize: '1.5rem', fontWeight: 800, margin: '3.5rem 0 1rem' }}>Free tools and next steps</h2>
+          <ul className={styles.nextSteps}>
+            <li><Link href="/security-check">Free domain and email security check</Link>: see if criminals can send email in your business name.</li>
+            <li><Link href="/community">Free scam alerts channel</Link>: new scams in Nigeria, on WhatsApp and Telegram.</li>
+            <li><Link href="/blog">All our articles</Link>: laptops, careers, scams and hands-on labs.</li>
+            <li><Link href="/programs">Live courses and their fees</Link>: for when you want someone to teach you and check your work.</li>
+          </ul>
           
           {hasResources ? (
             <div className={styles.grid}>
@@ -115,15 +124,7 @@ export default async function ResourcesIndexPage() {
                 );
               })}
             </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyIcon}>
-                <BookOpen size={48} />
-              </div>
-              <h2>Building Our Library</h2>
-              <p>We are currently preparing high-quality guides, reports, and research materials. Check back soon for new resources.</p>
-            </div>
-          )}
+          ) : null}
 
         </div>
       </div>

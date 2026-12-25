@@ -86,7 +86,7 @@ export default function ConsultationBookingSection() {
               className={`${styles.option} ${active ? styles.optionActive : ''}`}
               onClick={() => setSelected(opt)}
             >
-              {opt.popular && <span className={styles.optionBadge}>Most booked</span>}
+              {opt.popular && <span className={styles.optionBadge}>Recommended</span>}
               <span className={styles.optionCheck} aria-hidden="true">
                 <Check size={13} weight="bold" />
               </span>

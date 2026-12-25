@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
 import styles from './certificate.module.css';
 import Image from 'next/image';
 
@@ -16,16 +15,11 @@ export default function CertificatePage() {
     async function fetchCert() {
       if (!id) return;
       try {
-        const { data, error } = await supabase
-          .from('certificates')
-          .select('*')
-          .eq('certificate_id', id as string)
-          .single();
-
-        if (error || !data) {
-          router.push('/verify'); // Redirect to verify if invalid
+        const res = await fetch(`/api/certificates/verify?id=${encodeURIComponent(id as string)}`);
+        if (res.ok) {
+          setCertData((await res.json()).certificate);
         } else {
-          setCertData(data);
+          router.push(`/verify?id=${encodeURIComponent(id as string)}`); // Shows why it failed
         }
       } catch (err) {
         console.error(err);
@@ -67,17 +61,17 @@ export default function CertificatePage() {
           />
           <div className={styles.overlayText}>
             {/* The exact positioning depends on the image, we center it generally here */}
-            <h1 className={styles.studentName}>{certData.user_name}</h1>
-            <p className={styles.courseTitle}>{certData.course_title}</p>
+            <h1 className={styles.studentName}>{certData.recipient_name}</h1>
+            <p className={styles.courseTitle}>{certData.course_name}</p>
             <div className={styles.footerData}>
               <span className={styles.date}>
-                {new Date(certData.issued_at).toLocaleDateString('en-US', {
+                {new Date(certData.issue_date).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
                 })}
               </span>
-              <span className={styles.certId}>ID: {certData.certificate_id}</span>
+              <span className={styles.certId}>ID: {certData.cert_id}</span>
             </div>
           </div>
         </div>

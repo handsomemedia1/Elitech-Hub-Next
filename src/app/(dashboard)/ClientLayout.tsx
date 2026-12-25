@@ -57,6 +57,17 @@ export default function DashboardLayout({ children, initialUserName = '' }: { ch
 
   const router = useRouter();
 
+  const logout = async () => {
+    const res = await fetch('/api/auth/logout', { method: 'POST' }).catch(() => null);
+    if (!res?.ok) {
+      alert('Could not log you out. Check your connection and try again.');
+      return;
+    }
+    Object.keys(localStorage).filter((key) => key.startsWith('elitech_user_') || key === 'elitech_token').forEach((key) => localStorage.removeItem(key));
+    const area = pathname.split('/')[1];
+    window.location.assign(['admin', 'writer', 'researcher'].includes(area) ? `/${area}/login` : '/login');
+  };
+
   const isAdmin = pathname.startsWith('/admin');
   const isResearcher = pathname.startsWith('/researcher');
   
@@ -124,7 +135,7 @@ export default function DashboardLayout({ children, initialUserName = '' }: { ch
         </nav>
 
         <div className={styles.sidebarFooter}>
-          <button className={styles.logoutBtn}>
+          <button type="button" className={styles.logoutBtn} onClick={logout}>
             <LogOut size={20} />
             <span>Logout</span>
           </button>

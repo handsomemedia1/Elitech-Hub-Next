@@ -133,6 +133,8 @@ export default function Chatbot() {
       <motion.button
         className={styles.fab}
         onClick={handleToggle}
+        aria-label={isOpen ? 'Close chat' : 'Open chat'}
+        aria-expanded={isOpen}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 50 }}
@@ -185,7 +187,7 @@ export default function Chatbot() {
                   <span className={styles.status}>Typically replies instantly</span>
                 </div>
               </div>
-              <button className={styles.closeBtn} onClick={handleToggle}>
+              <button className={styles.closeBtn} onClick={handleToggle} aria-label="Close chat">
                 <IconMinus size="1em" aria-hidden="true" />
               </button>
             </div>
@@ -236,12 +238,13 @@ export default function Chatbot() {
                 <input
                   type="text"
                   placeholder="Type a message..."
+                  aria-label="Type a message"
                   className={styles.input}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   autoFocus
                 />
-                <button type="submit" className={styles.sendBtn} disabled={!input.trim() || isLoading}>
+                <button type="submit" aria-label="Send message" className={styles.sendBtn} disabled={!input.trim() || isLoading}>
                   <IconSend size="1em" aria-hidden="true" />
                 </button>
               </div>

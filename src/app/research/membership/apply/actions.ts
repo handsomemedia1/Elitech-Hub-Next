@@ -1,51 +1,67 @@
 'use server';
 
-import { supabaseAdmin } from '@/lib/supabase-server';
+import { headers } from 'next/headers';
+import { createServiceClient } from '@/lib/supabase-server';
+import { rateLimit } from '@/lib/rate-limit';
+import { sanitizeText, validateEmail } from '@/lib/validators';
+import { sendMembershipNotification } from '@/lib/email';
 
-export async function submitApplication(prevState: any, formData: FormData) {
-  try {
-    const rawData = {
-      full_name: formData.get('full_name') as string,
-      email: formData.get('email') as string,
-      country: formData.get('country') as string,
-      professional_title: formData.get('professional_title') as string,
-      institution: formData.get('institution') as string,
-      department: formData.get('department') as string,
-      specialization: formData.get('specialization') as string,
-      orcid: formData.get('orcid') as string,
-      google_scholar_url: formData.get('google_scholar_url') as string,
-      linkedin_url: formData.get('linkedin_url') as string,
-      website_url: formData.get('website_url') as string,
-      research_background: formData.get('research_background') as string,
-      publications: formData.get('publications') as string,
-      current_projects: formData.get('current_projects') as string,
-      motivation: formData.get('motivation') as string,
-      contribution: formData.get('contribution') as string,
-      expectations: formData.get('expectations') as string,
-      // Handle array input (comma separated string)
-      research_interests: (formData.get('research_interests') as string)
-        ?.split(',')
-        .map((s) => s.trim())
-        .filter(Boolean) || [],
-      // Keep status as default 'New' handled by DB
-    };
+type State = { success: boolean; message: string };
 
-    if (!rawData.full_name || !rawData.email) {
-      return { success: false, message: 'Full name and email are required.' };
-    }
+const FAILED = 'We could not receive your application just now. Please try again, or message us on WhatsApp: +234 708 196 8062.';
 
-    const { error } = await supabaseAdmin
-      .from('research_membership_applications')
-      .insert([rawData]);
+// Answers with no column of their own in research_membership_applications. They
+// are kept, with their labels, in the motivation text shown in Admin > Membership.
+const EXTRA_ANSWERS: [field: string, label: string][] = [
+  ['country', 'Country'],
+  ['department', 'Department'],
+  ['specialization', 'Specialization'],
+  ['orcid', 'ORCID'],
+  ['google_scholar_url', 'Google Scholar'],
+  ['linkedin_url', 'LinkedIn'],
+  ['website_url', 'Website'],
+  ['research_background', 'Research background'],
+  ['publications', 'Publications'],
+  ['current_projects', 'Current projects'],
+  ['contribution', 'What they will contribute'],
+  ['expectations', 'What they expect'],
+];
 
-    if (error) {
-      console.error('Supabase Insert Error:', error);
-      return { success: false, message: error.message };
-    }
+export async function submitApplication(_prev: State, formData: FormData): Promise<State> {
+  const text = (key: string) => sanitizeText(formData.get(key)).slice(0, 4000);
 
-    return { success: true, message: 'Application submitted successfully.' };
-  } catch (error: any) {
-    console.error('Server Action Error:', error);
-    return { success: false, message: error.message || 'An unexpected error occurred.' };
+  const fullName = text('full_name');
+  const email = validateEmail(formData.get('email'));
+  if (!fullName) return { success: false, message: 'Full name is required.' };
+  if (!email.valid) return { success: false, message: email.error ?? 'A valid email is required.' };
+
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  if (!rateLimit(`membership:${ip}`, 5, 60 * 60 * 1000).allowed) {
+    return { success: false, message: 'Too many applications from this network. Please try again later.' };
   }
+
+  const motivation = [
+    text('motivation'),
+    ...EXTRA_ANSWERS.map(([field, label]) => (text(field) ? `${label}: ${text(field)}` : '')),
+  ].filter(Boolean).join('\n\n');
+
+  let saved = false;
+  const supabase = createServiceClient();
+  if (supabase) {
+    const { error } = await supabase.from('research_membership_applications').insert([{
+      full_name: fullName,
+      email: email.value,
+      professional_title: text('professional_title') || null,
+      institution: text('institution') || null,
+      research_interests: text('research_interests') || null,
+      motivation,
+    }]);
+    if (error) console.error('[Membership] DB insert error:', error.message);
+    saved = !error;
+  }
+
+  const notified = await sendMembershipNotification({ name: fullName, email: email.value, details: motivation });
+  if (!saved && !notified) return { success: false, message: FAILED };
+
+  return { success: true, message: 'Application submitted successfully.' };
 }

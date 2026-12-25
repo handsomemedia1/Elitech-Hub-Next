@@ -274,7 +274,7 @@ export default function RootLayout({
               // Common misspellings people search for (Search Console, Dec 2026).
               alternateName: ['Elite Tech Hub', 'EliteTech Hub', 'Elitech'],
               description:
-                "Nigeria's Leading AI, Cybersecurity, Research & Digital Innovation Hub for Businesses and Professionals.",
+                "AI, Cybersecurity, Research & Digital Innovation Hub in Nigeria for Businesses and Professionals.",
               publisher: {
                 '@id': 'https://www.elitechub.com/#organization',
               },

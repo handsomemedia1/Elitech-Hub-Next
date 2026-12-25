@@ -40,7 +40,7 @@ const jsonLd = {
   "@type": "Organization",
   name: "Elitech Hub",
   url: "https://www.elitechub.com",
-  description: "Nigeria's premier AI-powered cybersecurity training platform.",
+  description: "Live online cybersecurity training from Ibadan, Nigeria.",
   contactPoint: {
     "@type": "ContactPoint",
     email: "info@elitechub.com",
@@ -66,25 +66,6 @@ export default function GetInvolvedPage() {
           <div className={styles.heroActions}>
             <Link href="/apply" className={styles.btnPrimary}>Apply Now →</Link>
             <Link href="/contact" className={styles.btnOutline}>Partner With Us</Link>
-          </div>
-        </section>
-      </AnimateOnScroll>
-
-      {/* Impact Stats */}
-      <AnimateOnScroll>
-        <section className={styles.impactSection}>
-          <div className={styles.impactRow}>
-            {[
-              { number: '300+', label: 'Students Trained' },
-              { number: '100%', label: 'Internship Rate' },
-              { number: '4+', label: 'Countries Served' },
-              { number: '20+', label: 'Active Mentors' },
-            ].map(({ number, label }) => (
-              <div key={label} className={styles.statBox}>
-                <div className={styles.statNumber}>{number}</div>
-                <div className={styles.statLabel}>{label}</div>
-              </div>
-            ))}
           </div>
         </section>
       </AnimateOnScroll>

@@ -29,19 +29,33 @@ export async function saveCertificateAction(data: any, id: string) {
   const supabase = createServiceClient();
   if (!supabase) return { success: false, error: 'No DB connection' };
 
+  // Never let two people share an ID: the checker would show the wrong name.
+  const { data: taken, error: lookupError } = await supabase
+    .from('certificates')
+    .select('recipient_name')
+    .eq('cert_id', id)
+    .limit(1);
+  if (lookupError) return { success: false, error: lookupError.message };
+  if (taken?.length) {
+    return taken[0].recipient_name === data.name
+      ? { success: true, error: null }
+      : { success: false, error: `The ID ${id} already belongs to someone else. Refresh the page and try again.` };
+  }
+
   const { error } = await supabase.from('certificates').insert([
     {
-      certificate_id: id,
-      user_name: data.name,
-      course_title: data.role,
-      issued_at: new Date(data.date).toISOString()
-    }
+      cert_id: id,
+      cert_type: data.type === 'appreciation' ? 'appreciation' : 'learning',
+      recipient_name: data.name,
+      course_name: data.role,
+      issue_date: data.date,
+    },
   ]);
 
-  if (error && error.code !== '23505') { 
+  if (error) {
     console.error('Failed to save to verification DB:', error);
     return { success: false, error: error.message };
   }
-  
+
   return { success: true, error: null };
 }

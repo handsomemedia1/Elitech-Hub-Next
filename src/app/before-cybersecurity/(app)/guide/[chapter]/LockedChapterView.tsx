@@ -289,13 +289,13 @@ export default function LockedChapterView({
         </p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
           <Link
-            href="/before-cybersecurity/guide/the-map-before-the-journey"
+            href="/before-cybersecurity/guide/why-are-you-here"
             style={{ color: '#C3151C', textDecoration: 'none', fontWeight: 600 }}
           >
             Chapter 1: The Map Before the Journey →
           </Link>
           <Link
-            href="/before-cybersecurity/guide/the-two-types-of-beginners"
+            href="/before-cybersecurity/guide/what-are-you-bringing-with-you"
             style={{ color: '#C3151C', textDecoration: 'none', fontWeight: 600 }}
           >
             Chapter 2: The Two Types of Beginners →

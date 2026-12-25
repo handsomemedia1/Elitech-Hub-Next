@@ -2,16 +2,25 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
 import styles from './verify.module.css';
-import Image from 'next/image';
-import { AlertTriangle as IconAlertTriangle, CheckCircle as IconCheckCircle, Loader2 as IconLoader2, XCircle as IconXCircle } from '@/components/icons';
+import { CheckCircle as IconCheckCircle, Loader2 as IconLoader2, XCircle as IconXCircle } from '@/components/icons';
+
+/** For anyone who has the certificate ID but not the QR code. */
+function IdForm() {
+  return (
+    <form action="/verify" method="get" className={styles.idForm}>
+      <label htmlFor="certificate-id">Certificate ID</label>
+      <input id="certificate-id" name="id" required maxLength={100} autoComplete="off" placeholder="Printed on the certificate" />
+      <button type="submit">Check certificate</button>
+    </form>
+  );
+}
 
 function VerifyContent() {
   const searchParams = useSearchParams();
-  const certId = searchParams.get('id');
+  const certId = searchParams.get('id')?.trim();
   
-  const [status, setStatus] = useState<'loading' | 'valid' | 'invalid' | 'missing_id'>('loading');
+  const [status, setStatus] = useState<'loading' | 'valid' | 'invalid' | 'error' | 'missing_id'>('loading');
   const [certData, setCertData] = useState<any>(null);
 
   useEffect(() => {
@@ -22,20 +31,15 @@ function VerifyContent() {
       }
 
       try {
-        const { data, error } = await supabase
-          .from('certificates')
-          .select('*')
-          .eq('certificate_id', certId)
-          .single();
-
-        if (error || !data) {
-          setStatus('invalid');
-        } else {
-          setCertData(data);
+        const res = await fetch(`/api/certificates/verify?id=${encodeURIComponent(certId)}`);
+        if (res.ok) {
+          setCertData((await res.json()).certificate);
           setStatus('valid');
+        } else {
+          setStatus(res.status === 404 ? 'invalid' : 'error');
         }
-      } catch (err) {
-        setStatus('invalid');
+      } catch {
+        setStatus('error');
       }
     }
 
@@ -64,20 +68,20 @@ function VerifyContent() {
           <div className={styles.certDetails}>
             <div className={styles.detailRow}>
               <div className={styles.detailLabel}>Certificate ID</div>
-              <div className={styles.detailValue} style={{ color: '#00ff41' }}>{certData.certificate_id}</div>
+              <div className={styles.detailValue} style={{ color: '#00ff41' }}>{certData.cert_id}</div>
             </div>
             <div className={styles.detailRow}>
               <div className={styles.detailLabel}>Recipient</div>
-              <div className={styles.detailValue}>{certData.user_name}</div>
+              <div className={styles.detailValue}>{certData.recipient_name}</div>
             </div>
             <div className={styles.detailRow}>
               <div className={styles.detailLabel}>Program</div>
-              <div className={styles.detailValue}>{certData.course_title}</div>
+              <div className={styles.detailValue}>{certData.course_name}</div>
             </div>
             <div className={styles.detailRow}>
               <div className={styles.detailLabel}>Issue Date</div>
               <div className={styles.detailValue}>
-                {new Date(certData.issued_at).toLocaleDateString('en-US', {
+                {new Date(certData.issue_date).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
@@ -98,18 +102,28 @@ function VerifyContent() {
           <h1 className={styles.stateTitle} style={{ color: '#c3151c' }}>INVALID RECORD</h1>
           <p className={styles.errorMessage}>
             We could not find a matching certificate in our secure database. 
-            This certificate may be forged or the ID is incorrect.
+            Check the ID and try again. If it still fails, <a href="/contact" style={{ color: 'inherit' }}>ask us</a> before you trust the certificate.
+          </p>
+          <IdForm />
+        </div>
+      )}
+
+      {status === 'error' && (
+        <div className={styles.stateBlock}>
+          <h1 className={styles.stateTitle}>We could not check it just now</h1>
+          <p className={styles.errorMessage}>
+            This does not mean the certificate is false. Try again in a few minutes, or <a href="/contact" style={{ color: 'inherit' }}>ask us</a>.
           </p>
         </div>
       )}
 
       {status === 'missing_id' && (
         <div className={styles.stateBlock}>
-          <IconAlertTriangle size="4rem" style={{ color: '#f59e0b', marginBottom: '20px' }} aria-hidden="true" />
-          <h1 className={styles.stateTitle} style={{ color: '#f59e0b' }}>NO ID PROVIDED</h1>
+          <h1 className={styles.stateTitle}>Check a certificate</h1>
           <p className={styles.errorMessage}>
-            No Certificate ID provided in the URL.<br/>Please scan the QR code directly.
+            Type the ID printed on an Elitech Hub certificate, or scan its QR code.
           </p>
+          <IdForm />
         </div>
       )}
     </div>

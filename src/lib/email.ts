@@ -7,7 +7,19 @@ import { Resend } from 'resend';
 import { CONTACT_EMAILS } from '@/lib/constants/contact';
 import { unsubscribeUrl } from '@/lib/newsletter/core';
 
-const resend = new Resend(process.env.RESEND_API_KEY || '');
+const client = new Resend(process.env.RESEND_API_KEY || '');
+
+// Resend reports a refused email in `error` instead of throwing, so without this
+// every caller below would count it as sent.
+const resend = {
+  emails: {
+    async send(message: Parameters<typeof client.emails.send>[0]) {
+      const result = await client.emails.send(message);
+      if (result.error) throw new Error(result.error.message);
+      return result;
+    },
+  },
+};
 const FROM = process.env.RESEND_FROM_EMAIL || 'Elitech Hub <onboarding@resend.dev>';
 const ADMIN = process.env.ADMIN_EMAIL || CONTACT_EMAILS.DIRECT;
 const REPLY_TO = process.env.RESEND_REPLY_TO || CONTACT_EMAILS.PRIMARY;
@@ -49,7 +61,7 @@ export async function sendApplicationConfirmation({
           </div>
           <p>Questions? Reply to this email or message us on WhatsApp.</p>
           <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
-          <p style="color:#9ca3af;font-size:12px;text-align:center;">Elitech Hub — Nigeria's #1 AI Cybersecurity Training<br>
+          <p style="color:#9ca3af;font-size:12px;text-align:center;">Elitech Hub, live online cybersecurity training<br>
             <a href="https://www.elitechub.com" style="color:#c3151c;">elitechub.com</a>
           </p>
         </div>`,
@@ -141,7 +153,7 @@ export async function sendContactNotification(data: {
   phone?: string;
   program: string;
   message: string;
-}) {
+}): Promise<boolean> {
   try {
     await resend.emails.send({
       from: FROM,
@@ -166,8 +178,10 @@ export async function sendContactNotification(data: {
           </div>
         </div>`,
     });
+    return true;
   } catch (err) {
     console.error('[Email] Contact notification failed:', err);
+    return false;
   }
 }
 
@@ -301,7 +315,7 @@ export async function sendPasswordResetEmail({
 
           <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
           <p style="color:#9ca3af;font-size:12px;text-align:center;">
-            Elitech Hub — Nigeria's #1 AI Cybersecurity Training<br>
+            Elitech Hub, live online cybersecurity training<br>
             <a href="https://www.elitechub.com" style="color:#c3151c;">elitechub.com</a>
           </p>
         </div>`,
@@ -400,7 +414,7 @@ export async function sendConsultationBookingConfirmation({
           <p>If you have urgent questions, reply to this email or reach us on WhatsApp at <a href="https://wa.me/2347081968062" style="color:#c3151c;">+234 708 196 8062</a>.</p>
           <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
           <p style="color:#9ca3af;font-size:12px;text-align:center;">
-            Elitech Hub — Nigeria's Premier AI Cybersecurity Platform<br>
+            Elitech Hub — Cybersecurity Training in Nigeria<br>
             <a href="https://www.elitechub.com" style="color:#c3151c;">elitechub.com</a>
           </p>
         </div>`,
@@ -519,7 +533,7 @@ export async function sendBeforeCybersecurityConfirmation({
           <p>Questions? Reply to this email or reach our team on WhatsApp at <a href="https://wa.me/2347081968062" style="color:#c3151c;">+234 708 196 8062</a>.</p>
           <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;">
           <p style="color:#9ca3af;font-size:12px;text-align:center;">
-            Elitech Hub Press — Nigeria's Premier AI Cybersecurity Platform<br>
+            Elitech Hub Press — Cybersecurity Training in Nigeria<br>
             <a href="https://www.elitechub.com" style="color:#c3151c;">elitechub.com</a>
           </p>
         </div>`,
@@ -537,14 +551,36 @@ export async function sendBeforeCybersecurityConfirmation({
 export async function sendReviewNotification({ name, service, rating }: { name: string; service: string; rating: number }) {
   if (!isEmailConfigured()) return;
   try {
-    const { error } = await resend.emails.send({
+    await resend.emails.send({
       from: FROM,
       to: [ADMIN],
       subject: `New review from ${name.replace(/[\r\n]+/g, ' ')}`,
       text: `${name} left a ${rating}-star review.\nAbout: ${service}\n\nRead and approve it: https://www.elitechub.com/admin/testimonials`,
     });
-    if (error) console.error('[Email] Review notification failed:', error.message);
   } catch (err) {
     console.error('[Email] Review notification failed:', err);
+  }
+}
+
+/** Tells Elijah about a new research membership application. */
+export async function sendMembershipNotification({ name, email, details }: { name: string; email: string; details: string }): Promise<boolean> {
+  const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  try {
+    await resend.emails.send({
+      from: FROM,
+      to: [ADMIN],
+      replyTo: email,
+      subject: `New research membership application: ${name}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:700px;margin:0 auto;padding:20px;">
+        <h2 style="color:#c3151c;">New research membership application</h2>
+        <p><strong>${esc(name)}</strong> (${esc(email)})</p>
+        <p style="white-space:pre-wrap;background:#f3f4f6;padding:15px;border-radius:8px;">${esc(details)}</p>
+        <p>Review it in Admin, then Membership.</p>
+      </div>`,
+    });
+    return true;
+  } catch (err) {
+    console.error('[Email] Membership notification failed:', err);
+    return false;
   }
 }

@@ -108,14 +108,33 @@ function BlogImage({
   );
 }
 
+/** Writers use many category names; readers get a few clear topics. */
+const TOPICS: { name: string; test: RegExp }[] = [
+  { name: 'Laptops', test: /laptop|macbook|\bram\b|gear|starter kit/i },
+  { name: 'Careers and learning', test: /career|professional growth|workforce|learn|course|certification|roadmap|salary/i },
+  { name: 'Scams and personal safety', test: /personal security|fraud|scam|phishing|hacked|identity/i },
+  { name: 'Labs and tutorials', test: /hands-on|tutorial|\blab\b/i },
+  { name: 'For businesses', test: /business|web development|website|compliance|supply chain|fintech|digital finance/i },
+];
+const OTHER_TOPIC = 'News and threats';
+
+function topicOf(post: BlogPost): string {
+  const text = `${post.category} ${post.title}`;
+  return TOPICS.find((t) => t.test.test(text))?.name ?? OTHER_TOPIC;
+}
+
+/** Cards on first view. Older articles stay on the page as plain links, so nothing is hidden. */
+const CARDS_SHOWN = 24;
+
 export default function BlogList({ posts }: { posts: BlogPost[] }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
 
-  const categories = ["All", ...Array.from(new Set(posts.map(p => p.category)))];
+  const topics = posts.map(topicOf);
+  const categories = ['All', ...[...TOPICS.map((t) => t.name), OTHER_TOPIC].filter((name) => topics.includes(name))];
 
   const filteredPosts = posts.filter(post => {
-    const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
+    const matchesCategory = activeCategory === 'All' || topicOf(post) === activeCategory;
     const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
                           post.excerpt?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                           post.tags?.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -124,7 +143,9 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
   });
 
   const featuredPost = filteredPosts.length > 0 && activeCategory === 'All' && !searchTerm ? filteredPosts[0] : null;
-  const gridPosts = featuredPost ? filteredPosts.slice(1) : filteredPosts;
+  const listed = featuredPost ? filteredPosts.slice(1) : filteredPosts;
+  const gridPosts = listed.slice(0, CARDS_SHOWN);
+  const olderPosts = listed.slice(CARDS_SHOWN);
 
   return (
     <>
@@ -132,13 +153,15 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
         <Search size={20} className={styles.heroSearchIcon} />
         <input 
           type="text" 
-          placeholder="Search articles, topics, certifications..." 
+          placeholder="Search all articles" 
+          aria-label="Search all articles"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
         {searchTerm && (
           <button 
             onClick={() => setSearchTerm('')} 
+            aria-label="Clear search"
             style={{ position: 'absolute', right: '1.25rem', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
           >
             <X size={20} />
@@ -152,6 +175,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
           <button 
             key={cat}
             onClick={() => setActiveCategory(cat)}
+            aria-pressed={activeCategory === cat}
             className="premium-button"
             style={{
               padding: '0.5rem 1.25rem',
@@ -174,7 +198,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
         <section className={styles.featuredSection}>
           <div className={styles.sectionInner}>
             <AnimateOnScroll direction="up">
-              <p className={styles.sectionLabel}><Search size={14} /> Featured Article</p>
+              <p className={styles.sectionLabel}>Newest article</p>
               <Link href={`/blog/${featuredPost.slug}`} className={styles.featuredCard}>
                 <div className={styles.featuredImageWrapper}>
                   <BlogImage 
@@ -240,7 +264,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
               {gridPosts.map((post, i) => {
                 const Icon = getCategoryIcon(post.category);
                 return (
-                  <AnimateOnScroll key={post.slug} direction="up" delay={i * 100}>
+                  <AnimateOnScroll key={post.slug} direction="up" delay={(i % 3) * 50}>
                     <Link href={`/blog/${post.slug}`} className={styles.blogCard}>
                       <div className={styles.blogCardImage}>
                         <BlogImage 
@@ -277,6 +301,16 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                   </AnimateOnScroll>
                 );
               })}
+            </div>
+          )}
+          {olderPosts.length > 0 && (
+            <div className={styles.archive}>
+              <h2 className={styles.archiveTitle}>More articles</h2>
+              <ul className={styles.archiveList}>
+                {olderPosts.map((post) => (
+                  <li key={post.slug}><Link href={`/blog/${post.slug}`} prefetch={false}>{post.title}</Link></li>
+                ))}
+              </ul>
             </div>
           )}
         </div>
