@@ -16,8 +16,8 @@ export const REVIEW_SERVICES = [
 
 export type ReviewServiceId = (typeof REVIEW_SERVICES)[number]['id'];
 
-/** In the order they are shown. The first 8-week class starts on 30 January 2027, so it goes last for now. */
-export const COURSE_REVIEWS: ReviewServiceId[] = ['6-week', 'past-class', 'mentoring', '16-week', '8-week'];
+/** In the order they are shown. */
+export const COURSE_REVIEWS: ReviewServiceId[] = ['6-week', '8-week', 'past-class', 'mentoring', '16-week'];
 
 /** Shorter reviews than this say too little to help someone decide. They still show on the reviews page. */
 export const MIN_LENGTH = 80;

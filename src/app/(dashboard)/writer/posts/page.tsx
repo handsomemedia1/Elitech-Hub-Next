@@ -102,8 +102,7 @@ export default function PostsManager() {
                     </span>
                   </td>
                   <td className={styles.viewsCell}>
-                    {/* Mock views for now */}
-                    {post.published ? '1.2k' : '-'}
+                    {(post.views || 0).toLocaleString()}
                   </td>
                   <td className={styles.dateCell}>
                     {new Date(post.created_at).toLocaleDateString()}

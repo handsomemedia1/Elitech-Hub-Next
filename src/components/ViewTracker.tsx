@@ -8,6 +8,8 @@ export function ViewTracker({ postId, writerId }: { postId: string, writerId?: s
       tracked.current = true;
       fetch('/api/articles/view', {
         method: 'POST',
+        // Still sent if the reader leaves quickly.
+        keepalive: true,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ postId, writerId })
       }).catch(console.error);

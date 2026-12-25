@@ -322,8 +322,7 @@ export default async function AISecurityPage() {
         </div>
       </section>
 
-      {/* Add '8-week' once the first class (30 January 2027) has finished. */}
-      <ReviewStrip services={['6-week', 'mentoring', 'past-class', '16-week']} title="What our students say" />
+      <ReviewStrip services={['8-week', '6-week', 'mentoring', 'past-class', '16-week']} title="What our students say" />
 
       <section className={layoutStyles.section}>
         <div className={course.container}>

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase-server';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
+import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 
 export const runtime = 'nodejs';
 
@@ -32,12 +33,13 @@ export async function POST(request: Request) {
   }
 
   // One read per visitor per article per 6 hours; refreshes don't inflate counts.
+  // Phones on one mobile network often share an IP address, so the browser is part of the key.
   const ip = getClientIp(request);
-  if (!rateLimit(`view:${ip}:${postId}`, 1, 6 * 60 * 60 * 1000).allowed) {
+  if (!rateLimit(`view:${ip}:${ua}:${postId}`, 1, 6 * 60 * 60 * 1000).allowed) {
     return NextResponse.json({ counted: false });
   }
-  // Overall cap per visitor, so a script can't pump numbers.
-  if (!rateLimit(`views-total:${ip}`, 60, 60 * 60 * 1000).allowed) {
+  // Overall cap per address, so a script can't pump numbers.
+  if (!rateLimit(`views-total:${ip}`, 300, 60 * 60 * 1000).allowed) {
     return NextResponse.json({ counted: false }, { status: 429 });
   }
 
@@ -48,10 +50,12 @@ export async function POST(request: Request) {
 
   const { data: post } = await supabase
     .from('blog_posts')
-    .select('id, views, writer_id, published')
+    .select('id, views, writer_id')
     .eq('id', postId)
+    // Scheduled articles go live without `published` being set, so use the blog's own rule.
+    .or(getPublishedOrDueFilter())
     .maybeSingle();
-  if (!post || !post.published) {
+  if (!post) {
     return NextResponse.json({ counted: false }, { status: 404 });
   }
 
