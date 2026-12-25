@@ -1,0 +1,229 @@
+.paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 296mm;
+  padding: 18mm 18mm 14mm;
+  background: #fff;
+  color: #1e293b;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background: linear-gradient(to right, #0b3f91 35%, #c3151c 35%);
+}
+
+.top,
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12mm;
+}
+
+.brand {
+  display: flex;
+  gap: 5mm;
+}
+
+.brand span,
+.meta span,
+.meta strong {
+  display: block;
+}
+
+.brand span {
+  font-size: 9pt;
+  color: #475569;
+}
+
+.brand strong {
+  font-size: 14pt;
+  color: #0b3f91;
+}
+
+.title {
+  text-align: right;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 26pt;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.title p {
+  margin: 1mm 0 3mm;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 1mm 4mm;
+  border-radius: 99px;
+  font-size: 9.5pt;
+  font-weight: 700;
+}
+
+.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.due {
+  background: #fef3c7;
+  color: #854d0e;
+}
+
+.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.meta {
+  margin: 12mm 0 9mm;
+}
+
+.paper h2 {
+  margin: 0 0 1.5mm;
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #c3151c;
+}
+
+.meta strong {
+  font-size: 12pt;
+  color: #0f172a;
+}
+
+.meta dl,
+.totals {
+  margin: 0;
+}
+
+.meta dl div,
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10mm;
+}
+
+.meta dt,
+.totals dt {
+  color: #475569;
+}
+
+.meta dd,
+.totals dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lines {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.items {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.items th {
+  padding: 2.5mm 3mm;
+  text-align: right;
+  font-size: 9.5pt;
+  background: #0b3f91;
+  color: #fff;
+}
+
+.items td {
+  padding: 3mm;
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.items th:first-child,
+.items td:first-child {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.items tr,
+.totals,
+.extra > div {
+  break-inside: avoid;
+}
+
+.totals {
+  width: 82mm;
+  margin: 6mm 0 0 auto;
+}
+
+.totals div {
+  padding: 1.6mm 3mm;
+}
+
+.totals .total {
+  font-size: 13pt;
+  border-top: 2px solid #0f172a;
+}
+
+.totals .total dt,
+.totals .total dd {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.totals .balance {
+  background: #f1f5f9;
+  border-radius: 6px;
+}
+
+.extra {
+  display: grid;
+  gap: 6mm;
+  margin: 10mm 0;
+}
+
+.extra p {
+  margin: 0;
+}
+
+.foot {
+  margin: auto 0 0;
+  padding-top: 5mm;
+  text-align: center;
+  color: #475569;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* The copy that is printed. It sits outside the dashboard, so only it reaches the PDF. */
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .printOnly {
+    display: block;
+  }
+}
