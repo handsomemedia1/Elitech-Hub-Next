@@ -115,103 +115,58 @@
   text-underline-offset: 3px;
 }
 
-/* ── Special-day greeting card ── */
+/* ── Special-day greeting: the picture carries the message ── */
 .card {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  align-items: center;
-  gap: 1.75rem;
   width: 100%;
-  max-width: 760px;
+  max-width: 660px;
   margin: 0 auto 2rem;
-  padding: 1.25rem 2rem 1.25rem 1.25rem;
-  text-align: left;
-  color: #f8fafc;
-  background: #0a0c10;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 20px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 
-.cardArt {
+.card_boxing {
+  max-width: 440px;
+}
+
+.card_both {
+  max-width: 900px;
+}
+
+.card_newyear {
+  max-width: 600px;
+}
+
+.pictures {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Each picture grows by its own shape, so two side by side end up the same height. */
+.pictures img {
   display: block;
+  flex: 1 1 0;
+  min-width: 0;
   width: 100%;
   height: auto;
-}
-
-.cardTitle {
-  margin: 0;
-  font-size: clamp(1.75rem, 4.4vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.cardText {
-  margin: 0.75rem 0 1.1rem;
-  max-width: 46ch;
-  font-size: 1.02rem;
-  line-height: 1.55;
-  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 
 .cardLink {
   display: inline-block;
+  margin-top: 0.9rem;
   font-weight: 700;
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.card_christmas {
-  background: radial-gradient(circle at 14% 30%, rgba(195, 21, 28, 0.75), transparent 60%), #14080a;
-}
-
-.card_boxing {
-  background: radial-gradient(circle at 14% 70%, rgba(37, 99, 235, 0.7), transparent 62%), #071026;
-}
-
-.card_both {
-  background: linear-gradient(110deg, #5c0f14, #0c1c46);
-}
-
-.card_newyear {
-  background: radial-gradient(circle at 14% 35%, rgba(250, 204, 21, 0.28), transparent 58%), #0b0a14;
-  border-color: rgba(250, 204, 21, 0.5);
-}
-
-.card_newyear .cardTitle {
-  color: #facc15;
-}
-
 @media (max-width: 640px) {
-  .card {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem 1.4rem;
-    text-align: center;
+  .pictures {
+    flex-direction: column;
   }
 
-  .cardArt {
-    width: 150px;
-    margin: 0 auto;
-  }
-
-  .cardText {
-    margin-inline: auto;
-  }
-
-  .card_christmas {
-    background: radial-gradient(circle at 50% 20%, rgba(195, 21, 28, 0.75), transparent 65%), #14080a;
-  }
-
-  .card_boxing {
-    background: radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.7), transparent 65%), #071026;
-  }
-
-  .card_newyear {
-    background: radial-gradient(circle at 50% 20%, rgba(250, 204, 21, 0.28), transparent 60%), #0b0a14;
+  .pictures img {
+    flex: none;
   }
 }
 

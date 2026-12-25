@@ -121,40 +121,58 @@ export function Snowfall({ count = 28 }: { count?: number }) {
   );
 }
 
-const CARDS: Record<Holiday, { art: string; title: string; text: string; href: string; link: string }> = {
+type Picture = { src: string; width: number; height: number; alt: string };
+
+// The message is part of each picture, so the alt text repeats it in full.
+const CHRISTMAS: Picture = {
+  src: "/images/holidays/christmas.webp",
+  width: 1280,
+  height: 720,
+  alt: "Merry Christmas. May this Christmas bring you joy, peace and new opportunities to learn, grow and thrive. From all of us at Elitech Hub.",
+};
+const BOXING: Picture = {
+  src: "/images/holidays/boxing-day.webp",
+  width: 1080,
+  height: 1080,
+  alt: "Happy Boxing Day. Today, we celebrate the spirit of giving, gratitude and togetherness. May this Boxing Day bring you more joy, more opportunities and continued success. From all of us at Elitech Hub.",
+};
+const NEW_YEAR: Picture = {
+  src: "/images/holidays/new-year.webp",
+  width: 1280,
+  height: 853,
+  alt: "Happy New Year 2027. May this New Year bring you greater opportunities, fresh ideas and continued success. Thank you for being part of the Elitech Hub community. Here's to a brighter, smarter and more empowered year ahead!",
+};
+
+const CARDS: Record<Holiday, { title: string; pictures: Picture[]; href: string; link: string }> = {
   christmas: {
-    art: "christmas-tree",
     title: "Merry Christmas",
-    text: "From all of us at Elitech Hub. Thank you for learning and building with us this year. Enjoy today with the people you love.",
+    pictures: [CHRISTMAS],
     href: "/blog/detty-december-scams",
     link: "Stay safe from Detty December scams",
   },
   boxing: {
-    art: "boxing-gifts",
     title: "Happy Boxing Day",
-    text: "From all of us at Elitech Hub. Rest, share what you have, and enjoy the leftover jollof.",
+    pictures: [BOXING],
     href: "/blog/new-laptop-checks-powershell",
     link: "Got a new laptop? Do these checks first",
   },
   both: {
-    art: "christmas-tree",
     title: "Merry Christmas and Happy Boxing Day",
-    text: "From all of us at Elitech Hub. We hope you're resting well and spending time with the people who matter.",
+    pictures: [CHRISTMAS, BOXING],
     href: "/blog/detty-december-scams",
     link: "Stay safe from Detty December scams",
   },
   newyear: {
-    art: "new-year-fireworks",
     title: "Happy New Year 2027",
-    text: "From all of us at Elitech Hub. May this be the year you learn it, build it and finish it.",
+    pictures: [NEW_YEAR],
     href: "/programs",
     link: "See the 2027 classes",
   },
 };
 
 /**
- * Greeting at the top of the homepage. The special days get a full card with
- * their own artwork; the rest of the season gets a small badge.
+ * Greeting at the top of the homepage. The special days get their
+ * own picture; the rest of the season gets a small badge.
  */
 export function ChristmasGreeting() {
   const on = useChristmasSeason();
@@ -165,15 +183,15 @@ export function ChristmasGreeting() {
     const card = CARDS[holiday];
     return (
       <section className={`${styles.card} ${styles[`card_${holiday}`]}`} aria-label={card.title}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/images/holidays/${card.art}.svg`} alt="" width={360} height={360} className={styles.cardArt} />
-        <div className={styles.cardBody}>
-          <p className={styles.cardTitle}>{card.title}</p>
-          <p className={styles.cardText}>{card.text}</p>
-          <Link href={card.href} className={styles.cardLink}>
-            {card.link} <span aria-hidden="true">→</span>
-          </Link>
+        <div className={styles.pictures}>
+          {card.pictures.map((p) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} style={{ flexGrow: p.width / p.height }} />
+          ))}
         </div>
+        <Link href={card.href} className={styles.cardLink}>
+          {card.link} <span aria-hidden="true">→</span>
+        </Link>
       </section>
     );
   }
