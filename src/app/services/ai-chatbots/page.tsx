@@ -7,8 +7,8 @@ import { Brain, Bot, Code, Database, Globe, MessageSquare, TrendingUp, Users, Ar
 import { PricingTiers } from '@/components/PricingTiers';
 
 export const metadata = {
-  title: 'AI Chatbot & AI Agent Development in Nigeria',
-  description: 'Custom AI chatbots and AI agents for Nigerian businesses: customer support bots, sales assistants and document analysis, built on leading AI models.',
+  title: { absolute: 'WhatsApp Chatbot for Business in Nigeria, From ₦500,000' },
+  description: 'WhatsApp chatbots for businesses in Nigeria from ₦500,000, and website chatbots from ₦300,000. See what each one does, then try the chatbot on this page.',
   keywords: [
     'AI chatbot development',
     'agentic AI applications',
@@ -26,8 +26,8 @@ export const metadata = {
   },
   openGraph: {
     url: 'https://www.elitechub.com/services/ai-chatbots',
-    title: 'AI Chatbot & Agentic AI Development Nigeria | Custom LLM Apps | Elitech Hub',
-    description: 'Elitech Hub builds custom AI chatbots and agentic AI applications for Nigerian businesses. Powered by GPT-4, Claude, and Gemini.',
+    title: 'WhatsApp Chatbot for Business in Nigeria, From ₦500,000',
+    description: 'WhatsApp chatbots for businesses in Nigeria from ₦500,000, and website chatbots from ₦300,000. See what each one does, then try the chatbot on this page.',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg' }],
     type: 'website',
   }
@@ -72,7 +72,7 @@ export default function AIChatbotsPage() {
             "name": "Can you build a WhatsApp chatbot for my business?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, we integrate intelligent AI agents directly into WhatsApp Business to automate customer interactions where your users already are."
+              "text": "Yes, from ₦500,000. The bot answers common questions, collects customer details and can book appointments, all inside WhatsApp."
             }
           },
           {
@@ -88,7 +88,7 @@ export default function AIChatbotsPage() {
             "name": "What AI models do you use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We leverage state-of-the-art models including GPT-4o, Claude 3.5, Gemini 1.5, Llama 3, and custom Retrieval-Augmented Generation (RAG) models based on your specific needs."
+              "text": "It depends on your task, your budget and how private your information is. We choose a current model that fits, and we tell you which one before we build."
             }
           }
         ]
@@ -116,30 +116,30 @@ export default function AIChatbotsPage() {
           <AnimateOnScroll direction="up">
             <div className={styles.badge}>
               <Brain className={styles.badgeIcon} />
-              <span>AGENTIC AI</span>
+              <span>AI CHATBOTS</span>
             </div>
-            <h1 className={styles.heroTitle}>Custom AI Chatbots & Intelligent Automation</h1>
+            <h1 className={styles.heroTitle}>WhatsApp and AI Chatbots for Nigerian Businesses</h1>
             <p className={styles.heroSubtitle}>
-              Transform your business operations with context-aware, autonomous AI agents
-              that understand your unique Nigerian business landscape.
+              Customers ask the same things all day: the price, the location, if it is available. A chatbot answers them at any hour, takes their details and calls you in when a person is needed. Want to see one? The chat button at the bottom of this page is an AI chatbot we built.
             </p>
             
-            {/* Fake Demo Chat UI */}
+            {/* An example, labelled as one */}
             <div className={styles.demoChatContainer}>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', margin: '0 0 0.75rem' }}>Example of a chat with a shop&apos;s bot</p>
               <div className={styles.demoChat}>
                 <div className={`${styles.chatMessage} ${styles.userMessage}`}>
-                  Hi, I need help scaling our logistics operations in Lagos.
+                  Good evening. Do you deliver to Bodija?
                 </div>
                 <div className={`${styles.chatMessage} ${styles.botMessage} ${styles.animatedMessage1}`}>
                   <Bot size={16} className={styles.inlineBotIcon} />
-                  Hello! I can definitely help with that. Based on Elitech Hub's data, we can deploy an AI agent to optimize your supply chain tracking in real-time. Would you like to see a demo?
+                  Good evening. Yes, we do. What would you like to order, and what day do you want it?
                 </div>
                 <div className={`${styles.chatMessage} ${styles.userMessage} ${styles.animatedMessage2}`}>
-                  Yes, that sounds perfect.
+                  I want to ask about a bulk order first.
                 </div>
                 <div className={`${styles.chatMessage} ${styles.botMessage} ${styles.animatedMessage3}`}>
                   <Bot size={16} className={styles.inlineBotIcon} />
-                  Excellent. Preparing your custom demo dashboard now...
+                  No problem. Please send your name and the quantity. I will pass you to the manager.
                 </div>
               </div>
             </div>
@@ -192,8 +192,8 @@ export default function AIChatbotsPage() {
         {/* Pricing Section */}
         <section className={styles.pricingSection} id="pricing">
           <AnimateOnScroll direction="up">
-            <h2 className={styles.sectionTitle}>Agentic AI Pricing</h2>
-            <p className={styles.sectionSubtitle}>Intelligent automation solutions tailored to your scale.</p>
+            <h2 className={styles.sectionTitle}>Chatbot Prices</h2>
+            <p className={styles.sectionSubtitle}>These are starting prices. Tell us what the bot must do and we will confirm yours.</p>
             <PricingTiers tiers={[
               {
                 id: "chatbot-basic",
@@ -265,20 +265,6 @@ export default function AIChatbotsPage() {
           </AnimateOnScroll>
         </section>
 
-        {/* Powered By */}
-        <section className={styles.poweredBySection}>
-          <AnimateOnScroll direction="fade">
-            <h2 className={styles.sectionTitle}>Powered By</h2>
-            <div className={styles.modelChips}>
-              <span className={styles.modelChip}>GPT-4o</span>
-              <span className={styles.modelChip}>Claude 3.5</span>
-              <span className={styles.modelChip}>Gemini 1.5</span>
-              <span className={styles.modelChip}>Llama 3</span>
-              <span className={styles.modelChip}>Custom RAG</span>
-            </div>
-          </AnimateOnScroll>
-        </section>
-
         {/* Why Elitech Hub for AI */}
         <section className={styles.whyUsSection}>
           <AnimateOnScroll direction="up">
@@ -287,17 +273,17 @@ export default function AIChatbotsPage() {
               <div className={styles.whyUsPoint}>
                 <Shield className={styles.whyUsIcon} />
                 <h4>Security-Conscious AI</h4>
-                <p>Enterprise-grade security preventing data leaks and ensuring prompt injection protection.</p>
+                <p>We teach people how chatbots are attacked, so we build yours to give away as little as possible.</p>
               </div>
               <div className={styles.whyUsPoint}>
                 <Network className={styles.whyUsIcon} />
                 <h4>Local Business Context</h4>
-                <p>Models tailored to understand the nuances of the Nigerian market and business landscape.</p>
+                <p>Your bot answers with your own prices, delivery areas and rules, in the way your customers talk.</p>
               </div>
               <div className={styles.whyUsPoint}>
                 <Zap className={styles.whyUsIcon} />
-                <h4>Ongoing Fine-Tuning</h4>
-                <p>We don't just launch; we continuously monitor, refine, and improve the AI's accuracy.</p>
+                <h4>Checked After Launch</h4>
+                <p>We read how it answers real customers and correct what it gets wrong.</p>
               </div>
             </div>
           </AnimateOnScroll>
@@ -323,7 +309,7 @@ export default function AIChatbotsPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <p className={styles.faqContent}>
-                  Yes, we integrate intelligent AI agents directly into WhatsApp Business to automate customer interactions where your users already are.
+                  Yes, from ₦500,000. The bot answers common questions, collects customer details and can book appointments, all inside WhatsApp.
                 </p>
               </details>
               <details className={styles.faqItem}>
@@ -341,7 +327,7 @@ export default function AIChatbotsPage() {
                   <ChevronDown className={styles.faqIcon} />
                 </summary>
                 <p className={styles.faqContent}>
-                  We leverage state-of-the-art models including GPT-4o, Claude 3.5, Gemini 1.5, Llama 3, and custom Retrieval-Augmented Generation (RAG) models based on your specific needs.
+                  It depends on your task, your budget and how private your information is. We choose a current model that fits, and we tell you which one before we build.
                 </p>
               </details>
             </div>
@@ -351,7 +337,7 @@ export default function AIChatbotsPage() {
         {/* CTA Section */}
         <section className={styles.ctaSection}>
           <AnimateOnScroll direction="up">
-            <h2 className={styles.ctaTitle}>Let's Build Your AI Agent</h2>
+            <h2 className={styles.ctaTitle}>Tell us what your customers keep asking</h2>
             <div className={styles.ctaButtons} style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
               <Link href="/contact" className="premium-button">
                 Schedule a Consultation <ArrowRight size={20} />

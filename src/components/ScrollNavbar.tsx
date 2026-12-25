@@ -74,7 +74,7 @@ export default function ScrollNavbar() {
       label: "Programs",
       dropdown: [
         { href: "/programs", label: "View All Programs" },
-        { href: "/ai-training", label: "AI Cybersecurity (6 Weeks)" },
+        { href: "/ai-training", label: "Beginner Cybersecurity (6 Weeks)" },
         { href: "/programs/ai-security", label: "AI Security and Reverse Engineering" },
         { href: "/programs/professional", label: "16-Week Professional" },
         { href: "/programs/ethical-hacking", label: "Ethical Hacking" },

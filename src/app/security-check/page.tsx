@@ -61,9 +61,9 @@ export default function SecurityCheckPage() {
       <div className={styles.hero}>
         <div className={styles.heroContent}>
           <Shield className={styles.heroIcon} size={64} />
-          <h1 className={styles.title}>Free Passive Security Posture Check</h1>
+          <h1 className={styles.title}>Free Domain and Email Security Check</h1>
           <p className={styles.subtitle}>
-            Analyze your domain's basic security posture, including transport security, web security headers, and email authentication (SPF/DMARC) without any active exploitation.
+            Can a stranger send email that looks like it came from your company? Type your domain to find out. We only read public settings, so nothing on your website is attacked or changed.
           </p>
         </div>
       </div>
@@ -169,6 +169,24 @@ export default function SecurityCheckPage() {
             </div>
           )}
         </div>
+
+        <section className={styles.explain}>
+          <h2>What we check, and why it matters</h2>
+          <dl>
+            <dt>SPF</dt>
+            <dd>A public list of the services allowed to send email for your domain. Without it, other mail systems find it harder to tell your real email from a fake one.</dd>
+            <dt>DMARC</dt>
+            <dd>Tells other mail systems what to do with email that fails the checks: let it in, send it to spam or refuse it. It helps stop people from sending fake invoices in your name.</dd>
+            <dt>HSTS</dt>
+            <dd>Tells browsers to open your website only through a secure connection.</dd>
+            <dt>CSP and X-Content-Type-Options</dt>
+            <dd>Instructions that limit what a browser will run on your pages. They reduce the harm if someone manages to insert bad code.</dd>
+          </dl>
+          <h2>What this check cannot tell you</h2>
+          <p>
+            A good result does not mean your website is safe. This check does not log in, look for weak passwords or test your pages for holes. For that, you need <Link href="/services/penetration-testing">penetration testing</Link>. If something is missing and you want help to fix it, see <Link href="/services/website-maintenance">website maintenance</Link> or <Link href="/contact">contact us</Link>.
+          </p>
+        </section>
       </div>
     </main>
   );

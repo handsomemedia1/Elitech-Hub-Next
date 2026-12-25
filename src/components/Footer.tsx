@@ -66,7 +66,7 @@ export default function Footer() {
           <h4 className={styles.footerColTitle}>Programs</h4>
           <ul className={styles.footerLinks}>
             <li><Link href="/before-cybersecurity"><IconCompass size="1em" aria-hidden="true" /><span>Before Cybersecurity</span></Link></li>
-            <li><Link href="/ai-training"><IconBot size="1em" aria-hidden="true" /><span>AI Cybersecurity (6 Weeks)</span></Link></li>
+            <li><Link href="/ai-training"><IconBot size="1em" aria-hidden="true" /><span>Beginner Cybersecurity (6 Weeks)</span></Link></li>
             <li><Link href="/programs/ai-security"><IconShield size="1em" aria-hidden="true" /><span>AI Security and Reverse Engineering</span></Link></li>
             <li><Link href="/programs/professional"><IconShieldCheck size="1em" aria-hidden="true" /><span>16‑Week Professional</span></Link></li>
             <li><Link href="/programs/ethical-hacking"><IconBug size="1em" aria-hidden="true" /><span>Ethical Hacking</span></Link></li>

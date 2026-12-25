@@ -214,3 +214,28 @@
 .resetBtn:hover {
   background: #333;
 }
+
+.explain {
+  max-width: 720px;
+  margin: 3rem auto 0;
+  line-height: 1.65;
+}
+
+.explain h2 {
+  margin: 2rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+.explain dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.explain dd {
+  margin: 0.25rem 0 0;
+}
+
+.explain a {
+  color: inherit;
+  text-decoration: underline;
+}

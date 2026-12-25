@@ -146,17 +146,12 @@ export default function PenetrationTestingPage() {
             <AnimateOnScroll direction="up">
               <span className={styles.badge}>OFFENSIVE SECURITY</span>
               <h1 className={styles.heroTitle}>
-                Find Your <span className={styles.textAccent}>Vulnerabilities</span><br />
-                Before Hackers Do
+                Penetration Testing <span className={styles.textAccent}>Services</span> in Nigeria
               </h1>
               <p className={styles.heroSubtitle}>
                 Proactive security testing to identify and eliminate weaknesses in your web apps, networks, and cloud infrastructure.
               </p>
               
-              <div className={styles.threatStat}>
-                <AlertTriangle className={styles.threatIcon} />
-                <p><strong>60%</strong> of small and medium businesses close within 6 months of a successful cyberattack. Don't be a statistic.</p>
-              </div>
 
               <div className={styles.metaIcons}>
                 <div className={styles.metaIcon}><Terminal /> Web</div>

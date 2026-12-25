@@ -392,7 +392,7 @@ export default function AboutPage() {
           <div className="glass-panel" style={{ textAlign: 'center', padding: '4rem 2rem', background: 'linear-gradient(135deg, rgba(195, 21, 28, 0.1) 0%, rgba(7, 13, 26, 0.8) 100%)' }}>
             <h2 className={styles.sectionTitle}>Ready to Transform Your Career?</h2>
             <p className={styles.subtitle} style={{ marginBottom: '2rem' }}>
-              Join 300+ students, 100+ graduates who have launched successful cybersecurity careers.
+              See the courses, fees and start dates, or talk to us first.
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link href="/programs" className="premium-button">

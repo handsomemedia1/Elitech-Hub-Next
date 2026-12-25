@@ -6,16 +6,17 @@ import layoutStyles from '@/components/PageLayout.module.css';
 import styles from './professional.module.css';
 import { Crown, CheckCircle2, ChevronDown, ArrowRight, ArrowLeft, Award, Shield, Code, Target, Briefcase, Users, UserPlus, Network, FileSearch, Star, Clock, Calendar, BookOpen, Repeat } from '@/components/icons';
 
-import { getProfessionalStart } from '@/lib/cohort';
+import { getProfessionalLabel } from '@/lib/cohort';
+import TeacherCard from '@/components/TeacherCard';
 import NextClassPill from '@/components/NextClassPill';
 import ReviewStrip from '@/components/ReviewStrip';
 
 export const metadata = {
-  title: '16-Week Professional Cybersecurity Program',
-  description: 'A 16-week cybersecurity programme: 12 weeks of live training, then 4 weeks of internship experience, with Security+ and CEH preparation and mentorship.',
+  title: { absolute: 'Cybersecurity Training With Internship: 16 Weeks Live' },
+  description: '16-week cybersecurity training with an unpaid internship: 12 weeks of live online classes, then 4 weeks on a company task. ₦350,000, in 2 payments at most.',
   keywords: ['16 week cybersecurity program Nigeria', 'professional cybersecurity training Nigeria', 'cybersecurity career program Lagos', 'internship experience cybersecurity Nigeria', 'CompTIA Security+ training Nigeria', 'CEH certification Nigeria', 'cybersecurity mentorship Nigeria', 'cybersecurity career support Nigeria'],
   openGraph: {
-    title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',
+    title: 'Cybersecurity Training With Internship: 16 Weeks Live',
     description: 'A full cybersecurity programme for beginners. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
     url: 'https://www.elitechub.com/programs/professional',
     siteName: 'Elitech Hub',
@@ -32,7 +33,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: '16-Week Professional Cybersecurity Program Nigeria | Internship Experience | Elitech Hub',
+    title: 'Cybersecurity Training With Internship: 16 Weeks Live',
     description: 'A full cybersecurity programme for beginners. 12 weeks of training and 4 weeks of unpaid internship experience, CompTIA Security+, CEH preparation, 1-on-1 mentorship, and career support.',
     images: ['https://www.elitechub.com/images/og-default.jpg'],
   },
@@ -41,10 +42,49 @@ export const metadata = {
   },
 };
 
+const FAQS = [
+  {
+    q: 'Can I become a cybersecurity professional in just 16 weeks?',
+    a: 'Honestly, no. People study cybersecurity for 4 years at university, and some roles also ask for international certifications. This programme gives you the foundations, practice in a lab, finished projects and 4 weeks of internship experience. What you do with them after the course matters just as much.',
+  },
+  {
+    q: 'Will I get a job after the programme?',
+    a: 'We cannot promise that, and you should be careful with anyone who does. You finish with projects and an internship report to show, and we help you with your CV, LinkedIn and interview practice.',
+  },
+  {
+    q: 'What is a portfolio, and why does it matter?',
+    a: 'It is a collection of work an employer can look at: a lab you built, a script you wrote, a report from a test you did legally. A certificate says you attended. A portfolio shows what you can do.',
+  },
+  {
+    q: 'What if I don\'t know my specialization yet?',
+    a: 'That\'s perfectly normal. Our core methodology involves learning the basics and applying them first. Over the 16 weeks, you will be exposed to different domains like ethical hacking and network security, allowing you to discover what interests you before specializing.',
+  },
+  {
+    q: 'What happens after the training?',
+    a: 'After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support and a certificate employers can verify.',
+  },
+  {
+    q: 'Do I need prior IT experience for the 16-week program?',
+    a: 'No. You only need to be comfortable using a computer. We start from the fundamentals in Week 1 before moving to advanced topics.',
+  },
+  {
+    q: 'How does the internship experience work?',
+    a: 'After 12 weeks of training, the last 4 weeks are an unpaid internship. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV.',
+  },
+  {
+    q: 'Can I pay the fee in installments?',
+    a: 'Yes, in 2 payments at most. All payments are non-refundable, so ask us everything on WhatsApp before you pay.',
+  },
+  {
+    q: 'What certifications will I be prepared for?',
+    a: 'The curriculum prepares you for CompTIA Security+ and Certified Ethical Hacker (CEH), and covers some of the foundations for OSCP. Exam fees are separate.',
+  },
+];
+
 export const revalidate = 3600;
 
 export default async function ProfessionalProgramPage() {
-  const start = await getProfessionalStart();
+  const start = await getProfessionalLabel();
 
   const jsonLd = [
     {
@@ -103,64 +143,7 @@ export default async function ProfessionalProgramPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Can I become a cybersecurity professional in just 16 weeks?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Honestly, no. Training is an entry point. It gives you the foundational knowledge and basic practical skills required to start. True mastery requires continuous learning and practice. We bridge this gap by transitioning you into an internship to gain workflow experience.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What if I don\'t know my specialization yet?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'That\'s perfectly normal. Our core methodology involves learning the basics and applying them first. Over the 16 weeks, you will be exposed to different domains like ethical hacking and network security, allowing you to discover what interests you before specializing.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What happens after the training?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support and a certificate employers can verify.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do I need prior IT experience for the 16-week program?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. You only need to be comfortable using a computer. We start from the fundamentals in Week 1 before moving to advanced topics.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How does the internship experience work?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'After 12 weeks of training, the last 4 weeks are an unpaid internship. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I pay the fee in installments?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes! We offer flexible payment plans. You can pay in a maximum of two installments to make the investment more manageable while you learn.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What certifications will I be prepared for?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The curriculum prepares you for CompTIA Security+ and Certified Ethical Hacker (CEH), and covers some of the foundations for OSCP. Exam fees are separate.',
-          },
-        },
-      ],
+      mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
   ];
 
@@ -186,9 +169,9 @@ export default async function ProfessionalProgramPage() {
               <Crown className={styles.badgeIcon} />
               <span>16-WEEK PROFESSIONAL</span>
             </div>
-            <h1 className={styles.title}>16-Week Professional Cybersecurity Program</h1>
+            <h1 className={styles.title}>Cybersecurity Training With Internship Experience</h1>
             <p className={styles.subtitle}>
-              Training is an entry point, not the finish line. Build a solid foundation in 12 weeks of live, hands-on training, then 4 weeks of unpaid internship experience, with career support along the way.
+              Our 16-week professional programme starts from the basics. You get 12 weeks of live online classes, then 4 weeks of unpaid internship experience on a task from one of our partner companies. The fee is <PriceDisplay courseId="professional" fallback="₦350,000" />, in 2 payments at most.
             </p>
             
             <div className={styles.statCards}>
@@ -212,7 +195,7 @@ export default async function ProfessionalProgramPage() {
               </div>
             </div>
 
-            {start && <NextClassPill text={`Next class starts ${start.label}. Apply now`} href="/apply?program=prof16" />}
+            {start && <NextClassPill text={`Next class starts ${start}. Apply now`} href="/apply?program=prof16" />}
             <div className={styles.heroCta}>
               <Link href="/apply?program=prof16" className="premium-button">
                 Apply Now <ArrowRight size={18} />
@@ -327,6 +310,8 @@ export default async function ProfessionalProgramPage() {
           </AnimateOnScroll>
         </section>
 
+        <TeacherCard />
+
         {/* Certifications & Career Support */}
         <section className={styles.supportSection}>
           <div className={styles.supportGrid}>
@@ -413,74 +398,17 @@ export default async function ProfessionalProgramPage() {
             </div>
             
             <div className={styles.faqList}>
-              <details className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  Can I become a cybersecurity professional in just 16 weeks?
-                  <ChevronDown className={styles.faqIcon} />
-                </summary>
-                <div className={styles.faqContent}>
-                  Honestly, no. Training is an entry point. It gives you the foundational knowledge and basic practical skills required to start. True mastery requires continuous learning and practice. We bridge this gap by transitioning you into an internship to gain workflow experience.
-                </div>
-              </details>
-
-              <details className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  What if I do not know my specialization yet?
-                  <ChevronDown className={styles.faqIcon} />
-                </summary>
-                <div className={styles.faqContent}>
-                  That is perfectly normal. Our core methodology involves learning the basics and applying them first. Over the 16 weeks, you will be exposed to different domains like ethical hacking and network security, allowing you to discover what interests you before specializing.
-                </div>
-              </details>
-
-              <details className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  What happens after the training?
-                  <ChevronDown className={styles.faqIcon} />
-                </summary>
-                <div className={styles.faqContent}>
-                  After the 12 weeks of training, the last 4 weeks of the programme are your internship phase. Short-term training only introduces concepts; the internship bridges your learning to professional workflow experience. While we do not guarantee employment, we equip you with real-world project portfolios, career support and a certificate employers can verify.
-                </div>
-              </details>
-
-              <details className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  Do I need prior IT experience for the 16-week program?
-                  <ChevronDown className={styles.faqIcon} />
-                </summary>
-                <div className={styles.faqContent}>
-                  No. You only need to be comfortable using a computer. We start from the fundamentals in Week 1 before moving to advanced topics.
-                </div>
-              </details>
-
-              <details className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  How does the internship experience work?
-                  <ChevronDown className={styles.faqIcon} />
-                </summary>
-                <div className={styles.faqContent}>
-                  After 12 weeks of training, the last 4 weeks are an unpaid internship. You work online on a task from one of our partner companies, such as checking network security, troubleshooting a website or analysing malware. The task depends on what the company needs and what you have learned. If the real data is too sensitive, you start with simulated data. Then you write a report, which is endorsed and stamped, so you can add the work to your CV.
-                </div>
-              </details>
-
-              <details className={styles.faqItem}>
-                <summary className={styles.faqQuestion}>Can I pay the fee in installments? <ChevronDown size={20} /></summary>
-                <div className={styles.faqAnswer}>
-                  Yes, you can pay in a maximum of 2 installments. However, note that all payments made are strictly non-refundable once processed. We offer this flexibility to help you manage the cost of the program.
-                </div>
-              </details>
-
-              <details className={styles.faqItem}>
-                <summary className={styles.faqSummary}>
-                  What certifications will I be prepared for?
-                  <ChevronDown className={styles.faqIcon} />
-                </summary>
-                <div className={styles.faqContent}>
-                  The curriculum prepares you for CompTIA Security+ and Certified Ethical Hacker (CEH), and covers some of the foundations for OSCP. Exam fees are separate. Note that exam voucher fees are separate from the tuition.
-                </div>
-              </details>
+              {FAQS.map((f) => (
+                <details key={f.q} className={styles.faqItem}>
+                  <summary className={styles.faqSummary}>
+                    {f.q}
+                    <ChevronDown className={styles.faqIcon} />
+                  </summary>
+                  <div className={styles.faqContent}>{f.a}</div>
+                </details>
+              ))}
             </div>
-            
+
             <div style={{ textAlign: 'center', marginTop: '2rem' }}>
               <Link href="/faq" style={{ color: 'var(--brand-primary)', textDecoration: 'underline' }}>View Full FAQ</Link>
             </div>
@@ -492,8 +420,8 @@ export default async function ProfessionalProgramPage() {
         {/* Bottom CTA */}
         <section className={styles.bottomCta}>
           <AnimateOnScroll direction="fade">
-            <h2>Ready to transform your career?</h2>
-            <p>Join the next cohort of cybersecurity professionals. Spaces are strictly limited to ensure personalized attention.</p>
+            <h2>Still deciding?</h2>
+            <p>{start ? `The next class is planned for ${start.replace('around ', '')}. ` : ''}Tell us your level and your work hours, and we will tell you honestly if this programme or a shorter one fits you.</p>
             <div className={styles.ctaButtonGroup}>
               <Link href="/apply?program=prof16" className={`${layoutStyles.btn} ${layoutStyles.btnPrimary} ${styles.primaryCta}`}>
                 Apply Now <ArrowRight className={styles.btnIcon} />

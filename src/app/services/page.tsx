@@ -199,135 +199,38 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* === SERVICES HUB CARDS — link to dedicated sub-pages === */}
-      <section style={{ padding: '3rem 5% 0' }}>
-        <AnimateOnScroll direction="fade">
-          <p style={{ textAlign: 'center', color: 'var(--color-accent-bright)', fontWeight: 800, letterSpacing: '0.15em', fontSize: '0.8rem', marginBottom: '0.5rem' }}>EXPLORE BY SERVICE</p>
-          <h2 style={{ textAlign: 'center', color: 'white', fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)', fontWeight: 800, marginBottom: '2rem' }}>Every service has its own dedicated page with full details, pricing, and FAQs.</h2>
-        </AnimateOnScroll>
-        <AnimateOnScroll direction="up">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem', maxWidth: '1100px', margin: '0 auto 1rem' }}>
-            <HubCard href="/services/web-development" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Web Development" sub="Custom websites & web apps" color="#3b82f6" />
-            <HubCard href="/services/ai-chatbots" icon={<IconBot size="1em" aria-hidden="true" />} label="AI Chatbots & Agents" sub="GPT-4, Claude, Gemini apps" color="#a855f7" />
-            <HubCard href="/services/penetration-testing" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Penetration Testing" sub="Web, network, mobile, cloud" color="#ef4444" />
-            <HubCard href="/services/custom-scripts" icon={<IconLaptop size="1em" aria-hidden="true" />} label="Custom Scripts" sub="Python, PowerShell, Bash" color="#10b981" />
-            <HubCard href="/services/business-website" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Business Websites" sub="From ₦250,000" color="#3b82f6" />
-            <HubCard href="/services/online-store" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Online Stores" sub="From ₦1,200,000" color="#3b82f6" />
-            <HubCard href="/services/school-website" icon={<IconGlobe size="1em" aria-hidden="true" />} label="School Websites" sub="Websites and portals" color="#3b82f6" />
-            <HubCard href="/services/website-maintenance" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Website Maintenance" sub="From ₦50,000 a month" color="#3b82f6" />
-          </div>
-        </AnimateOnScroll>
-      </section>
-
       {/* Hero */}
       <section className={layoutStyles.pageHero}>
         <AnimateOnScroll direction="fade" delay={200}>
           <span className={layoutStyles.pageHeroLabel} style={{ color: '#ef4444' }}>Our Services</span>
           <h1 className={layoutStyles.pageHeroTitle}>
-            Complete <span className="text-gradient-primary">Cybersecurity</span> Solutions
+            <span className="text-gradient-primary">Cybersecurity, Website and AI</span> Services in Nigeria
           </h1>
           <p className={layoutStyles.pageHeroSub}>
-            From education and training to security consulting and cutting-edge research — we cover all aspects of cybersecurity.
+            We build websites and chatbots, test systems for weaknesses and train staff. Choose what you need below. The starting prices are on the cards.
           </p>
-          <div className={styles.heroFeature}>
-            <div className={styles.heroFeatureItem}>
-              <div className={styles.heroFeatureIcon} style={{ color: '#ef4444' }}><GraduationCap size={24} /></div>
-              <div className={styles.heroFeatureText}>
-                <strong>Education</strong>
-                <span>World-class Training</span>
-              </div>
-            </div>
-            <div className={styles.heroFeatureItem}>
-              <div className={styles.heroFeatureIcon} style={{ color: '#10b981' }}><ShieldCheck size={24} /></div>
-              <div className={styles.heroFeatureText}>
-                <strong>Security</strong>
-                <span>Expert Consulting</span>
-              </div>
-            </div>
-          </div>
         </AnimateOnScroll>
       </section>
 
-      {/* The Cost of Inaction */}
-      <section className={styles.costSection}>
+      {/* === SERVICES HUB CARDS — link to dedicated sub-pages === */}
+      <section style={{ padding: '3rem 5% 0' }}>
+        <AnimateOnScroll direction="fade">
+          <p style={{ textAlign: 'center', color: 'var(--color-accent-bright)', fontWeight: 800, letterSpacing: '0.15em', fontSize: '0.8rem', marginBottom: '0.5rem' }}>EXPLORE BY SERVICE</p>
+          <h2 style={{ textAlign: 'center', color: 'white', fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)', fontWeight: 800, marginBottom: '2rem' }}>What do you need help with?</h2>
+        </AnimateOnScroll>
         <AnimateOnScroll direction="up">
-          <div className={styles.sectionHeader}>
-            <span className={styles.hardTruthLabel}>THE HARD TRUTH</span>
-            <h2 className={styles.sectionTitle}>
-              Cybersecurity is Not an Expense.<br />
-              <span className={styles.textGradientRed}>It's the Cost of Doing Business.</span>
-            </h2>
-            <p className={styles.sectionDesc}>
-              Most organizations wait until they are breached to take security seriously. By then, the damage is catastrophic. Let's look at the real numbers for a typical mid-sized African enterprise.
-            </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem', maxWidth: '1100px', margin: '0 auto 1rem' }}>
+            <HubCard href="/services/web-development" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Web Development" sub="From ₦250,000" color="#3b82f6" />
+            <HubCard href="/services/ai-chatbots" icon={<IconBot size="1em" aria-hidden="true" />} label="AI Chatbots & Agents" sub="From ₦300,000" color="#a855f7" />
+            <HubCard href="/services/penetration-testing" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Penetration Testing" sub="From ₦300,000" color="#ef4444" />
+            <HubCard href="/services/custom-scripts" icon={<IconLaptop size="1em" aria-hidden="true" />} label="Custom Scripts" sub="From ₦300,000" color="#10b981" />
+            <HubCard href="/services/business-website" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Business Websites" sub="From ₦250,000" color="#3b82f6" />
+            <HubCard href="/services/online-store" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Online Stores" sub="From ₦1,200,000" color="#3b82f6" />
+            <HubCard href="/services/school-website" icon={<IconGlobe size="1em" aria-hidden="true" />} label="School Websites" sub="From ₦250,000" color="#3b82f6" />
+            <HubCard href="/services/website-maintenance" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Website Maintenance" sub="From ₦50,000 a month" color="#3b82f6" />
+            <HubCard href="/programs/corporate-training" icon={<GraduationCap size="1em" aria-hidden="true" />} label="Staff Training" sub="Priced for your team" color="#f59e0b" />
           </div>
         </AnimateOnScroll>
-
-        <div className={styles.grid2Col}>
-          {/* The Cost of a Breach */}
-          <AnimateOnScroll direction="left" delay={100}>
-            <div className={styles.riskCard}>
-              <div className={styles.riskIndicator}></div>
-              <h3 className={styles.riskCardTitle}>
-                <Skull className={styles.iconRed} size={28} /> The Cost of Inaction
-              </h3>
-              <ul className={styles.riskList}>
-                <li>
-                  <span>Average Ransomware Demand</span>
-                  <strong className={styles.textRed}>$1.5M+</strong>
-                </li>
-                <li>
-                  <span>System Downtime (Days)</span>
-                  <strong className={styles.textRed}>21 Days</strong>
-                </li>
-                <li>
-                  <span>Regulatory Fines (NDPR/GDPR)</span>
-                  <strong className={styles.textRed}>Up to 2% Revenue</strong>
-                </li>
-                <li>
-                  <span>Reputation Damage</span>
-                  <strong className={styles.textRed}>Immeasurable</strong>
-                </li>
-              </ul>
-              <div className={styles.riskTotal}>
-                Total Risk: Substantial
-              </div>
-            </div>
-          </AnimateOnScroll>
-
-          {/* The Investment */}
-          <AnimateOnScroll direction="right" delay={300}>
-            <div className={styles.investCard}>
-              <div className={styles.investIndicator}></div>
-              <h3 className={styles.investCardTitle}>
-                <Shield className={styles.iconGreen} size={28} /> The Investment
-              </h3>
-              <ul className={styles.investList}>
-                <li>
-                  <span>Corporate Awareness Training</span>
-                  <strong className={styles.textGreen}>Fractional</strong>
-                </li>
-                <li>
-                  <span>Annual Penetration Testing</span>
-                  <strong className={styles.textGreen}>Predictable</strong>
-                </li>
-                <li>
-                  <span>Continuous Monitoring (vCISO)</span>
-                  <strong className={styles.textGreen}>Budgeted</strong>
-                </li>
-                <li>
-                  <span>Client Trust & Compliance</span>
-                  <strong className={styles.textGreen}>Verified</strong>
-                </li>
-              </ul>
-              <div className={styles.investTotal}>
-                <Link href="/contact">
-                  Secure Your Assets <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
-          </AnimateOnScroll>
-        </div>
       </section>
 
       {/* Main Services */}

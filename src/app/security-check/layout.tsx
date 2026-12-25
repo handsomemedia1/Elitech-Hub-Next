@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Free Domain & Email Security Health Check',
-  description: 'Instantly check your company domain and email security posture. Assess SPF, DMARC, DKIM, MX configuration, and SSL vulnerabilities for Nigerian businesses.',
+  title: 'Free Domain and Email Security Check',
+  description: 'Check if strangers can send email in your company name. This free tool reads your public SPF, DMARC and website security settings and changes nothing.',
   alternates: {
     canonical: 'https://www.elitechub.com/security-check',
   },
   openGraph: {
-    title: 'Free Domain & Email Security Health Check',
-    description: 'Instantly check your company domain and email security posture. Assess SPF, DMARC, DKIM, and SSL resilience.',
+    title: 'Free Domain and Email Security Check',
+    description: 'Check if strangers can send email in your company name. This free tool reads your public SPF, DMARC and website security settings and changes nothing.',
     url: 'https://www.elitechub.com/security-check',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free Domain & Email Security Health Check',
-    description: 'Audit your domain for email spoofing and DNS security vulnerabilities.',
+    title: 'Free Domain and Email Security Check',
+    description: 'Check if strangers can send email in your company name. This free tool reads your public SPF, DMARC and website security settings and changes nothing.',
     images: ['https://www.elitechub.com/images/og-default.jpg'],
   },
 };

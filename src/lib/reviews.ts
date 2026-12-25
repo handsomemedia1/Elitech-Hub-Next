@@ -52,7 +52,8 @@ export function withoutCopies<T extends { quote: string }>(reviews: T[]): T[] {
 
 /**
  * Approved reviews for the given services, or the featured ones when none are
- * given. Featured reviews come first, then the order the services are listed in.
+ * given. They follow the order the services are listed in, so a course page shows
+ * its own students first. Within one service, featured reviews come first.
  */
 export async function getReviews(services?: readonly ReviewServiceId[], limit = 3): Promise<Review[]> {
   const { data, error } = await getSupabaseServerClient()
@@ -66,7 +67,7 @@ export async function getReviews(services?: readonly ReviewServiceId[], limit = 
   if (!services) return reviews.filter((r) => r.featured).slice(0, limit);
 
   const labels: string[] = services.map((id) => REVIEW_SERVICES.find((s) => s.id === id)!.label);
-  const place = (r: Review) => (r.featured ? -1 : labels.indexOf(r.relationship_context || ''));
+  const place = (r: Review) => labels.indexOf(r.relationship_context || '') * 2 + (r.featured ? 0 : 1);
   return reviews
     .filter((r) => labels.includes(r.relationship_context || '') && (r.featured || r.quote.length >= MIN_LENGTH))
     .sort((a, b) => place(a) - place(b))

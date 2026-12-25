@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
+import ReviewStrip from '@/components/ReviewStrip';
+import { COURSE_REVIEWS } from '@/lib/reviews';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,17 +10,20 @@ import { LinkedinLogo, PhosphorGlobe } from '@/components/PhosphorIcons';
 import { ChatCircleText } from '@phosphor-icons/react/ssr';
 
 export const metadata: Metadata = {
-  title: 'Elijah Adeyeye - Founder & Lead Instructor',
-  description: 'Profile of Elijah Adeyeye, Founder of Elitech Hub. Expert in Behavioral Cybersecurity, Data Analysis, and digital security.',
+  title: { absolute: 'Elijah Adeyeye: Cybersecurity Teacher and Founder' },
+  description: 'Elijah Adeyeye founded Elitech Hub and has taught cybersecurity since 2024. See his background, how he teaches and the live courses he runs in Nigeria.',
   alternates: { canonical: 'https://www.elitechub.com/founder' },
   openGraph: {
-    title: 'Elijah Adeyeye - Founder & Lead Instructor | Elitech Hub',
-    description: 'Profile of Elijah Adeyeye, Founder of Elitech Hub. Expert in Behavioral Cybersecurity, Data Analysis, and digital security.',
+    title: 'Elijah Adeyeye: Cybersecurity Teacher and Founder',
+    description: 'Elijah Adeyeye founded Elitech Hub and has taught cybersecurity since 2024. See his background, how he teaches and the live courses he runs in Nigeria.',
     url: 'https://www.elitechub.com/founder',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg' }],
     type: 'profile',
   },
 };
+
+// Refresh hourly, so new reviews show up.
+export const revalidate = 3600;
 
 export default function FounderPage() {
   const jsonLd = {
@@ -91,13 +96,13 @@ export default function FounderPage() {
             <AnimateOnScroll direction="right" delay={200}>
               <div>
                 <h2 style={{ fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--color-text-primary)' }}>
-                  Behavioral <span className="text-accent">Cybersecurity</span> Expert
+                  He teaches <span className="text-accent">cybersecurity</span> and studies how people behave
                 </h2>
                 <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
-                  With a unique background in <strong>Guidance and Counselling</strong> from the University of Ibadan paired with advanced certifications in <strong>Cybersecurity and Data Analysis</strong>, Elijah approaches digital security through a behavioral lens.
+                  Elijah founded Elitech Hub in Ibadan and has taught cybersecurity since 2024. He first taught and mentored for other organisations, then started his own classes. He has a B.Sc. in <strong>Guidance and Counselling</strong> from the University of Ibadan, with further training in <strong>cybersecurity and data analysis</strong>.
                 </p>
                 <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
-                  His interdisciplinary approach enables him to see connections where others don't. He firmly believes that understanding human behavior is the key to predicting and preventing cyber threats.
+                  Many attacks start with a person, not a computer: a call, a message, a promise. That is why he teaches how scammers think as well as how systems work.
                 </p>
                 
                 <div style={{ padding: '2rem', borderLeft: '4px solid var(--color-accent)', background: 'var(--color-bg-panel)', borderRadius: '0 12px 12px 0', marginBottom: '2rem', fontStyle: 'italic', color: 'var(--color-text-primary)', fontSize: '1.2rem' }}>
@@ -121,6 +126,26 @@ export default function FounderPage() {
         </div>
       </section>
 
+      <section className="container" style={{ paddingBottom: '4rem', maxWidth: '900px' }}>
+        <h2 style={{ fontSize: '1.75rem', marginBottom: '1rem', color: 'var(--color-text-primary)' }}>How he learned, and how he teaches</h2>
+        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.8, marginBottom: '1rem' }}>
+          Elijah started on a small laptop with 32GB of storage and less than 4GB of RAM. It could not install Python, so he practised PowerShell with what Windows already had and wrote Python in a browser. He collected certificates quickly and still found he was not good yet, because learning needs practice. So his classes are live, with labs, and you build things.
+        </p>
+        <h2 style={{ fontSize: '1.75rem', margin: '2rem 0 1rem', color: 'var(--color-text-primary)' }}>What he will tell you before you pay</h2>
+        <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.8, marginBottom: '1rem' }}>
+          Many people hope to finish a short course and get a job at once. Elijah will not promise you that. People study cybersecurity for 4 years at university, and some roles also need international certifications. A good course puts you on the right path, and your practice takes you further.
+        </p>
+        <h2 style={{ fontSize: '1.75rem', margin: '2rem 0 1rem', color: 'var(--color-text-primary)' }}>Learn with him</h2>
+        <ul style={{ color: 'var(--color-text-secondary)', lineHeight: 2, paddingLeft: '1.25rem', margin: 0 }}>
+          <li><Link href="/ai-training" style={{ textDecoration: 'underline' }}>Beginner cybersecurity course</Link>, 6 weeks</li>
+          <li><Link href="/programs/ai-security" style={{ textDecoration: 'underline' }}>AI security and reverse engineering course</Link>, 8 weeks</li>
+          <li><Link href="/programs/professional" style={{ textDecoration: 'underline' }}>Cybersecurity training with internship</Link>, 16 weeks</li>
+          <li><Link href="/coaching" style={{ textDecoration: 'underline' }}>One-to-one cybersecurity mentorship</Link></li>
+        </ul>
+      </section>
+
+      <ReviewStrip services={COURSE_REVIEWS} title="What his students say" />
+
       {/* EXPERTISE & PROJECTS */}
       <section className="container" style={{ paddingBottom: '4rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
@@ -134,7 +159,7 @@ export default function FounderPage() {
                 <li>
                   <div style={{ fontWeight: '600', color: 'var(--color-text-primary)', fontSize: '1.1rem' }}>Founder & Lead Instructor</div>
                   <div style={{ color: 'var(--color-accent)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Elitech Hub</div>
-                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: '1.6' }}>Leading cybersecurity training initiatives, curriculum development, and fostering Africa's next generation of digital defenders.</p>
+                  <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: '1.6' }}>Plans and teaches the live courses, mentors students one-to-one, and works on websites and security checks for clients.</p>
                 </li>
                 {/* Additional experiences can be populated here */}
               </ul>

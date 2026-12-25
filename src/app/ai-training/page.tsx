@@ -6,6 +6,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import Link from 'next/link';
 import PriceDisplay from '@/components/PriceDisplay';
 import { getNextCohort } from '@/lib/cohort';
+import TeacherCard from '@/components/TeacherCard';
 import ReviewStrip from '@/components/ReviewStrip';
 import { COURSE_REVIEWS } from '@/lib/reviews';
 import { 
@@ -15,9 +16,9 @@ import {
 } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'AI-Powered Cybersecurity Course (6 Weeks)',
+  title: { absolute: 'Beginner Cybersecurity Course Online: 6 Weeks, ₦100,000' },
   description:
-    'Learn AI-powered cybersecurity online: 4 weeks of live classes, then 2 weeks of internship experience. PowerShell, Python, Linux and AI security. ₦100,000.',
+    'A beginner cybersecurity course with live online classes. Learn Linux, PowerShell, Python and AI security in 4 weeks, then 2 weeks of unpaid internship.',
   keywords: [
     'AI cybersecurity training Nigeria',
     'AI powered cybersecurity course',
@@ -30,15 +31,15 @@ export const metadata: Metadata = {
     'automated threat detection course Nigeria',
   ],
   openGraph: {
-    title: 'AI Powered Cybersecurity Training | 6 Weeks | ₦100,000 | Elitech Hub Nigeria',
-    description: 'Live online classes: PowerShell, Python, Ubuntu and AI security systems. Beginner friendly, with a certificate and internship experience.',
+    title: 'Beginner Cybersecurity Course Online: 6 Weeks, ₦100,000',
+    description: 'A beginner cybersecurity course with live online classes. Learn Linux, PowerShell, Python and AI security in 4 weeks, then 2 weeks of unpaid internship.',
     url: 'https://www.elitechub.com/ai-training',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
     images: [{ url: 'https://www.elitechub.com/images/og-default.jpg', width: 1200, height: 630 }],
     type: 'website',
   },
-  twitter: { card: 'summary_large_image', title: 'AI-Powered Cybersecurity Course, ₦100,000 | Elitech Hub', site: '@ElitechHub' },
+  twitter: { card: 'summary_large_image', title: 'Beginner Cybersecurity Course Online: 6 Weeks, ₦100,000', site: '@ElitechHub' },
   alternates: { canonical: 'https://www.elitechub.com/ai-training' },
 };
 
@@ -49,6 +50,14 @@ const FAQS = [
   {
     q: 'Can I become a cybersecurity professional in just 6 weeks?',
     a: 'Honestly, no. Six weeks is an entry point. Four weeks of training give you the foundations and basic practical skills, and two weeks of internship experience help you put them to work. Real mastery takes continued learning and practice.',
+  },
+  {
+    q: "What is the advantage of a 6-week course if it won't get me a job by itself?",
+    a: 'You stop learning alone and at random. You finish able to use the Linux and PowerShell command line, write small Python scripts and explain what you built. You also find out if cybersecurity is really for you before you spend more time and money. People study this field for 4 years at university, and some roles ask for international certifications, so be careful with anyone who promises you a job after 6 weeks.',
+  },
+  {
+    q: 'What should I do after this course?',
+    a: 'Keep practising, build one or two projects of your own and choose an area you enjoy. If you want to continue with us, the 16-week programme goes deeper into attacking and defending systems, and the 8-week course focuses on AI security.',
   },
   {
     q: 'Do I need prior experience?',
@@ -126,14 +135,13 @@ export default async function AITrainingPage() {
         <div className={styles.heroContent}>
           <AnimateOnScroll>
             <div className={styles.badge}>
-              <Zap size={14} /> 6-WEEK LIVE COURSE
+              <Zap size={14} /> 6-WEEK AI-POWERED CYBERSECURITY
             </div>
             <h1 className={styles.heroTitle}>
-              Learn <span className={styles.highlightCyan}>AI Powered</span><br />
-              <span className={styles.highlightRed}>Cybersecurity</span>
+              <span className={styles.highlightCyan}>Beginner</span> Cybersecurity Course, <span className={styles.highlightRed}>Live Online</span>
             </h1>
             <p className={styles.heroDesc}>
-              Start from zero with 4 weeks of live training, then spend 2 weeks applying it through unpaid internship experience.
+              Start from zero. Spend 4 weeks in live classes learning Linux, PowerShell, Python and how AI is used in security, then 2 weeks applying it through unpaid internship experience. The fee is <PriceDisplay courseId="ai_training" fallback="₦100,000" />, paid once.
             </p>
             
             <div className={styles.heroMeta}>
@@ -238,9 +246,9 @@ export default async function AITrainingPage() {
               <div className={styles.currPhase}>
                 <div className={styles.phaseHeader}>Training 1: Foundations</div>
                 <ul className={styles.currList}>
-                  <li><ChevronRight size={18} /> Linux / Ubuntu CLI Mastery</li>
+                  <li><ChevronRight size={18} /> Linux / Ubuntu Command Line</li>
                   <li><ChevronRight size={18} /> PowerShell Administration</li>
-                  <li><ChevronRight size={18} /> Advanced Networking Basics</li>
+                  <li><ChevronRight size={18} /> Networking Basics</li>
                   <li><ChevronRight size={18} /> Systems Architecture</li>
                 </ul>
               </div>
@@ -275,6 +283,8 @@ export default async function AITrainingPage() {
           </div>
         </section>
       </AnimateOnScroll>
+
+      <TeacherCard />
 
       {/* Pricing */}
       <AnimateOnScroll>

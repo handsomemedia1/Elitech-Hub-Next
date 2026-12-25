@@ -8,6 +8,7 @@ import type { MoneyPageData, MoneySection } from '@/data/moneyPages';
 import { getPublishedOrDueFilter } from '@/lib/blog-visibility';
 import { getNextCohort } from '@/lib/cohort';
 import { COURSE_REVIEWS, type ReviewServiceId } from '@/lib/reviews';
+import TeacherCard from '@/components/TeacherCard';
 import ReviewStrip from '@/components/ReviewStrip';
 import { getSupabaseServerClient } from '@/lib/supabase';
 import styles from './money.module.css';
@@ -18,6 +19,7 @@ const PHONE = '2347081968062';
 /** Pages whose reviews are not simply "a course" or "a website". */
 const PAGE_REVIEWS: Record<string, { services: ReviewServiceId[]; title: string }> = {
   '/programs/ethical-hacking': { services: ['past-class', '16-week', 'mentoring'], title: 'What our students say' },
+  '/programs/corporate-training': { services: ['corporate'], title: 'What our training clients say' },
 };
 
 export function moneyMetadata(page: MoneyPageData): Metadata {
@@ -209,11 +211,13 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
           url,
           provider,
           areaServed: { '@type': s.area === 'Nigeria' ? 'Country' : 'City', name: s.area },
-          offers: {
-            '@type': 'Offer',
-            url,
-            priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'NGN' },
-          },
+          ...(s.price && {
+            offers: {
+              '@type': 'Offer',
+              url,
+              priceSpecification: { '@type': 'PriceSpecification', minPrice: s.price, priceCurrency: 'NGN' },
+            },
+          }),
         },
     {
       '@context': 'https://schema.org',
@@ -268,6 +272,8 @@ export default async function MoneyPage({ page }: { page: MoneyPageData }) {
           </div>
         </section>
       ))}
+
+      {page.showTeacher && <TeacherCard />}
 
       <ReviewStrip
         services={reviews.services}

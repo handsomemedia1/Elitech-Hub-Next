@@ -9,7 +9,11 @@ import { WhatsappLogo } from '@/components/icons';
 import layoutStyles from '@/components/PageLayout.module.css';
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 import PriceDisplay from '@/components/PriceDisplay';
-import { getNextCohort, getProfessionalStart } from '@/lib/cohort';
+import { getNextCohort, getProfessionalLabel } from '@/lib/cohort';
+import TeacherCard from '@/components/TeacherCard';
+import ReviewStrip from '@/components/ReviewStrip';
+import { COURSE_REVIEWS } from '@/lib/reviews';
+import table from '@/components/money/money.module.css';
 import NextClassPill from '@/components/NextClassPill';
 import { 
   GraduationCap, ShieldCheck, Briefcase, Zap, Crown, Building2, 
@@ -25,9 +29,9 @@ const ADMISSIONS_MESSAGE =
   "Hi Elitech Hub, I'm interested in your cybersecurity programs. Can you tell me about the next cohort, fees and payment options?";
 
 export const metadata = {
-  title: 'Cybersecurity Programs & Training in Nigeria',
+  title: { absolute: 'Cybersecurity Courses in Nigeria: Fees and Start Dates' },
   description:
-    "Compare Elitech Hub's 6, 8 and 16-week cybersecurity programmes: live online classes, labs, mentoring and internship experience, from ₦100,000.",
+    'Compare three live online cybersecurity courses in Nigeria: 6 weeks for ₦100,000, 8 weeks for ₦200,000 and 16 weeks for ₦350,000, with start dates.',
   keywords: [
     // LOCAL (high-intent, low competition)
     'cybersecurity training in Lagos',
@@ -61,9 +65,9 @@ export const metadata = {
     'cybersecurity certification Nigeria cost',
   ],
   openGraph: {
-    title: 'Cybersecurity Programs & Training in Nigeria | Internship Experience',
+    title: 'Cybersecurity Courses in Nigeria: Fees and Start Dates',
     description:
-      'Join Nigeria\'s premier cybersecurity training platform. Live attack simulations, real tools, AI-powered security curriculum. No experience required.',
+      'Compare three live online cybersecurity courses in Nigeria: 6 weeks for ₦100,000, 8 weeks for ₦200,000 and 16 weeks for ₦350,000, with start dates.',
     url: 'https://www.elitechub.com/programs',
     siteName: 'Elitech Hub',
     locale: 'en_NG',
@@ -79,9 +83,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cybersecurity Programs in Nigeria — Gain Practical Experience',
+    title: 'Cybersecurity Courses in Nigeria: Fees and Start Dates',
     description:
-      'The premier cybersecurity bootcamp in Nigeria with practical internship experience. Enroll today.',
+      'Compare three live online cybersecurity courses in Nigeria: 6 weeks for ₦100,000, 8 weeks for ₦200,000 and 16 weeks for ₦350,000, with start dates.',
     images: ['https://www.elitechub.com/images/og-default.jpg'],
   },
   alternates: {
@@ -94,7 +98,7 @@ export const metadata = {
 export const revalidate = 3600;
 
 export default async function ProgramsPage() {
-  const [cohort, professional] = await Promise.all([getNextCohort(), getProfessionalStart()]);
+  const [cohort, professional] = await Promise.all([getNextCohort(), getProfessionalLabel()]);
   const jsonLd = [
     // ——— COURSE 1: AI 6-Week with pricing ———
     {
@@ -173,7 +177,7 @@ export default async function ProgramsPage() {
       '@id': 'https://www.elitechub.com/programs#prof16',
       name: '16-Week Professional Cybersecurity Programme',
       description:
-        'Nigeria\'s most comprehensive cybersecurity career program: 12 weeks of training and 4 weeks of unpaid internship experience, 1-on-1 mentorship, CompTIA Security+, CEH, and OSCP preparation.',
+        'A 16-week cybersecurity programme: 12 weeks of training and 4 weeks of unpaid internship experience, 1-on-1 mentorship, CompTIA Security+, CEH, and OSCP preparation.',
       url: 'https://www.elitechub.com/programs/professional',
       image: 'https://www.elitechub.com/images/og-default.jpg',
       inLanguage: 'en',
@@ -269,10 +273,10 @@ export default async function ProgramsPage() {
         <AnimateOnScroll direction="fade" delay={200}>
           <div className={styles.badge}><GraduationCap size={16} /> TRAINING PROGRAMS</div>
           <h1 className={layoutStyles.pageHeroTitle}>
-            Choose Your <span className="text-gradient-primary">Career Path</span>
+            <span className="text-gradient-primary">Cybersecurity Courses</span> in Nigeria and Their Fees
           </h1>
           <p className={layoutStyles.pageHeroSub}>
-            Three programs. One goal: build skills you can prove.
+            Three live online courses, from ₦100,000. See the fee, the length, the start date and who each one is for before you message us.
           </p>
           {cohort && <div style={{ marginTop: '1.5rem' }}><NextClassPill text={`6 and 8-week classes start ${cohort.label}. Apply now`} /></div>}
           <div style={{ display: 'flex', justifyContent: 'center', margin: '1.5rem 0 0.5rem' }}>
@@ -280,101 +284,89 @@ export default async function ProgramsPage() {
               <WhatsappLogo size={18} aria-hidden="true" /> Not sure which program? Chat with admissions
             </WhatsAppLink>
           </div>
-          <div className={styles.heroStats}>
-            <div className={styles.statCard}>
-              <div className={styles.statIcon} style={{ color: '#10b981' }}><ShieldCheck size={28} /></div>
-              <div className={styles.statText}>
-                <div className={styles.statNumber}>Internship</div>
-                <div className={styles.statLabel}>Experience included</div>
-              </div>
-            </div>
-            <div className={styles.statCard}>
-              <div className={styles.statIcon} style={{ color: '#3b82f6' }}><Briefcase size={28} /></div>
-              <div className={styles.statText}>
-                <div className={styles.statNumber}>Hands-on</div>
-                <div className={styles.statLabel}>Labs every week</div>
-              </div>
-            </div>
-          </div>
         </AnimateOnScroll>
       </section>
 
       <div className={styles.programsContainer}>
-        {/* === PROGRAM HUB CARDS — links to dedicated sub-pages === */}
         <section className={layoutStyles.section}>
-          <AnimateOnScroll direction="fade">
-            <div className={styles.hubIntro}>
-              <p className={styles.hubLabel}>CHOOSE YOUR PROGRAM</p>
-              <h2 className={styles.hubTitle}>Each program has its own dedicated page with full curriculum, pricing, and FAQs.</h2>
+          <div className={table.container}>
+            <div className={table.heading}>
+              <h2>Course fees, length and start dates</h2>
+              <p>Every course is live and online, and your class votes on the days and times. Classes are recorded in case you miss one.</p>
             </div>
-          </AnimateOnScroll>
-          <div className={styles.hubGrid}>
-            <AnimateOnScroll direction="left" delay={100}>
-              <Link href="/ai-training" className={styles.hubCard}>
-                <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #06b6d4, #0891b2)' }}><Zap size={28} /></div>
-                <div className={styles.hubCardBadge}>AI-POWERED</div>
-                <h3>AI-Powered Cybersecurity Programme</h3>
-                <p>4 Weeks Training + 2 Weeks Internship · <PriceDisplay courseId="ai_training" fallback="₦100,000" /></p>
-                <ul className={styles.hubCardFeatures}>
-                  <li><CheckCircle2 size={14} color="#06b6d4" /> Python, PowerShell &amp; Linux</li>
-                  <li><CheckCircle2 size={14} color="#06b6d4" /> Autonomous AI security systems</li>
-                  <li><CheckCircle2 size={14} color="#06b6d4" /> Unpaid internship experience</li>
-                </ul>
-                <span className={styles.hubCardCta}>View Programme <ChevronRight size={16} /></span>
-              </Link>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll direction="up" delay={150}>
-              <Link href="/programs/ai-security" className={styles.hubCard}>
-                <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)' }}><Shield size={28} /></div>
-                <div className={styles.hubCardBadge} style={{ background: '#7c3aed' }}>AI SECURITY</div>
-                <h3>AI Security and Reverse Engineering</h3>
-                <p>6 Weeks Training + 2 Weeks Internship · <PriceDisplay courseId="ai_security" fallback="₦200,000" /></p>
-                <ul className={styles.hubCardFeatures}>
-                  <li><CheckCircle2 size={14} color="#8b5cf6" /> Reverse engineering with Ghidra</li>
-                  <li><CheckCircle2 size={14} color="#8b5cf6" /> LLM &amp; agentic attack defense</li>
-                  <li><CheckCircle2 size={14} color="#8b5cf6" /> Binary analysis &amp; security auditing</li>
-                </ul>
-                <span className={styles.hubCardCta}>View Details &amp; Enroll <ChevronRight size={16} /></span>
-              </Link>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll direction="up" delay={200}>
-              <Link href="/programs/professional" className={`${styles.hubCard} ${styles.hubCardFeatured}`}>
-                <div className={styles.hubCardMostPopular}>MOST POPULAR</div>
-                <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #7c3aed, #4c1d95)' }}><Crown size={28} /></div>
-                <div className={styles.hubCardBadge} style={{ background: '#3b82f6' }}>RECOMMENDED</div>
-                <h3>16-Week Professional Programme</h3>
-                <p>12 Weeks Training + 4 Weeks Internship · <PriceDisplay courseId="professional" fallback="₦350,000" /></p>
-                <ul className={styles.hubCardFeatures}>
-                  <li><CheckCircle2 size={14} color="#a855f7" /> 1-on-1 mentorship</li>
-                  <li><CheckCircle2 size={14} color="#a855f7" /> CompTIA, CEH, OSCP prep</li>
-                  <li><CheckCircle2 size={14} color="#a855f7" /> Practical internship experience</li>
-                </ul>
-                <span className={styles.hubCardCta}>View Full Programme <ChevronRight size={16} /></span>
-              </Link>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll direction="right" delay={300}>
-              <Link href="/programs/corporate-training" className={styles.hubCard}>
-                <div className={styles.hubCardIcon} style={{ background: 'linear-gradient(135deg, #0891b2, #0e7490)' }}><Building2 size={28} /></div>
-                <div className={styles.hubCardBadge}>FOR TEAMS</div>
-                <h3>Corporate Training</h3>
-                <p>On-site or remote · Custom curriculum · Get a quote</p>
-                <ul className={styles.hubCardFeatures}>
-                  <li><CheckCircle2 size={14} color="#06b6d4" /> Security awareness</li>
-                  <li><CheckCircle2 size={14} color="#06b6d4" /> NDPR compliance training</li>
-                  <li><CheckCircle2 size={14} color="#06b6d4" /> Custom delivery formats</li>
-                </ul>
-                <span className={styles.hubCardCta}>View Corporate Training <ChevronRight size={16} /></span>
-              </Link>
-            </AnimateOnScroll>
+            <div className={table.tableWrap} tabIndex={0} role="region" aria-label="Course fees, length and start dates">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Course</th>
+                    <th scope="col">Fee</th>
+                    <th scope="col">Length</th>
+                    <th scope="col">Next class</th>
+                    <th scope="col">Choose it if</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { id: 'ai_training' as const, price: '₦100,000', href: '/ai-training', name: 'Beginner cybersecurity course', length: '6 weeks: 4 of classes, 2 of internship', start: cohort?.label, who: 'You are starting from zero' },
+                    { id: 'ai_security' as const, price: '₦200,000', href: '/programs/ai-security', name: 'AI security and reverse engineering course', length: '8 weeks: 6 of classes, 2 of internship', start: cohort?.label, who: 'You know basic Linux, networking and a little Python' },
+                    { id: 'professional' as const, price: '₦350,000', href: '/programs/professional', name: '16-week professional programme', length: '16 weeks: 12 of classes, 4 of internship', start: professional, who: 'You want to go deeper and change career' },
+                  ].map((c) => (
+                    <tr key={c.id}>
+                      <th scope="row"><Link href={c.href} style={{ color: 'white', textDecoration: 'underline' }}>{c.name}</Link></th>
+                      <td data-label="Fee:"><PriceDisplay courseId={c.id} fallback={c.price} /></td>
+                      <td data-label="Length:">{c.length}</td>
+                      <td data-label="Next class:">{c.start ? c.start.charAt(0).toUpperCase() + c.start.slice(1) : 'Ask us on WhatsApp'}</td>
+                      <td data-label="Choose it if:">{c.who}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={table.note}>
+              The internship is unpaid. Only the 16-week fee can be split, into 2 payments at most. Payments are non-refundable, so ask us everything first.
+            </p>
           </div>
-          <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.8, margin: '2rem auto 0', maxWidth: '760px', textAlign: 'center' }}>
-            Want to learn hacking the legal way? See <Link href="/programs/ethical-hacking" style={{ color: 'white', textDecoration: 'underline' }}>how we teach ethical hacking</Link>. You can also read how training works if you live in <Link href="/cybersecurity-training/lagos" style={{ color: 'white', textDecoration: 'underline' }}>Lagos</Link> or <Link href="/cybersecurity-training/abuja" style={{ color: 'white', textDecoration: 'underline' }}>Abuja</Link>.
-          </p>
         </section>
 
+        <section className={layoutStyles.section}>
+          <div className={table.container}>
+            <div className={table.heading}>
+              <h2>Will a course get you a job?</h2>
+              <p>
+                Not by itself. People study cybersecurity for 4 years at university, and some roles also ask for international certifications. What a good short course can do is give you skills and work to show. Here is what to expect from ours.
+              </p>
+            </div>
+            <div className={table.tableWrap} tabIndex={0} role="region" aria-label="What each course can and cannot do for you">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Course</th>
+                    <th scope="col">What you should be able to do after it</th>
+                    <th scope="col">What it will not do</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ['6 weeks', 'Use the Linux and PowerShell command line, write small Python scripts, and know if cybersecurity is really for you', 'Make you ready for a job on its own'],
+                    ['8 weeks', 'Test an AI chatbot for weaknesses, take a practice program apart and write a proper report', 'Teach you Linux and networking from zero'],
+                    ['16 weeks', 'Attack and defend systems in a lab, show finished projects, and start preparing for Security+ or CEH', 'Guarantee a job, or pay for your certification exams'],
+                  ].map(([name, can, cannot]) => (
+                    <tr key={name}>
+                      <th scope="row">{name}</th>
+                      <td data-label="After it you can:">{can}</td>
+                      <td data-label="It will not:">{cannot}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.8, margin: '2rem auto 0', maxWidth: '760px', textAlign: 'center' }}>
+              Want to learn hacking the legal way? See our <Link href="/programs/ethical-hacking" style={{ color: 'white', textDecoration: 'underline' }}>ethical hacking course</Link>. Training a team? See <Link href="/programs/corporate-training" style={{ color: 'white', textDecoration: 'underline' }}>cybersecurity awareness training for staff</Link>. You can also read how training works in <Link href="/cybersecurity-training/lagos" style={{ color: 'white', textDecoration: 'underline' }}>Lagos</Link> and <Link href="/cybersecurity-training/abuja" style={{ color: 'white', textDecoration: 'underline' }}>Abuja</Link>.
+            </p>
+          </div>
+        </section>
+
+        <TeacherCard />
 
         {/* Pricing/Program Cards */}
         <section className={layoutStyles.section}>
@@ -439,7 +431,7 @@ export default async function ProgramsPage() {
                 <div className={styles.pricingPrice}>
                   <PriceDisplay courseId="professional" fallback="₦350,000" />
                 </div>
-                <span className={styles.pricingPeriod}>flexible payments available{professional && <><br />Starts {professional.label}</>}</span>
+                <span className={styles.pricingPeriod}>flexible payments available{professional && <><br />Starts {professional}</>}</span>
                 <ul className={styles.pricingFeatures}>
                   <li><CheckCircle2 size={18} color="#ef4444" /> 12 weeks of training, 3× per week</li>
                   <li><Award size={18} color="#ef4444" /> <strong>4 weeks unpaid internship experience</strong></li>
@@ -470,7 +462,7 @@ export default async function ProgramsPage() {
                   <li><CheckCircle2 size={18} color="#10B981" /> Executive briefings</li>
                   <li><CheckCircle2 size={18} color="#10B981" /> Ongoing support</li>
                 </ul>
-                <Link href="/contact" className="premium-button-outline w-full" style={{ justifyContent: 'center' }}>Contact Sales</Link>
+                <Link href="/programs/corporate-training" className="premium-button-outline w-full" style={{ justifyContent: 'center' }}>See Staff Training</Link>
               </div>
             </AnimateOnScroll>
           </div>
@@ -936,6 +928,8 @@ export default async function ProgramsPage() {
           </AnimateOnScroll>
         </section>
 
+        <ReviewStrip services={COURSE_REVIEWS} title="What our students say" />
+
         {/* NEW: Apply Application Form */}
         <section className={styles.applySection} id="applyForm">
           <AnimateOnScroll direction="fade">
@@ -992,7 +986,7 @@ export default async function ProgramsPage() {
               <details className={styles.faqItem}>
                 <summary className={styles.faqQuestion}>Do I need prior IT experience? <ChevronDown size={20} /></summary>
                 <div className={styles.faqAnswer}>
-                  No! Our programs are designed for complete beginners. We start with the fundamentals and progressively build your skills. If you can use a computer and have a passion for cybersecurity, you're ready to start.
+                  Not for the 6-week and 16-week courses, which start from the basics. The 8-week AI security course needs basic Linux, networking and a little Python.
                 </div>
               </details>
               <details className={styles.faqItem}>

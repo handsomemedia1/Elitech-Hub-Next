@@ -85,3 +85,14 @@ export async function getNextCohort(): Promise<Cohort | null> {
 export async function getProfessionalStart(): Promise<ClassStart | null> {
   return toClassStart((await loadClassDates()).professionalDate);
 }
+
+/** The planned month of the next 16-week class, shown until an exact date is saved in Admin > Settings. */
+const PROFESSIONAL_MONTH = { label: 'around March 2027', until: '2027-04-01' };
+
+/** "15 March 2027" once a date is set, "around March 2027" before that, or null. */
+export async function getProfessionalLabel(now: Date = new Date()): Promise<string | null> {
+  const start = await getProfessionalStart();
+  if (start) return start.label;
+  const today = new Date(now.getTime() + 3600000).toISOString().slice(0, 10);
+  return today < PROFESSIONAL_MONTH.until ? PROFESSIONAL_MONTH.label : null;
+}

@@ -4,6 +4,7 @@ import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
 import PriceDisplay from '@/components/PriceDisplay';
 import { getNextCohort } from '@/lib/cohort';
+import TeacherCard from '@/components/TeacherCard';
 import ReviewStrip from '@/components/ReviewStrip';
 import { ArrowRight, Calendar, CheckCircle2, Clock, Laptop, Shield } from '@/components/icons';
 import course from '../../ai-training/ai-training.module.css';
@@ -321,6 +322,8 @@ export default async function AISecurityPage() {
           </div>
         </div>
       </section>
+
+      <TeacherCard />
 
       <ReviewStrip services={['8-week', '6-week', 'mentoring', 'past-class', '16-week']} title="What our students say" />
 

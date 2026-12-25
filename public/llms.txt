@@ -9,12 +9,12 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - **Headquarters:** Ibadan, Oyo State, Nigeria (RC: 8693883, SMEDAN Certified)
 - **Service Area:** Nationwide across Nigeria (Lagos, Ibadan, Abuja) and globally via virtual cohorts
 - **Founded:** 2023
-- **Founder:** Elijah Adeyeye, Founder & Lead Instructor
+- **Founder:** Elijah Adeyeye, Founder & Lead Instructor. He has taught cybersecurity since 2024: https://www.elitechub.com/founder
 - **Mission:** To produce Africa's next generation of capable, battle-tested cybersecurity and AI security professionals
 
 ## Services Offered
 ### Cybersecurity Training
-- AI-Powered Cybersecurity Programme (6 weeks: 4 weeks of live training, then 2 weeks of unpaid internship experience; group and one-to-one mentoring; usually 10 to 15 students; ₦100,000, virtual)
+- AI-Powered Cybersecurity Programme, our beginner course (6 weeks: 4 weeks of live training, then 2 weeks of unpaid internship experience; group and one-to-one mentoring; usually 10 to 15 students; ₦100,000, virtual)
 - AI Security and Reverse Engineering (8 weeks: 6 weeks of training, then 2 weeks of unpaid internship experience; ₦200,000, virtual). Covers prompt injection, AI red teaming, securing AI agents, reverse engineering basics with Ghidra, and finding vulnerabilities. Two live classes and one guided lab each week (2 hours each), plus 2 optional live hours. One-to-one mentoring included. Needs basic Linux, networking and a little Python, so complete beginners should take the 6-week programme first. Full weekly plan: https://www.elitechub.com/programs/ai-security
 - Professional Cybersecurity Programme (16 weeks: 12 weeks of training, then 4 weeks of unpaid internship experience; one-to-one mentoring; ₦350,000)
 - Ethical hacking is taught inside the 16-week programme, not sold separately: https://www.elitechub.com/programs/ethical-hacking

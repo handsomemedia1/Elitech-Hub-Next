@@ -25,6 +25,8 @@ export type MoneyPageData = {
   facts: string[];
   /** Shows the next start date of the 6-week and 8-week classes. */
   showStartDate?: boolean;
+  /** Shows who teaches the course. */
+  showTeacher?: boolean;
   /** What happens after they message us. Answers the last worry before contact. */
   next: string[];
   /** The second button. The first is always WhatsApp. */
@@ -36,7 +38,7 @@ export type MoneyPageData = {
   articles: { slug: string; title: string }[];
   related: { href: string; label: string }[];
   schema:
-    | { type: 'Service'; serviceType: string; area: string; price: string }
+    | { type: 'Service'; serviceType: string; area: string; /** Leave out when every job is quoted. */ price?: string }
     | { type: 'Course'; name: string; price: string; url: string };
 };
 
@@ -47,13 +49,14 @@ const ethicalHacking: MoneyPageData = {
   path: '/programs/ethical-hacking',
   crumb: 'Ethical Hacking',
   parent: PROGRAMS,
-  title: 'Learn Ethical Hacking in Nigeria: 16-Week Live Programme',
+  title: 'Ethical Hacking Course in Nigeria: Topics, Fee and Lab',
   description:
-    'Learn ethical hacking as one part of our 16-week Professional Programme. Live classes, a legal lab and mentoring for ₦350,000. Message us to check your level.',
+    'Our ethical hacking course in Nigeria is weeks 5 to 8 of a live 16-week programme. See the topics, the legal practice lab and the full ₦350,000 fee.',
   badge: 'Taught in our 16-Week Professional Cybersecurity Programme',
-  h1: 'Learn Ethical Hacking in Nigeria',
+  h1: 'Ethical Hacking Course in Nigeria',
   intro:
     'Ethical hacking is one of the four parts of our 16-week programme. You learn how systems work, attack them legally in a lab, defend them, and finish with an internship. So you leave with more than hacking tools.',
+  showTeacher: true,
   facts: ['₦350,000, in 2 payments at most', '12 weeks of live classes', '4 weeks of unpaid internship experience', 'No IT degree needed'],
   next: [
     'Tell us your level, your work hours and what you want to do.',
@@ -154,6 +157,7 @@ const lagos: MoneyPageData = {
     'You close from work in the evening, and the training centre is on the other side of the city. That is why our classes are live and online. Join from Ikeja, Lekki, Ikorodu or Badagry, ask your questions and skip the traffic.',
   facts: ['Fees from ₦100,000', 'Your class chooses the days', 'Recorded if you miss one'],
   showStartDate: true,
+  showTeacher: true,
   next: [
     'Tell us your level, your work hours and what you want to do.',
     'We tell you which course fits, or if you should wait.',
@@ -249,6 +253,7 @@ const abuja: MoneyPageData = {
     'If you want to know the price first, here it is: ₦100,000 for 6 weeks, ₦200,000 for 8 weeks or ₦350,000 for 16 weeks. Classes are live and online, so you can join from Garki, Kubwa, Lugbe or Gwagwalada.',
   facts: ['Every price shown', 'Live classes, also recorded', 'Two courses start from the basics'],
   showStartDate: true,
+  showTeacher: true,
   next: [
     'Tell us your level, your work hours and what you want to do.',
     'We tell you which course fits, or if you should wait.',
@@ -796,6 +801,99 @@ const websiteMaintenance: MoneyPageData = {
     { href: '/services/web-development', label: 'All website services' },
   ],
   schema: { type: 'Service', serviceType: 'Website maintenance', area: 'Nigeria', price: '50000' },
+};
+
+/** Not in MONEY_PAGES, because the sitemap already lists this older address. */
+export const STAFF_TRAINING: MoneyPageData = {
+  path: '/programs/corporate-training',
+  crumb: 'Staff Training',
+  parent: PROGRAMS,
+  title: 'Cybersecurity Awareness Training for Staff in Nigeria',
+  description:
+    'Cybersecurity awareness training for staff in Nigeria, at your office or online. Your team learns to spot scams, protect accounts and report problems.',
+  badge: 'For companies, schools and organisations',
+  h1: 'Cybersecurity Awareness Training for Staff',
+  intro:
+    'One wrong click on a fake invoice, or one shared WhatsApp code, can cost a business its money or its accounts. We teach your staff to notice these tricks, in plain English and with Nigerian examples.',
+  facts: ['At your office or online', 'Topics chosen for your work', 'No technical knowledge needed'],
+  next: [
+    'Tell us your number of staff, your location and what worries you most.',
+    'We suggest the topics and the length, and send you a price.',
+    'If you agree, we fix a date that does not disturb your work.',
+  ],
+  action: { label: 'Use the Contact Form', href: '/contact' },
+  whatsapp: 'Hi Elitech Hub, I want cybersecurity training for our staff. Our number of staff and location:',
+  sections: [
+    {
+      kind: 'cards',
+      title: 'What your staff will learn',
+      intro: 'You do not need every topic. We choose with you, based on the work your people do.',
+      items: [
+        { title: 'Spotting scams and fake messages', text: 'Phishing emails, fake bank alerts, cloned WhatsApp accounts and callers who pretend to be the boss.' },
+        { title: 'Safe payments', text: 'How to confirm a changed account number or an urgent transfer before the money leaves.' },
+        { title: 'Passwords and accounts', text: 'Strong passwords, two-step verification, and what to do when a phone or laptop is lost.' },
+        { title: "Protecting people's data", text: 'What staff may collect, keep and share, and what the Nigeria Data Protection Act expects from your organisation.' },
+        { title: 'When something goes wrong', text: 'Who to tell, what to switch off and what to keep. We practise with a pretend incident.' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'How the training works',
+      head: ['What', 'Details'],
+      rows: [
+        ['Place', 'Your office in Lagos, Ibadan or Abuja, or live online for teams anywhere'],
+        ['Length', 'Agreed with you. It depends on the topics and the time your staff can give'],
+        ['Before', 'We ask about your work and check what your staff already know'],
+        ['During', 'Real examples, questions and practice, not a long slide show'],
+        ['After', 'We check what they remember. We can also send practice scam messages, with your permission'],
+        ['Price', 'Quoted for your organisation. Number of staff, topics, length and travel change it'],
+      ],
+    },
+    {
+      kind: 'lists',
+      panels: [
+        {
+          title: 'This is useful if',
+          items: [
+            'Your staff approve payments or handle customer details.',
+            'Your business runs on WhatsApp, email or shared accounts.',
+            'You run a school and keep records about children.',
+            'Someone in your team has already been tricked.',
+          ],
+        },
+        {
+          title: 'You may need something else if',
+          items: [
+            'You want your website or network tested. That is penetration testing.',
+            'Your website has been hacked now. Message us about that first.',
+            'You want one person to become a security specialist. Our courses fit better.',
+          ],
+          note: 'Not sure? Tell us the problem and we will point you to the right one.',
+        },
+      ],
+    },
+  ],
+  closing: {
+    title: 'Tell us about your team',
+    text: 'Send us your number of staff, your location and the problem you want to prevent. You will get a suggested plan and a price before you decide.',
+  },
+  faqs: [
+    { q: 'How much does cybersecurity training for staff cost?', a: 'We quote for each organisation, because the number of staff, the topics, the length and travel all change the price. Send us those details on WhatsApp and we will give you a price before you commit.' },
+    { q: 'Do you come to our office?', a: 'Yes, in Lagos, Ibadan and Abuja. We also teach live online, which works well when your staff are in different places.' },
+    { q: 'Do our staff need technical knowledge?', a: 'No. The training is for everyone, including accounts, reception, teachers and managers.' },
+    { q: 'Does it cover data protection?', a: 'Yes, if you want it. We explain what the Nigeria Data Protection Act expects from the people who handle personal details. It is staff training, not legal advice.' },
+    { q: 'How do we know it worked?', a: 'We check what your staff know before and after the training. With your permission, we can also send practice scam messages and show you the results.' },
+  ],
+  articles: [
+    { slug: 'business-email-compromise-in-nigeria', title: 'How fake invoice and email fraud works' },
+    { slug: 'cybersecurity-checklist-for-small-businesses-in-nigeria', title: 'A security checklist for small businesses' },
+  ],
+  related: [
+    { href: '/services/penetration-testing', label: 'Get your website or network tested' },
+    { href: '/security-check', label: 'Run a free check on your domain' },
+    { href: '/programs', label: 'Courses for one person' },
+  ],
+  schema: { type: 'Service', serviceType: 'Cybersecurity awareness training', area: 'Nigeria' },
 };
 
 export const MONEY_PAGES = {
