@@ -65,7 +65,7 @@ export default async function WritersIndexPage() {
       <section style={{ paddingTop: "120px", paddingBottom: "4rem", background: "linear-gradient(to bottom, var(--color-bg-base), var(--color-bg-main))" }}>
         <div className="container">
           <div style={{ textAlign: "center", maxWidth: "800px", margin: "0 auto 4rem" }}>
-            <div style={{ display: "inline-block", padding: "0.4rem 1rem", background: "rgba(195, 21, 28, 0.1)", color: "var(--color-accent)", borderRadius: "50px", fontSize: "0.9rem", fontWeight: 600, marginBottom: "1rem" }}>
+            <div style={{ display: "inline-block", padding: "0.4rem 1rem", background: "rgba(195, 21, 28, 0.1)", color: "var(--color-accent-bright)", borderRadius: "50px", fontSize: "0.9rem", fontWeight: 600, marginBottom: "1rem" }}>
               Our Team
             </div>
             <h1 style={{ fontSize: "3rem", marginBottom: "1.5rem" }}>
@@ -88,7 +88,7 @@ export default async function WritersIndexPage() {
             </div>
           )}
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "2rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(300px, 100%), 1fr))", gap: "2rem" }}>
             {writers?.map((writer) => (
               <Link
                 key={writer.id}
@@ -113,7 +113,7 @@ export default async function WritersIndexPage() {
                       <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "0.25rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {writer.display_name}
                       </h3>
-                      <p style={{ fontSize: "0.85rem", color: "var(--color-accent)", fontWeight: 600 }}>
+                      <p style={{ fontSize: "0.85rem", color: "var(--color-accent-bright)", fontWeight: 600 }}>
                         {writer.professional_title || "Writer"} at Elitech Hub
                       </p>
                     </div>
@@ -140,7 +140,7 @@ export default async function WritersIndexPage() {
                       {writer.posts_count || 0} {(writer.posts_count || 0) === 1 ? "article" : "articles"}
                       {writer.total_views > 0 && ` · ${writer.total_views.toLocaleString()} views`}
                     </div>
-                    <span style={{ fontSize: "0.85rem", color: "var(--color-accent)", fontWeight: 600 }}>
+                    <span style={{ fontSize: "0.85rem", color: "var(--color-accent-bright)", fontWeight: 600 }}>
                       View Profile →
                     </span>
                   </div>
@@ -148,6 +148,9 @@ export default async function WritersIndexPage() {
               </Link>
             ))}
           </div>
+          <p style={{ marginTop: '3rem', textAlign: 'center', color: 'var(--color-text-secondary)' }}>
+            Want someone to teach you, live? <Link href="/programs" style={{ color: 'white', textDecoration: 'underline' }}>See our cybersecurity courses</Link>
+          </p>
         </div>
       </section>
     </PageLayout>

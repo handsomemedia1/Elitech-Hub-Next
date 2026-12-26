@@ -176,7 +176,7 @@
   height: 28px;
   border-radius: 50%;
   background: rgba(195, 21, 28, 0.2);
-  color: #c3151c;
+  color: var(--color-accent-bright);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -315,4 +315,22 @@
   margin-top: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+/* Short or tiny screens: phones held sideways, button phones. */
+@media (max-width: 300px), (max-height: 420px) {
+  .fab {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 44px;
+    height: 44px;
+  }
+
+  .chatWindow {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    height: auto;
+    max-height: none;
+    z-index: 10000;
+  }
 }

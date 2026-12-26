@@ -159,7 +159,7 @@ export default function ApplyForm() {
             <div className={styles.checkoutPromoCard}>
               <div className={styles.checkoutPromoHeader}>
                 <div>
-                  <h4 className={styles.checkoutPromoTitle}>Reserve Your Cohort Seat</h4>
+                  <h4 aria-level={3} className={styles.checkoutPromoTitle}>Reserve Your Cohort Seat</h4>
                   <p className={styles.checkoutPromoSubtitle}>
                     Optional: pay securely with Paystack to reserve your seat early
                   </p>
@@ -274,7 +274,7 @@ export default function ApplyForm() {
                   <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="+234 ..." />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem' }}>
                   <div className={styles.formGroup}>
                     <label htmlFor="country">Country</label>
                     <select id="country" name="country" value={formData.country} onChange={handleInputChange} required>

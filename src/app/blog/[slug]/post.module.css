@@ -70,7 +70,7 @@
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   background: var(--color-accent-dim);
-  color: var(--color-accent-bright);
+  color: #fff; /* page.tsx gives this label a red background */
   border: 1px solid var(--color-accent-glow);
 }
 .readTime, .postDate { 
@@ -167,7 +167,7 @@
   content: '→';
   position: absolute;
   left: 0;
-  color: #c3151c;
+  color: var(--color-accent-bright);
   font-weight: 700;
 }
 .articleInner strong { color: var(--color-text-primary); }
@@ -353,7 +353,7 @@
 .richContent h2 { font-size: 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
 .richContent h3 { font-size: 1.2rem; color: #e2e8f0; }
 .richContent p { margin-bottom: 1.25rem; }
-.richContent a { color: #c3151c; text-decoration: underline; }
+.richContent a { color: var(--color-accent-bright); text-decoration: underline; }
 .richContent ul, .richContent ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
 .richContent li { margin-bottom: 0.5rem; }
 .richContent blockquote {
@@ -472,12 +472,12 @@
 .relatedSection { background: var(--color-bg-base); border-top: 1px solid var(--color-border); padding: 5rem 2rem; }
 .relatedInner { max-width: 1100px; margin: 0 auto; }
 .relatedTitle { font-size: 1.5rem; font-weight: 800; color: white; margin-bottom: 2rem; }
-.relatedGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.relatedGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; }
 .relatedCard { display: flex; flex-direction: column; border-radius: 0.75rem; overflow: hidden; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
 .relatedCard:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
 .relatedCardImage { position: relative; height: 180px; background: var(--color-bg-panel); }
 .relatedCardBody { padding: 1rem; }
-.relatedCategory { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: #c3151c; letter-spacing: 0.08em; margin-bottom: 0.5rem; display: block; }
+.relatedCategory { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--color-accent-bright); letter-spacing: 0.08em; margin-bottom: 0.5rem; display: block; }
 .relatedCardBody h3 { color: white; font-size: 0.95rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.5rem; }
 .relatedDate { font-size: 0.78rem; color: #64748b; }
 
@@ -538,4 +538,10 @@
   .ctaSection {
     padding: 4rem 1.25rem;
   }
+}
+
+/* Article links are red, which hid this label on its red button. */
+.richContent .ctaBtn {
+  color: #fff;
+  text-decoration: none;
 }

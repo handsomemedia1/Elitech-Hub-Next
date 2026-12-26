@@ -360,17 +360,17 @@ export default function WebDevelopmentPage() {
             <div className={styles.securityPoints}>
               <div className={styles.securityPoint}>
                 <Lock className={styles.securityIcon} />
-                <h4>Role-Based Access Control (RBAC)</h4>
+                <h4 aria-level={3}>Role-Based Access Control (RBAC)</h4>
                 <p>Strict access policies ensuring users only see data they are authorized to view.</p>
               </div>
               <div className={styles.securityPoint}>
                 <Code className={styles.securityIcon} />
-                <h4>Input Validation & XSS Protection</h4>
+                <h4 aria-level={3}>Input Validation & XSS Protection</h4>
                 <p>Sanitizing all user inputs to prevent malicious script injections.</p>
               </div>
               <div className={styles.securityPoint}>
                 <Shield className={styles.securityIcon} />
-                <h4>Data Security & Encryption</h4>
+                <h4 aria-level={3}>Data Security & Encryption</h4>
                 <p>Encrypting data at rest and in transit via Supabase and HTTPS protocols.</p>
               </div>
             </div>
@@ -408,22 +408,22 @@ export default function WebDevelopmentPage() {
             <div className={styles.processSteps}>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>1</div>
-                <h4>Discovery & Architecture</h4>
+                <h4 aria-level={3}>Discovery & Architecture</h4>
                 <p>We analyze your business needs and design a scalable database and system architecture.</p>
               </div>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>2</div>
-                <h4>Design & Prototype</h4>
+                <h4 aria-level={3}>Design & Prototype</h4>
                 <p>Creating wireframes and UI/UX designs for your approval.</p>
               </div>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>3</div>
-                <h4>Secure Development</h4>
+                <h4 aria-level={3}>Secure Development</h4>
                 <p>Building the solution with Next.js, Supabase, and rigorous security testing.</p>
               </div>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>4</div>
-                <h4>Launch & Maintenance</h4>
+                <h4 aria-level={3}>Launch & Maintenance</h4>
                 <p>Deploying the app and providing continuous updates and SEO optimizations.</p>
               </div>
             </div>

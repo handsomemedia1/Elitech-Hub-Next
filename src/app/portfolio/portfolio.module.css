@@ -228,7 +228,7 @@
 }
 
 .link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 .link svg {

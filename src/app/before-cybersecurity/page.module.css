@@ -157,7 +157,7 @@
 }
 
 .heroHeadline span {
-  color: #C3151C;
+  color: var(--color-accent-bright);
 }
 
 .heroSubtitle {
@@ -250,7 +250,7 @@
   align-items: center;
   gap: 1.5rem;
   font-size: 0.85rem;
-  color: #71717A;
+  color: #8E8E98;
 }
 
 .heroMetaItem {
@@ -299,7 +299,7 @@
 .visualContent {
   padding: 2.25rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -314,7 +314,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
@@ -349,7 +349,7 @@
 
 .sectionTag {
   display: inline-block;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -375,13 +375,13 @@
 /* Feature & Component Cards Grid */
 .grid3 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 1.75rem;
 }
 
 .grid2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
   gap: 2rem;
 }
 
@@ -411,7 +411,7 @@
   font-family: monospace;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   background: rgba(195, 21, 28, 0.1);
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
@@ -461,7 +461,7 @@
 
 .cardPoints li::before {
   content: '→';
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-weight: bold;
 }
 
@@ -521,7 +521,7 @@
   font-family: monospace;
   font-weight: 700;
   font-size: 0.85rem;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   min-width: 5.5rem;
 }
 
@@ -539,7 +539,7 @@
 
 .partChaptersCount {
   font-size: 0.8rem;
-  color: #71717A;
+  color: #8E8E98;
   white-space: nowrap;
 }
 
@@ -564,7 +564,7 @@
 .excerptLabel {
   font-family: monospace;
   font-size: 0.8rem;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -579,7 +579,7 @@
 /* Archetypes Grid */
 .archetypeGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -605,7 +605,7 @@
 
 .archetypeTagline {
   font-size: 0.8rem;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-weight: 600;
   margin-bottom: 0.75rem;
 }
@@ -619,7 +619,7 @@
 /* Comparison / What It Does Not Promise */
 .antiPromiseGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -631,7 +631,7 @@
 }
 
 .crossIcon {
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-weight: bold;
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
@@ -684,7 +684,7 @@
 
 .pricingCardsContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 2rem;
   align-items: stretch;
 }
@@ -748,7 +748,7 @@
 .pricingAmount sub {
   font-size: 0.95rem;
   font-weight: 500;
-  color: #71717A;
+  color: #8E8E98;
   margin-left: 0.35rem;
 }
 
@@ -778,7 +778,7 @@
 .providersNote {
   margin-top: 1.25rem;
   font-size: 0.8rem;
-  color: #71717A;
+  color: #8E8E98;
   text-align: center;
 }
 
@@ -878,7 +878,7 @@
 
 .authorRole {
   font-size: 0.9rem;
-  color: #C3151C;
+  color: var(--color-accent-bright);
   font-weight: 600;
   margin-bottom: 1rem;
 }
@@ -938,12 +938,12 @@
   border-top: 1px solid #18181A;
   padding: 4rem 0 3rem;
   font-size: 0.85rem;
-  color: #71717A;
+  color: #8E8E98;
 }
 
 .footerGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 2.5rem;
   margin-bottom: 3.5rem;
 }
@@ -987,7 +987,7 @@
 }
 
 /* Mobile Responsiveness */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   /* The section menu used to be hidden on phones, leaving no way to jump
      around this long page. It now wraps under the brand and scrolls sideways. */
   .headerInner {

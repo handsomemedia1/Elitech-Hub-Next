@@ -75,7 +75,9 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
             </div>
             
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-              <select 
+              <select
+                aria-label="Filter research"
+
                 value={sort} 
                 onChange={e => setSort(e.target.value)}
                 style={{ padding: '0.5rem 1rem', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', color: 'white', border: '1px solid rgba(255,255,255,0.1)', outline: 'none', cursor: 'pointer' }}

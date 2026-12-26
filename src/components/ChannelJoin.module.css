@@ -74,11 +74,11 @@
 }
 
 .whatsapp {
-  background: #128c4a;
+  background: #0f7a40;
 }
 
 .telegram {
-  background: #229ed9;
+  background: #0b74a8;
 }
 
 /* Bottom bar: left side, clear of the floating WhatsApp and chatbot buttons on the right. */
@@ -194,4 +194,9 @@
     gap: 0.4rem;
     padding-left: 0.85rem;
   }
+}
+
+/* Short or tiny screens: phones held sideways, button phones. */
+@media (max-width: 300px), (max-height: 420px) {
+  .bar { display: none; }
 }

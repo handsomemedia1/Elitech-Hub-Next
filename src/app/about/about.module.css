@@ -91,7 +91,7 @@
 .statNum {
   font-size: 3rem;
   font-weight: 900;
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   line-height: 1;
 }
 
@@ -221,7 +221,7 @@
   padding: 1.5rem;
   border-radius: 50%;
   background: rgba(255,255,255,0.05);
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
 }
 
@@ -276,7 +276,7 @@
 }
 
 .founderRole {
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   font-weight: 600;
   margin-bottom: 1.5rem;
 }
@@ -342,7 +342,7 @@
 }
 
 .advisorRole {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -367,7 +367,7 @@
 }
 
 .advisorLink:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   border-color: var(--color-accent);
   background: rgba(255, 255, 255, 0.05);
 }

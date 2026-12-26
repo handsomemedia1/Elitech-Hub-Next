@@ -106,7 +106,7 @@ export default function ResourcesClient() {
       {/* Resources Cards Grid */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
         gap: '1.5rem',
       }}>
         {filtered.map((res: CuratedResource) => (

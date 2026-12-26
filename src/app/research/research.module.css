@@ -173,7 +173,7 @@
 }
 
 .cardLink {
-  color: #c3151c;
+  color: var(--color-accent-bright);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s;

@@ -1,0 +1,64 @@
+/* Public profile pages: writers and researchers. */
+.page { max-width: 960px; margin: 0 auto; padding: 7rem 1.25rem 5rem; }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; color: #94a3b8; font-size: 0.9rem; }
+.crumbs a, .links a, .back a { color: #cbd5e1; text-decoration: underline; text-underline-offset: 3px; }
+.crumbs a:hover, .links a:hover, .back a:hover { color: #fff; }
+
+.card {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: #111317;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  overflow: hidden;
+  color: #cbd5e1;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: #1e293b;
+  border-radius: 50%;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.info { flex: 1; min-width: 0; }
+.info h1 { margin: 0 0 0.25rem; color: #fff; font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; }
+.role { margin: 0 0 0.4rem; color: #f87171; font-weight: 600; }
+.meta { margin: 0 0 1rem; color: #94a3b8; font-size: 0.9rem; }
+.bio { max-width: 68ch; margin: 0 0 1.5rem; color: #cbd5e1; line-height: 1.7; white-space: pre-wrap; }
+.stats { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.5rem; color: #94a3b8; }
+.stats strong { color: #fff; }
+
+.group { margin-top: 1.5rem; }
+.group h2 { margin: 0 0 0.6rem; color: #94a3b8; font-size: 0.9rem; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag { padding: 0.25rem 0.75rem; color: #cbd5e1; font-size: 0.85rem; background: #1e293b; border-radius: 999px; }
+.links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.5rem; }
+
+.heading { margin: 0 0 1.5rem; color: #fff; font-size: 1.5rem; }
+.heading span { color: #94a3b8; font-weight: 400; }
+.posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; }
+.post { display: flex; flex-direction: column; overflow: hidden; color: inherit; text-decoration: none; background: #111317; border: 1px solid var(--color-border); border-radius: 0.75rem; transition: border-color 0.2s ease; }
+.post:hover { border-color: #64748b; }
+.post img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.postBody { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; }
+.postBody h3 { margin: 0 0 0.5rem; color: #fff; font-size: 1.05rem; line-height: 1.4; }
+.postBody p { display: -webkit-box; margin: 0 0 1rem; overflow: hidden; color: #94a3b8; font-size: 0.9rem; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.date { margin-top: auto; color: #94a3b8; font-size: 0.85rem; }
+.back { margin-top: 3rem; text-align: center; }
+
+@media (max-width: 640px) {
+  .card { flex-direction: column; padding: 1.5rem; }
+  .avatar { width: 96px; height: 96px; }
+}

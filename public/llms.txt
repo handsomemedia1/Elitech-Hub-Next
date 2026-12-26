@@ -12,6 +12,21 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 - **Founder:** Elijah Adeyeye, Founder & Lead Instructor. He has taught cybersecurity since 2024: https://www.elitechub.com/founder
 - **Mission:** To produce Africa's next generation of capable, battle-tested cybersecurity and AI security professionals
 
+## Key pages
+
+- [Cybersecurity courses and fees](https://www.elitechub.com/programs): every course, its fee and next start date
+- [Beginner cybersecurity course](https://www.elitechub.com/ai-training): 6 weeks, live online, ₦100,000
+- [AI security course](https://www.elitechub.com/programs/ai-security): 8 weeks, ₦200,000
+- [Training with internship](https://www.elitechub.com/programs/professional): 16 weeks, ₦350,000
+- [Apply](https://www.elitechub.com/apply): application form
+- [Career consultation](https://www.elitechub.com/consultation): one-to-one sessions from ₦15,000
+- [Business services](https://www.elitechub.com/services): websites, chatbots, penetration testing
+- [Laptops](https://www.elitechub.com/laptops): laptops for cybersecurity students
+- [Blog](https://www.elitechub.com/blog): guides for beginners in Nigeria
+- [Questions and answers](https://www.elitechub.com/faq): fees, jobs, class times
+- [Reviews](https://www.elitechub.com/testimonials): what students and clients say
+- [Contact](https://www.elitechub.com/contact): WhatsApp, phone and email
+
 ## Services Offered
 ### Cybersecurity Training
 - AI-Powered Cybersecurity Programme, our beginner course (6 weeks: 4 weeks of live training, then 2 weeks of unpaid internship experience; group and one-to-one mentoring; usually 10 to 15 students; ₦100,000, virtual)

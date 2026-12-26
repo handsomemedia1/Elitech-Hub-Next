@@ -74,7 +74,7 @@ export default function GetInvolvedPage() {
       <AnimateOnScroll>
         <section className={`${layoutStyles.section} ${styles.involvementSection}`}>
           <div className={styles.sectionInner}>
-            <div className={styles.sectionTag} style={{ borderColor: '#c3151c', color: '#c3151c', background: 'rgba(195,21,28,0.08)' }}>
+            <div className={styles.sectionTag} style={{ borderColor: '#c3151c', color: 'var(--color-accent-bright)', background: 'rgba(195,21,28,0.08)' }}>
               <IconGraduationCap size="1em" className="inline-icon" aria-hidden="true" /> For Students
             </div>
             <div className={styles.contentGrid}>
@@ -174,7 +174,7 @@ export default function GetInvolvedPage() {
             <div className={styles.oppGrid}>
               {[
                 { icon: <IconCompass size="1em" aria-hidden="true" />, title: 'Become a Mentor', color: '#f59e0b', items: ['Guide students through their career journey', '2-4 hours per week, flexible schedule', '1:1 sessions + group guidance'] },
-                { icon: <IconBooks size="1em" aria-hidden="true" />, title: 'Curriculum Contributor', color: '#c3151c', items: ['Help design and review course material', 'Create lab exercises and CTF challenges', 'Keep curriculum industry-relevant', 'Get credited as a co-author'] },
+                { icon: <IconBooks size="1em" aria-hidden="true" />, title: 'Curriculum Contributor', color: 'var(--color-accent-bright)', items: ['Help design and review course material', 'Create lab exercises and CTF challenges', 'Keep curriculum industry-relevant', 'Get credited as a co-author'] },
                 { icon: <IconChatCircleText size="1em" aria-hidden="true" />, title: 'Community Moderator', color: '#8b5cf6', items: ['Help run our online community', 'Host virtual study groups', 'Answer student questions', 'Build a thriving cyber community'] },
               ].map(({ icon, title, color, items }) => (
                 <div key={title} className={styles.oppCard} style={{ borderTop: `3px solid ${color}` }}>
@@ -210,7 +210,7 @@ export default function GetInvolvedPage() {
                 </p>
                 <div className={styles.twoCards}>
                   <div className={styles.miniCard}>
-                    <h4><IconBuilding2 size="1em" className="inline-icon" aria-hidden="true" /> Host an Intern</h4>
+                    <h4 aria-level={3}><IconBuilding2 size="1em" className="inline-icon" aria-hidden="true" /> Host an Intern</h4>
                     <ul className={styles.benefitsList}>
                       <li>Pre-vetted, trained candidates</li>
                       <li>3 to 6 month internship programs</li>
@@ -219,7 +219,7 @@ export default function GetInvolvedPage() {
                     </ul>
                   </div>
                   <div className={styles.miniCard}>
-                    <h4><IconGraduationCap size="1em" className="inline-icon" aria-hidden="true" /> Sponsor a Student</h4>
+                    <h4 aria-level={3}><IconGraduationCap size="1em" className="inline-icon" aria-hidden="true" /> Sponsor a Student</h4>
                     <ul className={styles.benefitsList}>
                       <li>$100 sponsors one student fully</li>
                       <li>Named scholarship recognition</li>

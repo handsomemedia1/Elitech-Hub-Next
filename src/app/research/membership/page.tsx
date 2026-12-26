@@ -5,7 +5,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { Globe as IconGlobe, Handshake as IconHandshake, Lock as IconLock } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'Research Membership in Behavioral Cybersecurity',
+  title: 'Behavioral Cybersecurity Research Membership',
   description:
     'Join the Elitech Hub Research Membership in behavioral cybersecurity. Limited to 30 researchers worldwide. Applications open for January 2027.',
   keywords: 'behavioral cybersecurity, research membership, cybersecurity researchers, Elitech Hub research, cybersecurity ecosystem, January 2027 cohort',
@@ -172,7 +172,7 @@ export default function ResearchMembershipPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
               gap: '1.5rem',
             }}
           >
@@ -346,7 +346,7 @@ export default function ResearchMembershipPage() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
                 gap: '1rem',
                 maxWidth: '900px',
                 margin: '0 auto',

@@ -81,7 +81,7 @@ export default async function ApplyPage() {
         <section style={{ padding: '2rem 5% 0', maxWidth: '900px', margin: '0 auto' }}>
           <AnimateOnScroll direction="fade">
             <p style={{ textAlign: 'center', color: 'var(--color-accent-bright)', fontWeight: 800, letterSpacing: '0.12em', fontSize: '0.78rem', marginBottom: '0.75rem' }}>CHOOSE YOUR PROGRAM</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(190px, 100%), 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
               {[
                 { href: '/ai-training', label: '6-Week Beginner Course', price: <PriceDisplay courseId="ai_training" fallback="₦100,000" />, color: '#ef4444' },
                 { href: '/programs/ai-security', label: '8-Week AI Security', price: <PriceDisplay courseId="ai_security" fallback="₦200,000" />, color: '#8b5cf6' },

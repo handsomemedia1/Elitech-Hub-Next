@@ -13,7 +13,7 @@
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
   display: flex;
   align-items: center;
@@ -189,7 +189,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   font-weight: 700;
   font-size: 0.95rem;
   transition: gap 0.2s;
@@ -347,7 +347,7 @@
 }
 
 .readMoreLink {
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   font-size: 0.85rem;
   font-weight: 700;
   display: flex;
@@ -405,7 +405,7 @@
 
 .newsletterInput {
   flex: 1;
-  min-width: 250px;
+  min-width: min(250px, 100%);
   padding: 1rem 1.5rem;
   background: rgba(0,0,0,0.3);
   border: 1px solid rgba(255,255,255,0.15);

@@ -82,7 +82,7 @@
   content: '•';
   position: absolute;
   left: 0;
-  color: #c3151c;
+  color: var(--color-accent-bright);
   font-weight: 800;
 }
 .policyList strong {
@@ -121,6 +121,6 @@
   font-size: 0.95rem;
 }
 .contactBox a {
-  color: #c3151c;
+  color: var(--color-accent-bright);
   text-decoration: underline;
 }

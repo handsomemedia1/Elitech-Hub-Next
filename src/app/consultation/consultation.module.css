@@ -922,3 +922,8 @@
     transition: none;
   }
 }
+
+/* Very small phones: one choice per row. */
+@media (max-width: 340px) {
+  .options { grid-template-columns: 1fr; }
+}

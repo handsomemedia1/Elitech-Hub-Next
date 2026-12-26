@@ -67,7 +67,7 @@
 .statNumber {
   font-size: 3rem;
   font-weight: 900;
-  color: #c3151c;
+  color: var(--color-accent-bright);
   font-family: 'Space Grotesk', sans-serif;
   line-height: 1;
   margin-bottom: 0.5rem;
@@ -155,7 +155,7 @@
   content: '✓';
   position: absolute;
   left: 0;
-  color: #c3151c;
+  color: var(--color-accent-bright);
   font-weight: 800;
 }
 .actionButtons {
@@ -316,7 +316,7 @@
 .sponsorNumber {
   font-size: 2.5rem;
   font-weight: 900;
-  color: #c3151c;
+  color: var(--color-accent-bright);
   font-family: 'Space Grotesk', sans-serif;
 }
 .sponsorStat span:last-child {

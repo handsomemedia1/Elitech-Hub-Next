@@ -169,7 +169,7 @@
 .investIndicator {
   position: absolute;
   top: 0; left: 0; width: 4px; height: 100%;
-  background: #10b981;
+  background: #047857;
 }
 
 .riskCardTitle, .investCardTitle {
@@ -333,10 +333,10 @@
 .btnPrimary { background: #c3151c; color: white; border: 1px solid #c3151c; }
 .btnPrimary:hover { background: #a01118; border-color: #a01118; box-shadow: 0 4px 15px rgba(195,21,28,0.4); }
 
-.btnGreen { background: #10b981; color: white; border: 1px solid #10b981; }
+.btnGreen { background: #047857; color: white; border: 1px solid #10b981; }
 .btnGreen:hover { background: #059669; border-color: #059669; box-shadow: 0 4px 15px rgba(16,185,129,0.4); }
 
-.btnBlue { background: #3b82f6; color: white; border: 1px solid #3b82f6; }
+.btnBlue { background: #2563eb; color: white; border: 1px solid #3b82f6; }
 .btnBlue:hover { background: #2563eb; border-color: #2563eb; box-shadow: 0 4px 15px rgba(59,130,246,0.4); }
 
 .btnOutline {

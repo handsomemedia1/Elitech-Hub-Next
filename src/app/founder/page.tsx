@@ -64,10 +64,10 @@ export default function FounderPage() {
             <ChevronLeft size={16} /> Back to About
           </Link>
           
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem', alignItems: 'flex-start', marginTop: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '4rem', alignItems: 'flex-start', marginTop: '2rem' }}>
             <AnimateOnScroll direction="left">
               <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center' }}>
-                <div style={{ position: 'relative', width: '250px', height: '250px', margin: '0 auto 2rem', borderRadius: '50%', overflow: 'hidden', border: '4px solid var(--color-border)', boxShadow: 'var(--shadow-glow)' }}>
+                <div style={{ position: 'relative', width: 'min(250px, 100%)', aspectRatio: '1', margin: '0 auto 2rem', borderRadius: '50%', overflow: 'hidden', border: '4px solid var(--color-border)', boxShadow: 'var(--shadow-glow)' }}>
                   <Image 
                     src="/assets/images/elijah-adeyeye.webp" 
                     alt="Elijah Adeyeye" 
@@ -76,7 +76,7 @@ export default function FounderPage() {
                   />
                 </div>
                 <h1 style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Elijah Adeyeye</h1>
-                <div style={{ color: 'var(--color-accent)', fontWeight: '600', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
+                <div style={{ color: 'var(--color-accent-bright)', fontWeight: '600', fontSize: '1.1rem', marginBottom: '1.5rem' }}>
                   Founder & Lead Instructor
                 </div>
                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -148,7 +148,7 @@ export default function FounderPage() {
 
       {/* EXPERTISE & PROJECTS */}
       <section className="container" style={{ paddingBottom: '4rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '2rem' }}>
           <AnimateOnScroll direction="up">
             <div className="glass-panel" style={{ padding: '2.5rem', height: '100%' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
@@ -158,7 +158,7 @@ export default function FounderPage() {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <li>
                   <div style={{ fontWeight: '600', color: 'var(--color-text-primary)', fontSize: '1.1rem' }}>Founder & Lead Instructor</div>
-                  <div style={{ color: 'var(--color-accent)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Elitech Hub</div>
+                  <div style={{ color: 'var(--color-accent-bright)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>Elitech Hub</div>
                   <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: '1.6' }}>Plans and teaches the live courses, mentors students one-to-one, and works on websites and security checks for clients.</p>
                 </li>
                 {/* Additional experiences can be populated here */}

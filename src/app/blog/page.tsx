@@ -141,7 +141,7 @@ export default async function BlogPage() {
         <div className={styles.sectionInner}>
           <AnimateOnScroll direction="up">
             <div className={styles.newsletterCard}>
-              <Mail size={48} style={{ color: "var(--color-primary)", marginBottom: "1.5rem" }} />
+              <Mail size={48} style={{ color: "var(--color-accent-bright)", marginBottom: "1.5rem" }} />
               <h2 className={styles.newsletterTitle}>Get one free lesson every two weeks</h2>
               <p className={styles.newsletterSub}>
                 One lesson, one thing to try, and our newest articles, by email.

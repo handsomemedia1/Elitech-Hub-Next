@@ -98,7 +98,7 @@ export default function AssessmentResultsPage() {
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <div style={{
             display: 'inline-block',
-            color: '#C3151C',
+            color: 'var(--color-accent-bright)',
             fontSize: '0.8rem',
             fontWeight: 700,
             textTransform: 'uppercase',
@@ -114,7 +114,7 @@ export default function AssessmentResultsPage() {
             lineHeight: 1.2,
             marginBottom: '1rem',
           }}>
-            Your Starting Archetype: <span style={{ color: '#C3151C' }}>{primary.name}</span>
+            Your Starting Archetype: <span style={{ color: 'var(--color-accent-bright)' }}>{primary.name}</span>
           </h1>
           <p style={{ fontSize: '1.15rem', color: '#A1A1AA', maxWidth: '720px', margin: '0 auto' }}>
             {primary.tagline}
@@ -131,7 +131,7 @@ export default function AssessmentResultsPage() {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '1.25rem', borderBottom: '1px solid #1F1F24', paddingBottom: '1rem' }}>
             <div>
-              <span style={{ fontSize: '0.8rem', color: '#C3151C', fontWeight: 700, fontFamily: 'monospace' }}>PRIMARY ARCHETYPE</span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--color-accent-bright)', fontWeight: 700, fontFamily: 'monospace' }}>PRIMARY ARCHETYPE</span>
               <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#fff', marginTop: '0.25rem' }}>{primary.name}</h2>
             </div>
             <div style={{ fontSize: '0.85rem', color: '#71717A' }}>
@@ -143,7 +143,7 @@ export default function AssessmentResultsPage() {
             {primary.description}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '1.75rem' }}>
             <div>
               <h3 style={{ fontSize: '0.9rem', color: '#71717A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
                 Your Transferable Strengths
@@ -164,7 +164,7 @@ export default function AssessmentResultsPage() {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {primary.recommendedRoles.map((role) => (
                   <li key={role} style={{ color: '#E4E4E7', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ color: '#C3151C', fontWeight: 'bold' }}>→</span> {role}
+                    <span style={{ color: 'var(--color-accent-bright)', fontWeight: 'bold' }}>→</span> {role}
                   </li>
                 ))}
               </ul>
@@ -251,7 +251,7 @@ export default function AssessmentResultsPage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
             gap: '1rem',
             textAlign: 'left',
             maxWidth: '780px',

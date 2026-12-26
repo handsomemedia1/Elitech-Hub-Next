@@ -17,7 +17,7 @@
 }
 
 .heroIcon {
-  color: var(--color-primary, #00ff00);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
 }
 
@@ -105,7 +105,7 @@
 
 .submitBtn {
   background: var(--color-primary, #00ff00);
-  color: #000;
+  color: #fff;
   padding: 1rem;
   border: none;
   border-radius: 8px;
@@ -152,7 +152,7 @@
 
 .reportGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1.5rem;
 }
 

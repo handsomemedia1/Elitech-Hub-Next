@@ -234,12 +234,21 @@
   .minimizedTab {
     top: 86px;
     right: 12px;
-    padding: 6px 12px 6px 10px;
-    gap: 6px;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    gap: 0;
   }
 
-  .tabText {
-    font-size: 0.78rem;
+  /* Icon only on phones, so it does not cover the page. Still read aloud. */
+  .minimizedTab > :not(.tabIcon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -264,4 +273,10 @@
   .expandedBanner.visible {
     transform: translateX(-50%) !important;
   }
+}
+
+/* Too small for an announcement: it would cover the page. */
+@media (max-width: 300px), (max-height: 420px) {
+  .expandedBanner,
+  .minimizedTab { display: none; }
 }

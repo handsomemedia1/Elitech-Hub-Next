@@ -326,7 +326,7 @@ export default function PenetrationTestingPage() {
                     <step.icon className={styles.timelineIcon} />
                   </div>
                   <div className={styles.timelineContent}>
-                    <h4 className={styles.timelineTitle}>Step {idx + 1}: {step.title}</h4>
+                    <h4 aria-level={3} className={styles.timelineTitle}>Step {idx + 1}: {step.title}</h4>
                     <p className={styles.timelineDesc}>{step.desc}</p>
                   </div>
                 </div>

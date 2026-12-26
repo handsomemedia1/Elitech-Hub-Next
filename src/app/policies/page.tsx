@@ -127,7 +127,7 @@ export default function PoliciesPage() {
               <li>Withdraw consent at any time, without affecting earlier processing</li>
               <li>Not be subject to decisions based solely on automated processing that significantly affect you</li>
             </ul>
-            <p className={styles.policyText}>To exercise these rights, or to reach our data protection contact, email <a href="mailto:info@elitechub.com" style={{ color: '#c3151c' }}>info@elitechub.com</a>. If you are not satisfied with our response, you may complain to the <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer" style={{ color: '#c3151c' }}>Nigeria Data Protection Commission</a>.</p>
+            <p className={styles.policyText}>To exercise these rights, or to reach our data protection contact, email <a href="mailto:info@elitechub.com" style={{ textDecoration: 'underline', color: 'var(--color-accent-bright)' }}>info@elitechub.com</a>. If you are not satisfied with our response, you may complain to the <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent-bright)' }}>Nigeria Data Protection Commission</a>.</p>
 
             <h3 className={styles.subTitle}>Children</h3>
             <p className={styles.policyText}>Our services are for people aged 16 and over. Anyone under 18 needs the consent of a parent or guardian. If you believe a child has given us data without that consent, contact us and we will address it.</p>

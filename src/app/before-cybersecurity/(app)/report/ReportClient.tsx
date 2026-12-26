@@ -114,7 +114,7 @@ export default function ReportClient() {
               {primary.description}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '2rem' }}>
               {/* Transferable Strengths */}
               <div>
                 <h3 style={{ fontSize: '0.9rem', color: '#71717A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
@@ -148,7 +148,7 @@ export default function ReportClient() {
           {/* First Learning Priorities & Knowledge Gaps */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '1.5rem',
           }}>
             <div style={{

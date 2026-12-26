@@ -1,3 +1,4 @@
+import styles from '@/components/Profile.module.css';
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { createServiceClient } from "@/lib/supabase-server";
 import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!writer) return { title: "Author Not Found" };
 
-  const title = `${writer.display_name}: ${writer.professional_title || "Writer"}`;
+  const full = `${writer.display_name}: ${writer.professional_title || "Writer"}`;
+  // The site name adds 14 characters; Google cuts titles at about 60.
+  const title = full.length <= 46 ? full : `${writer.display_name}, Writer`;
   const description = writer.bio || `Read articles and insights by ${writer.display_name}, a writer at Elitech Hub.`;
 
   return {
@@ -106,103 +109,82 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
   return (
     <PageLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
-      <div className="max-w-4xl mx-auto py-24 px-4 sm:px-6">
-        <nav className="text-sm text-gray-500 mb-8">
-          <Link href="/" className="hover:text-white transition">Home</Link>
-          <span className="mx-2">/</span>
-          <Link href="/writers" className="hover:text-white transition">Writers</Link>
-          <span className="mx-2">/</span>
-          <span className="text-gray-300">{writer.display_name}</span>
+      <div className={styles.page}>
+        <nav className={styles.crumbs} aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/writers">Writers</Link>
+          <span aria-hidden="true">/</span>
+          <span>{writer.display_name}</span>
         </nav>
 
-        <div className="bg-[#111317] border border-gray-800 rounded-2xl p-8 mb-10 flex flex-col md:flex-row gap-8 items-center md:items-start">
-          <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-gray-800 shrink-0 bg-gray-900">
+        <div className={styles.card}>
+          <div className={styles.avatar}>
             {writer.avatar_url ? (
-              <img src={writer.avatar_url} alt={writer.display_name} className="w-full h-full object-cover" />
+              <img src={writer.avatar_url} alt={writer.display_name} />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-gray-400">
-                {writer.display_name?.charAt(0).toUpperCase()}
-              </div>
+              writer.display_name?.charAt(0).toUpperCase()
             )}
           </div>
-          <div className="flex-1 text-center md:text-left">
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{writer.display_name}</h1>
-            <p className="text-[#C3151C] font-semibold mb-1">{writer.professional_title || "Writer"} at Elitech Hub</p>
-            {writer.location && <p className="text-gray-500 text-sm mb-4"><IconMapPin size="1em" className="inline-icon" aria-hidden="true" /> {writer.location}</p>}
-            {writer.level && writer.level !== "Newcomer" && (
-              <span className="inline-block text-xs font-semibold bg-yellow-900/40 text-yellow-400 border border-yellow-800 px-3 py-1 rounded-full mb-4">
-                {writer.level}
-              </span>
-            )}
-            <p className="text-gray-300 mb-6 leading-relaxed whitespace-pre-wrap">
+          <div className={styles.info}>
+            <h1>{writer.display_name}</h1>
+            <p className={styles.role}>{writer.professional_title || "Writer"} at Elitech Hub</p>
+            {writer.location && <p className={styles.meta}><IconMapPin size="1em" className="inline-icon" aria-hidden="true" /> {writer.location}</p>}
+            <p className={styles.bio}>
               {writer.full_bio || writer.bio || `${writer.display_name} is a writer at Elitech Hub covering cybersecurity and technology.`}
             </p>
-            <div className="flex gap-6 justify-center md:justify-start mb-6 text-sm text-gray-400">
-              <span><strong className="text-white">{publishedCount}</strong> {publishedCount === 1 ? "Article" : "Articles"}</span>
-              {writer.total_views > 0 && (
-                <span><strong className="text-white">{writer.total_views.toLocaleString()}</strong> Views</span>
-              )}
+            <div className={styles.stats}>
+              <span><strong>{publishedCount}</strong> {publishedCount === 1 ? "article" : "articles"}</span>
+              {writer.total_views > 0 && <span><strong>{writer.total_views.toLocaleString()}</strong> views</span>}
+              {writer.level && writer.level !== "Newcomer" && <span>{writer.level}</span>}
             </div>
-            {writer.expertise && writer.expertise.length > 0 && (
-              <div className="mb-6">
-                <h4 className="text-xs text-gray-500 uppercase tracking-wider mb-2 font-semibold">Areas of Expertise</h4>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
-                  {writer.expertise.map((skill: string) => (
-                    <span key={skill} className="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-xs border border-gray-700">{skill}</span>
-                  ))}
+            {writer.expertise?.length > 0 && (
+              <div className={styles.group}>
+                <h2>Areas of expertise</h2>
+                <div className={styles.tags}>
+                  {writer.expertise.map((skill: string) => <span key={skill} className={styles.tag}>{skill}</span>)}
                 </div>
               </div>
             )}
-            <div className="flex gap-4 justify-center md:justify-start flex-wrap">
-              {writer.linkedin_url && <a href={writer.linkedin_url} target="_blank" rel="noopener noreferrer me" className="text-gray-400 hover:text-white transition text-sm font-medium">LinkedIn ↗</a>}
-              {writer.portfolio_url && <a href={writer.portfolio_url} target="_blank" rel="noopener noreferrer me" className="text-gray-400 hover:text-white transition text-sm font-medium">Portfolio ↗</a>}
-              {writer.website_url && <a href={writer.website_url} target="_blank" rel="noopener noreferrer me" className="text-gray-400 hover:text-white transition text-sm font-medium">Website ↗</a>}
-            </div>
-            {writer.badges && writer.badges.length > 0 && (
-              <div className="mt-6">
-                <h4 className="text-xs text-gray-500 uppercase tracking-wider mb-2 font-semibold">Achievements</h4>
-                <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+            {writer.badges?.length > 0 && (
+              <div className={styles.group}>
+                <h2>Achievements</h2>
+                <div className={styles.tags}>
                   {writer.badges.map((badge: string) => (
-                    <span key={badge} className="text-xs bg-indigo-900/40 text-indigo-300 border border-indigo-800 px-3 py-1 rounded-full"><IconTrophy size="1em" className="inline-icon" aria-hidden="true" /> {badge}</span>
+                    <span key={badge} className={styles.tag}><IconTrophy size="1em" className="inline-icon" aria-hidden="true" /> {badge}</span>
                   ))}
                 </div>
               </div>
             )}
+            <div className={styles.links}>
+              {writer.linkedin_url && <a href={writer.linkedin_url} target="_blank" rel="noopener noreferrer me">LinkedIn</a>}
+              {writer.portfolio_url && <a href={writer.portfolio_url} target="_blank" rel="noopener noreferrer me">Portfolio</a>}
+              {writer.website_url && <a href={writer.website_url} target="_blank" rel="noopener noreferrer me">Website</a>}
+            </div>
           </div>
         </div>
 
-        <div>
-          <h2 className="text-2xl font-bold text-white mb-6">
-            Articles by {writer.display_name}
-            <span className="ml-3 text-base font-normal text-gray-400">({publishedCount})</span>
-          </h2>
-          {publishedCount > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2">
-              {posts?.map(post => (
-                <Link key={post.id} href={`/blog/${post.slug}`} className="bg-[#111317] border border-gray-800 rounded-xl overflow-hidden hover:border-gray-600 transition flex flex-col group">
-                  {post.thumbnail && (
-                    <div className="h-44 overflow-hidden">
-                      <img src={post.thumbnail} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                    </div>
-                  )}
-                  <div className="p-5 flex-1 flex flex-col">
-                    <h3 className="text-base font-bold text-white mb-2 line-clamp-2 group-hover:text-[#C3151C] transition">{post.title}</h3>
-                    {post.excerpt && <p className="text-gray-400 text-sm mb-4 line-clamp-3">{post.excerpt}</p>}
-                    <div className="mt-auto flex items-center justify-between text-xs text-gray-500">
-                      <span>{new Date(post.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
-                      {post.views > 0 && <span>{post.views.toLocaleString()} views</span>}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <p className="text-gray-400 bg-gray-900/50 rounded-lg p-6 text-center border border-gray-800">No published articles yet.</p>
-          )}
-        </div>
+        <h2 className={styles.heading}>Articles by {writer.display_name} <span>({publishedCount})</span></h2>
+        {publishedCount > 0 ? (
+          <div className={styles.posts}>
+            {posts?.map(post => (
+              <Link key={post.id} href={`/blog/${post.slug}`} className={styles.post}>
+                {post.thumbnail && <img src={post.thumbnail} alt="" loading="lazy" />}
+                <div className={styles.postBody}>
+                  <h3>{post.title}</h3>
+                  {post.excerpt && <p>{post.excerpt}</p>}
+                  <span className={styles.date}>{new Date(post.published_at).toLocaleDateString("en-GB", { month: "long", day: "numeric", year: "numeric" })}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <p className={styles.meta}>No published articles yet.</p>
+        )}
 
-        <div className="mt-12 text-center">
-          <Link href="/writers" className="text-gray-500 hover:text-white transition text-sm">← View all Elitech Hub Writers</Link>
+        <div className={styles.back}>
+          <p>Want someone to teach you, live? <Link href="/programs">See our cybersecurity courses</Link></p>
+          <p><Link href="/writers">See all Elitech Hub writers</Link></p>
         </div>
       </div>
     </PageLayout>

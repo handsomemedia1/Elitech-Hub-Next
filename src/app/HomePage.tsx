@@ -87,11 +87,14 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
     <div className={styles.container}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
+      <main>
+
       {/* ─── HERO STACKING WRAPPER ──────────────────────────────── */}
       <div className={styles.heroWrapper}>
         <div className={styles.heroSticky}>
-            <video autoPlay loop muted playsInline className={styles.heroVideo}>
-              <source src="/videos/Elite_Cyber_Defense_Commercial_Spot.mp4" type="video/mp4" />
+            {/* Decorative. Phones get the still picture only, to save data. */}
+            <video autoPlay loop muted playsInline aria-hidden="true" tabIndex={-1} poster="/videos/hero-poster.webp" className={styles.heroVideo}>
+              <source src="/videos/hero.mp4" type="video/mp4" media="(min-width: 769px)" />
             </video>
             <div className={styles.heroOverlay} />
             <Snowfall />
@@ -220,7 +223,7 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
                 <li><CheckCircle2 size={16} className="text-accent" /> Threat detection automation</li>
               </ul>
               <Link href="/ai-training" className="premium-button-outline" style={{ justifyContent: 'center' }}>
-                Learn More <ChevronRight size={16} />
+                See the 6-week course <ChevronRight size={16} />
               </Link>
             </div>
           </AnimateOnScroll>
@@ -354,7 +357,7 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
             <AnimateOnScroll key={feat.title} direction="up" delay={i * 120}>
               <div className={styles.featureCard}>
                 <feat.icon size={40} className={styles.featureIcon} />
-                <h4 className={styles.featureTitle}>{feat.title}</h4>
+                <h4 aria-level={3} className={styles.featureTitle}>{feat.title}</h4>
                 <p className={styles.featureBody}>{feat.desc}</p>
               </div>
             </AnimateOnScroll>
@@ -430,6 +433,7 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
               <img 
                 src="/images/certificate-placeholder.png" 
                 alt="Elitech Hub Certificate of Learning" 
+                loading="lazy"
                 style={{ 
                   width: '100%', 
                   maxWidth: '600px', 
@@ -475,20 +479,20 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(195,21,28,0.1)', border: '1px solid rgba(195,21,28,0.2)', padding: '0.4rem 1rem', borderRadius: '2rem', marginBottom: '0.75rem' }}>
                 <Flame size={14} color="var(--color-primary)" />
-                <span style={{ color: 'var(--color-primary)', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>This Week</span>
+                <span style={{ color: 'var(--color-accent-bright)', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>This Week</span>
               </div>
               <h2 className={styles.sectionTitle} style={{ margin: 0 }}><IconFlame size="1em" className="inline-icon" aria-hidden="true" /> Most Read Article</h2>
             </div>
-            <Link href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-primary)', fontWeight: 600 }}>
+            <Link href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontWeight: 600 }}>
               View All Articles <ChevronRight size={16} />
             </Link>
           </div>
         </AnimateOnScroll>
 
         <AnimateOnScroll direction="up">
-          <div className="glass-panel" style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '0', overflow: 'hidden', padding: 0 }}>
+          <div className="glass-panel" style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '0', overflow: 'hidden', padding: 0 }}>
             <div style={{ padding: '2.5rem' }}>
-              <span style={{ display: 'inline-block', padding: '0.3rem 0.85rem', background: 'rgba(195,21,28,0.1)', color: 'var(--color-primary)', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
+              <span style={{ display: 'inline-block', padding: '0.3rem 0.85rem', background: 'rgba(195,21,28,0.1)', color: 'var(--color-accent-bright)', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
                 {latestPost?.category || 'THREAT INTEL'}
               </span>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1rem', lineHeight: 1.3 }}>
@@ -556,7 +560,7 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
                   </li>
                 </ul>
 
-                <a href="https://t.me/Elitechub" target="_blank" rel="noopener noreferrer" className="premium-button" style={{ background: '#229ED9' }}>
+                <a href="https://t.me/Elitechub" target="_blank" rel="noopener noreferrer" className="premium-button" style={{ background: '#0b74a8' }}>
                   <Send size={16} /> Join Cyber Pulse on Telegram
                 </a>
                 <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', marginTop: '1rem' }}>
@@ -603,6 +607,8 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
         </AnimateOnScroll>
       </section>
       </div>
+
+      </main>
 
       {/* ====== FOOTER ====== */}
       <Footer />

@@ -121,6 +121,9 @@ export default function AdvisorsPage() {
               </AnimateOnScroll>
             ))}
           </div>
+          <p style={{ marginTop: '3rem', textAlign: 'center', color: 'var(--color-text-secondary)' }}>
+            Want someone to teach you, live? <Link href="/programs" style={{ color: 'white', textDecoration: 'underline' }}>See our cybersecurity courses</Link>
+          </p>
         </div>
       </section>
     </PageLayout>

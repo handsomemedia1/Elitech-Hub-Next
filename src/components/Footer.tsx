@@ -44,12 +44,12 @@ export default function Footer() {
             ))}
           </div>
           <p style={{ marginTop: '0.75rem', fontSize: '0.85rem' }}>
-            <Link href={COMMUNITY.PAGE_PATH} style={{ color: 'var(--color-accent, #22c55e)', fontWeight: 600 }}>
+            <Link href={COMMUNITY.PAGE_PATH} style={{ color: 'var(--color-accent-bright)', fontWeight: 600 }}>
               Join our free scam-alert channel →
             </Link>
           </p>
           <div style={{ marginTop: '1.5rem' }}>
-            <h5 style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Connect with Founder</h5>
+            <p style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Connect with Founder</p>
             <div className={styles.footerSocials}>
               <a href="https://www.threads.com/@thehandsomekvng" target="_blank" rel="noopener noreferrer" className={styles.social} aria-label="Threads">
                 <IconThreadsLogo size={18} aria-hidden="true" />
@@ -63,7 +63,7 @@ export default function Footer() {
 
         {/* Programs */}
         <div>
-          <h4 className={styles.footerColTitle}>Programs</h4>
+          <h2 className={styles.footerColTitle}>Programs</h2>
           <ul className={styles.footerLinks}>
             <li><Link href="/before-cybersecurity"><IconCompass size="1em" aria-hidden="true" /><span>Before Cybersecurity</span></Link></li>
             <li><Link href="/ai-training"><IconBot size="1em" aria-hidden="true" /><span>Beginner Cybersecurity (6 Weeks)</span></Link></li>
@@ -79,7 +79,7 @@ export default function Footer() {
 
         {/* Consultation & Services */}
         <div>
-          <h4 className={styles.footerColTitle}>Advisory &amp; Services</h4>
+          <h2 className={styles.footerColTitle}>Advisory &amp; Services</h2>
           <ul className={styles.footerLinks}>
             <li><Link href="/consultation"><IconCalendar size="1em" aria-hidden="true" /><span>1-on-1 Consultation</span></Link></li>
             <li><Link href="/coaching"><IconStudent size="1em" aria-hidden="true" /><span>Career Coaching</span></Link></li>
@@ -94,7 +94,7 @@ export default function Footer() {
 
         {/* Company */}
         <div>
-          <h4 className={styles.footerColTitle}>Company</h4>
+          <h2 className={styles.footerColTitle}>Company</h2>
           <ul className={styles.footerLinks}>
             <li><Link href="/about"><IconInfo size="1em" aria-hidden="true" /><span>About Us</span></Link></li>
             <li><Link href="/research"><IconFlaskConical size="1em" aria-hidden="true" /><span>Research</span></Link></li>
@@ -108,7 +108,7 @@ export default function Footer() {
 
         {/* Contact */}
         <div>
-          <h4 className={styles.footerColTitle}>Get In Touch</h4>
+          <h2 className={styles.footerColTitle}>Get In Touch</h2>
           <a href="https://maps.google.com/?q=Ibadan,Nigeria" target="_blank" rel="noopener noreferrer" className={styles.footerContact}><IconMapPin size="1em" aria-hidden="true" /> Ibadan, Nigeria</a>
           <a href="https://wa.me/2347081968062" className={styles.footerContact}><IconWhatsappLogo size="1em" aria-hidden="true" /> +234 708 196 8062</a>
           <a href="mailto:info@elitechub.com" className={styles.footerContact}><IconMail size="1em" aria-hidden="true" /> info@elitechub.com</a>

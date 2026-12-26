@@ -73,7 +73,7 @@
 }
 
 .icon {
-  color: var(--color-primary, #00ff00);
+  color: var(--color-accent-bright);
 }
 
 .sectionHeader h2 {
@@ -111,7 +111,7 @@
 }
 
 .infoIcon {
-  color: var(--color-primary, #00ff00);
+  color: var(--color-accent-bright);
   flex-shrink: 0;
 }
 

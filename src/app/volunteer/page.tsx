@@ -53,7 +53,7 @@ export default function VolunteerPage() {
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '2rem' }}>
                 {['2–4 hours per week, fully flexible schedule', '1:1 sessions plus optional group guidance', 'Access to Elitech Hub resources and community'].map(item => (
                   <li key={item} style={{ color: '#94a3b8', paddingLeft: '1.5rem', position: 'relative' }}>
-                    <span style={{ position: 'absolute', left: 0, color: '#c3151c', fontWeight: 800 }}>✓</span>
+                    <span style={{ position: 'absolute', left: 0, color: 'var(--color-accent-bright)', fontWeight: 800 }}>✓</span>
                     {item}
                   </li>
                 ))}
@@ -80,7 +80,7 @@ export default function VolunteerPage() {
           <AnimateOnScroll>
             <div style={{ textAlign: 'center', marginTop: '3rem' }}>
               <p style={{ color: '#64748b', marginBottom: '1rem' }}>Want to contribute in other ways?</p>
-              <Link href="/get-involved" style={{ color: '#c3151c', fontWeight: 700, textDecoration: 'underline' }}>
+              <Link href="/get-involved" style={{ color: 'var(--color-accent-bright)', fontWeight: 700, textDecoration: 'underline' }}>
                 See all ways to get involved →
               </Link>
             </div>

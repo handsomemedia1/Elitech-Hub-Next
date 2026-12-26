@@ -212,7 +212,7 @@ export default function BeforeCybersecurityCheckoutModal({
             <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#FFFFFF' }}>
               {localPrice ? localPrice.formatted : '...'}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#C3151C', fontWeight: 600 }}>{localPrice?.currency || ''}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--color-accent-bright)', fontWeight: 600 }}>{localPrice?.currency || ''}</div>
           </div>
         </div>
 
@@ -242,7 +242,7 @@ export default function BeforeCybersecurityCheckoutModal({
               htmlFor="checkout-email"
               style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#D4D4D8', marginBottom: '0.4rem' }}
             >
-              Email Address <span style={{ color: '#C3151C' }}>*</span>
+              Email Address <span style={{ color: 'var(--color-accent-bright)' }}>*</span>
             </label>
             <input
               id="checkout-email"

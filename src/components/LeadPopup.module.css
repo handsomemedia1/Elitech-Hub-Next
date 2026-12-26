@@ -43,7 +43,7 @@
 }
 
 .closeBtn:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   background: var(--color-bg-panel);
 }
 

@@ -204,7 +204,7 @@ function ThankYouContent() {
         </div>
 
         <div className={styles.purchaseDetails}>
-          <h4>TRANSACTION RECEIPT</h4>
+          <h4 aria-level={3}>TRANSACTION RECEIPT</h4>
           <div className={styles.detailRow}>
             <span>Item</span>
             <span style={{ fontWeight: 600 }}>{formatProductName(verifiedTx.product?.id)}</span>
@@ -233,7 +233,7 @@ function ThankYouContent() {
 
         {/* Tailored Next Steps */}
         <div className={styles.nextStepsCard}>
-          <h4>Next Steps</h4>
+          <h4 aria-level={3}>Next Steps</h4>
           {isConsultation ? (
             <ol className={styles.nextStepsList}>
               <li>
@@ -268,7 +268,7 @@ function ThankYouContent() {
                 marginBottom: '1.5rem',
                 textAlign: 'left',
               }}>
-                <h3 style={{ color: '#C3151C', margin: '0 0 0.5rem 0', fontSize: '1.1rem' }}><IconConfetti size="1em" className="inline-icon" aria-hidden="true" /> Payment confirmed</h3>
+                <h3 style={{ color: 'var(--color-accent-bright)', margin: '0 0 0.5rem 0', fontSize: '1.1rem' }}><IconConfetti size="1em" className="inline-icon" aria-hidden="true" /> Payment confirmed</h3>
                 <p style={{ color: '#E4E4E7', fontSize: '0.95rem', margin: 0, lineHeight: 1.6 }}>
                   Your payment for <strong>Before Cybersecurity</strong> is confirmed. Sign in with the email you paid with to open all 29 chapters, your personalised report, the roadmap and the PDF. No account yet? Create one with that same email and your access unlocks automatically.
                 </p>
@@ -477,7 +477,7 @@ function ThankYouContent() {
       </div>
 
       <div className={styles.purchaseDetails}>
-        <h4>APPLICATION DETAILS</h4>
+        <h4 aria-level={3}>APPLICATION DETAILS</h4>
         <div className={styles.detailRow}>
           <span>Program</span>
           <span>Cybersecurity Training</span>

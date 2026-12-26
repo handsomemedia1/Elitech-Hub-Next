@@ -16,7 +16,7 @@
 }
 
 .breadcrumbLink:hover {
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
 }
 
 .breadcrumbIcon {
@@ -272,7 +272,7 @@
 .toolIcon {
   width: 18px;
   height: 18px;
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
 }
 
 /* Services */
@@ -323,7 +323,7 @@
 .serviceIcon {
   width: 36px;
   height: 36px;
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   margin-bottom: 2rem;
 }
 
@@ -491,7 +491,7 @@
 .faqIcon {
   width: 24px;
   height: 24px;
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   transition: transform 0.3s ease;
 }
 

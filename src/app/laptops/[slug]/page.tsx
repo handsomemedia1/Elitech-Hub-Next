@@ -36,7 +36,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     `${data.name}${price ? ` at ${price}` : ''}, ${condition}${specs ? `. ${specs}` : ''}. See if it can run security labs, with full specs and availability.`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `https://www.elitechub.com/laptops/${slug}` },
     openGraph: {
@@ -128,7 +128,7 @@ export default async function LaptopDetailPage(props: { params: Promise<{ slug: 
           <span style={{ color: 'white' }}>{laptop.model}</span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem', alignItems: 'flex-start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '4rem', alignItems: 'flex-start' }}>
           
           {/* Left: Images */}
           <div>
@@ -157,7 +157,7 @@ export default async function LaptopDetailPage(props: { params: Promise<{ slug: 
               {laptop.name}
             </h1>
             
-            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-primary)', marginBottom: '1.5rem' }}>
+            <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--color-accent-bright)', marginBottom: '1.5rem' }}>
               {priceFormatted}
             </div>
 

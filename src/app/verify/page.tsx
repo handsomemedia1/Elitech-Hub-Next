@@ -54,9 +54,9 @@ function VerifyContent() {
 
       {status === 'loading' && (
         <div className={styles.stateBlock}>
-          <IconLoader2 size="4rem" className="icon-spin status-icon" style={{ color: '#64748b', marginBottom: '20px' }} aria-hidden="true" />
+          <IconLoader2 size="4rem" className="icon-spin status-icon" style={{ color: '#94a3b8', marginBottom: '20px' }} aria-hidden="true" />
           <h1 className={styles.stateTitle}>VERIFYING<span className={styles.cursor}></span></h1>
-          <p style={{ color: '#64748b', marginTop: '10px' }}>Querying certificate database...</p>
+          <p style={{ color: '#94a3b8', marginTop: '10px' }}>Querying certificate database...</p>
         </div>
       )}
 
@@ -98,8 +98,8 @@ function VerifyContent() {
 
       {status === 'invalid' && (
         <div className={styles.stateBlock}>
-          <IconXCircle size="4rem" style={{ color: '#c3151c', marginBottom: '20px' }} aria-hidden="true" />
-          <h1 className={styles.stateTitle} style={{ color: '#c3151c' }}>INVALID RECORD</h1>
+          <IconXCircle size="4rem" style={{ color: 'var(--color-accent-bright)', marginBottom: '20px' }} aria-hidden="true" />
+          <h1 className={styles.stateTitle} style={{ color: 'var(--color-accent-bright)' }}>INVALID RECORD</h1>
           <p className={styles.errorMessage}>
             We could not find a matching certificate in our secure database. 
             Check the ID and try again. If it still fails, <a href="/contact" style={{ color: 'inherit' }}>ask us</a> before you trust the certificate.

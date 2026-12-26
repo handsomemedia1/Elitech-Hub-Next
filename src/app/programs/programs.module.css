@@ -79,7 +79,7 @@
 }
 
 .textHighlight {
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
   position: relative;
 }
 
@@ -706,7 +706,7 @@
   position: absolute;
   top: 25px;
   right: -40px;
-  background: #ef4444;
+  background: #b91c1c;
   color: white;
   font-weight: 900;
   font-size: 0.85rem;
@@ -869,7 +869,7 @@
 }
 .aiBannerTitle { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: white; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
 .aiBannerTags { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; color: #a1a1aa; font-weight: 600; font-size: 1rem; margin-bottom: 2rem; }
-.aiBannerTags .dot { color: var(--color-accent); }
+.aiBannerTags .dot { color: var(--color-accent-bright); }
 .aiBannerInfo { display: flex; justify-content: center; gap: 3rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
 .aiInfoItem { display: flex; align-items: center; gap: 0.5rem; color: white; font-weight: 700; font-size: 1.1rem; }
 .aiBannerFooter { display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 1.5rem 2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); flex-wrap: wrap; gap: 1.5rem; }
@@ -1111,4 +1111,10 @@
   margin: 0;
   color: var(--color-text-secondary);
   line-height: 1.7;
+}
+
+/* Keeps each section inside the page: auto margins stop a flex item from stretching to fit. */
+.programsContainer > * {
+  width: 100%;
+  min-width: 0;
 }

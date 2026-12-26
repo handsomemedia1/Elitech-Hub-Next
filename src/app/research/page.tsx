@@ -9,7 +9,7 @@ import { getSupabaseServerClient } from '@/lib/supabase';
 import { Microscope as IconMicroscope } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'Cybersecurity Research & Publications in Nigeria',
+  title: 'Cybersecurity Research in Nigeria',
   description:
     'Advancing Research in Artificial Intelligence, Cybersecurity, Human Behaviour and Emerging Technologies.',
   keywords: [
@@ -166,7 +166,7 @@ export default async function ResearchPage() {
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(255, 255, 255, 0.05)', padding: '1rem 1.5rem', borderRadius: '1rem', border: '1px solid rgba(255, 255, 255, 0.1)', backdropFilter: 'blur(10px)' }}>
-              <span style={{ color: '#c3151c', fontSize: '1.5rem' }}>✓</span>
+              <span style={{ color: 'var(--color-accent-bright)', fontSize: '1.5rem' }}>✓</span>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ color: 'white', fontWeight: 700, fontSize: '0.9rem' }}>Publication</div>
                 <div style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.8rem' }}>Open Access</div>
@@ -180,7 +180,7 @@ export default async function ResearchPage() {
         <div className={styles.researchContainer}>
           {/* ── REPOSITORY STATS (real data) ── */}
           {publishedCount > 0 && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem', marginBottom: '3rem', marginTop: '-2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(140px, 100%), 1fr))', gap: '1rem', marginBottom: '3rem', marginTop: '-2rem' }}>
               {[
                 { value: publishedCount, label: 'Published Papers' },
                 ...(authorSet.size > 0 ? [{ value: authorSet.size, label: 'Authors' }] : []),
@@ -241,7 +241,7 @@ export default async function ResearchPage() {
               <p style={{ color: '#94a3b8', lineHeight: 1.7, marginBottom: '1.5rem', maxWidth: '720px' }}>
                 Every submission to the Elitech Hub Research Repository goes through an administrative editorial review before publication. The repository is not an unrestricted file host — it is a curated collection of relevant research.
               </p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '1rem' }}>
                 {[
                   { step: '01', title: 'Submission', desc: 'Researcher submits title, abstract, authors, keywords, and PDF.' },
                   { step: '02', title: 'Review', desc: 'Admin checks relevance, metadata completeness, authorship, and rights confirmation.' },

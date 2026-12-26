@@ -37,7 +37,7 @@ export function LaptopCard({ laptop }: { laptop: Laptop }) {
           <div style={{
             position: 'absolute',
             top: '1rem', right: '1rem',
-            background: laptop.availability === 'sold' ? '#ef4444' : '#f59e0b',
+            background: laptop.availability === 'sold' ? '#b91c1c' : '#b45309',
             color: 'white',
             padding: '0.25rem 0.75rem',
             borderRadius: '999px',
@@ -76,7 +76,7 @@ export function LaptopCard({ laptop }: { laptop: Laptop }) {
         {/* Key specs grid */}
         <div style={{ 
           display: 'grid', 
-          gridTemplateColumns: '1fr 1fr', 
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', 
           gap: '0.75rem', 
           marginBottom: '1.5rem',
           fontSize: '0.85rem',
@@ -88,7 +88,7 @@ export function LaptopCard({ laptop }: { laptop: Laptop }) {
           {laptop.display_size && <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}><Monitor size={14} color="var(--color-primary)"/> <span style={{whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis'}}>{laptop.display_size}</span></div>}
         </div>
 
-        <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+        <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div>
             <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>Price</div>
             <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'white' }}>{priceFormatted}</div>

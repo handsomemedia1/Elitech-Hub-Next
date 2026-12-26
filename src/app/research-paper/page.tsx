@@ -35,7 +35,7 @@ export default function ResearchPaperPage() {
               <div className={styles.authorCard}>
                 <div className={styles.authorAvatar}>EA</div>
                 <div className={styles.authorInfo}>
-                  <h4>Elijah Adeyeye</h4>
+                  <h4 aria-level={3}>Elijah Adeyeye</h4>
                   <span>Elitech Hub</span>
                 </div>
               </div>

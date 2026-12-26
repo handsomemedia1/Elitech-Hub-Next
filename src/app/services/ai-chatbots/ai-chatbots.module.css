@@ -17,7 +17,7 @@
 }
 
 .backLink:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 /* Hero Section */
@@ -289,7 +289,7 @@
 .whyUsIcon {
   width: 40px;
   height: 40px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
 }
 

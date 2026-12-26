@@ -15,7 +15,7 @@
 }
 
 .breadcrumbLink:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 .breadcrumbIcon {
@@ -42,7 +42,7 @@
   display: inline-block;
   padding: 0.4rem 1rem;
   background: rgba(195, 21, 28, 0.1);
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   border: 1px solid rgba(195, 21, 28, 0.2);
   border-radius: 50px;
   font-size: 0.8rem;
@@ -60,7 +60,7 @@
 }
 
 .textAccent {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   text-shadow: 0 0 30px rgba(195, 21, 28, 0.4);
 }
 
@@ -85,7 +85,7 @@
 }
 
 .threatIcon {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   flex-shrink: 0;
   width: 24px;
   height: 24px;
@@ -120,7 +120,7 @@
 .metaIcon svg {
   width: 18px;
   height: 18px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 /* Services Section */
@@ -185,7 +185,7 @@
 .serviceIcon {
   width: 28px;
   height: 28px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   transition: all 0.3s ease;
 }
 
@@ -227,7 +227,7 @@
 .checkIcon {
   width: 18px;
   height: 18px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   flex-shrink: 0;
 }
 
@@ -281,7 +281,7 @@
 .timelineIcon {
   width: 28px;
   height: 28px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 .timelineContent {
@@ -353,7 +353,7 @@
 .delivIcon {
   width: 24px;
   height: 24px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -401,7 +401,7 @@
 
 .chip {
   background: rgba(195, 21, 28, 0.1);
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   border: 1px solid rgba(195, 21, 28, 0.2);
   padding: 0.5rem 1rem;
   border-radius: 50px;
@@ -448,7 +448,7 @@
 .faqIcon {
   width: 20px;
   height: 20px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   transition: transform 0.3s ease;
 }
 
@@ -541,7 +541,7 @@
 .ctaNoteIcon {
   width: 16px;
   height: 16px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 @media (max-width: 992px) {

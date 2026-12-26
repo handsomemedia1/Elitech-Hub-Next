@@ -104,7 +104,7 @@ export default async function LaptopsPage(props: { searchParams: Promise<{ [key:
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
             gap: '1.25rem',
             marginTop: '1.5rem'
           }}>
@@ -188,7 +188,7 @@ export default async function LaptopsPage(props: { searchParams: Promise<{ [key:
           {/* Grid */}
           <div style={{ 
             display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', 
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', 
             gap: '2rem' 
           }}>
             {laptops.map(laptop => (

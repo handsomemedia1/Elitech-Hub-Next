@@ -73,7 +73,7 @@ export default function BeforeCybersecurityLandingPage() {
   ];
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       {/* 1. PRODUCT NAVIGATION & IDENTITY */}
       <header className={styles.header}>
         <div className={styles.headerInner}>
@@ -508,7 +508,7 @@ export default function BeforeCybersecurityLandingPage() {
           <div className={styles.card} style={{ padding: '2.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', borderBottom: '1px solid #222228', paddingBottom: '1rem' }}>
               <div>
-                <span style={{ fontSize: '0.8rem', color: '#C3151C', fontFamily: 'monospace', fontWeight: 700 }}>SAMPLE OUTPUT</span>
+                <span style={{ fontSize: '0.8rem', color: 'var(--color-accent-bright)', fontFamily: 'monospace', fontWeight: 700 }}>SAMPLE OUTPUT</span>
                 <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fff' }}>Profile: The Defender / Investigator</div>
               </div>
               <div style={{ background: 'rgba(195,21,28,0.15)', color: '#FF5A60', fontSize: '0.8rem', padding: '0.3rem 0.75rem', borderRadius: '4px', fontWeight: 600 }}>
@@ -520,7 +520,7 @@ export default function BeforeCybersecurityLandingPage() {
               Your responses demonstrate strong situational vigilance and a structured, evidence-first approach to technical anomalies. You naturally prioritize understanding how an intrusion occurred and verifying that telemetry is preserved over guessing.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', background: '#121215', padding: '1.25rem', borderRadius: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem', background: '#121215', padding: '1.25rem', borderRadius: '8px' }}>
               <div>
                 <div style={{ fontSize: '0.75rem', color: '#71717A', textTransform: 'uppercase' }}>Key Strength</div>
                 <div style={{ color: '#fff', fontWeight: 600, fontSize: '0.95rem' }}>Log & Telemetry Analysis</div>
@@ -735,7 +735,7 @@ export default function BeforeCybersecurityLandingPage() {
           <div className={styles.grid3}>
             {BOOK_METADATA.frameworksReferenced.map((fw) => (
               <div key={fw.name} className={styles.card} style={{ padding: '1.5rem' }}>
-                <div style={{ fontSize: '0.75rem', color: '#C3151C', fontFamily: 'monospace', fontWeight: 700, marginBottom: '0.5rem' }}>
+                <div style={{ fontSize: '0.75rem', color: 'var(--color-accent-bright)', fontFamily: 'monospace', fontWeight: 700, marginBottom: '0.5rem' }}>
                   {fw.org}
                 </div>
                 <div style={{ color: '#fff', fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.4rem' }}>{fw.name}</div>
@@ -761,7 +761,7 @@ export default function BeforeCybersecurityLandingPage() {
                 <div key={faq.q} className={styles.faqItem}>
                   <button className={styles.faqQuestion} onClick={() => toggleFaq(index)} aria-expanded={isOpen}>
                     <span>{faq.q}</span>
-                    <span style={{ color: '#C3151C', fontSize: '1.25rem', transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }}>
+                    <span style={{ color: 'var(--color-accent-bright)', fontSize: '1.25rem', transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }}>
                       +
                     </span>
                   </button>
@@ -1037,6 +1037,6 @@ export default function BeforeCybersecurityLandingPage() {
         localPrice={localPrice}
         initialUser={user}
       />
-    </div>
+    </main>
   );
 }

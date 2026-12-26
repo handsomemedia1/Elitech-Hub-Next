@@ -123,7 +123,7 @@ export default async function LabPage() {
               </div>
               <h3>Detection Engineering Lab</h3>
               <div className={styles.unitSection}>
-                <h4>What Happens Here</h4>
+                <h4 aria-level={3}>What Happens Here</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#c3151c" style={{marginTop:'4px'}} /> Development and testing of detection logic (YARA, Sigma)</li>
                   <li><CheckCircle2 size={16} color="#c3151c" style={{marginTop:'4px'}} /> Evaluation of false positives vs true positives</li>
@@ -131,7 +131,7 @@ export default async function LabPage() {
                 </ul>
               </div>
               <div className={styles.unitSection}>
-                <h4>Outputs</h4>
+                <h4 aria-level={3}>Outputs</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#c3151c" style={{marginTop:'4px'}} /> Sample detection rules</li>
                   <li><CheckCircle2 size={16} color="#c3151c" style={{marginTop:'4px'}} /> Case-based detection notes</li>
@@ -148,7 +148,7 @@ export default async function LabPage() {
               </div>
               <h3>Threat Analysis Lab</h3>
               <div className={styles.unitSection}>
-                <h4>What Happens Here</h4>
+                <h4 aria-level={3}>What Happens Here</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#3b82f6" style={{marginTop:'4px'}} /> Analysis of real-world incidents and attack chains</li>
                   <li><CheckCircle2 size={16} color="#3b82f6" style={{marginTop:'4px'}} /> Deconstruction of malware behavior</li>
@@ -156,7 +156,7 @@ export default async function LabPage() {
                 </ul>
               </div>
               <div className={styles.unitSection}>
-                <h4>Outputs</h4>
+                <h4 aria-level={3}>Outputs</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#3b82f6" style={{marginTop:'4px'}} /> Incident breakdowns</li>
                   <li><CheckCircle2 size={16} color="#3b82f6" style={{marginTop:'4px'}} /> Threat models</li>
@@ -173,7 +173,7 @@ export default async function LabPage() {
               </div>
               <h3>Defensive Infrastructure Lab</h3>
               <div className={styles.unitSection}>
-                <h4>What Happens Here</h4>
+                <h4 aria-level={3}>What Happens Here</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#10b981" style={{marginTop:'4px'}} /> Testing security controls in simulated environments</li>
                   <li><CheckCircle2 size={16} color="#10b981" style={{marginTop:'4px'}} /> Evaluating endpoint, network, and cloud defenses</li>
@@ -181,7 +181,7 @@ export default async function LabPage() {
                 </ul>
               </div>
               <div className={styles.unitSection}>
-                <h4>Outputs</h4>
+                <h4 aria-level={3}>Outputs</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#10b981" style={{marginTop:'4px'}} /> Hardening guides</li>
                   <li><CheckCircle2 size={16} color="#10b981" style={{marginTop:'4px'}} /> Configuration experiments</li>
@@ -198,7 +198,7 @@ export default async function LabPage() {
               </div>
               <h3>Secure Development & DevSecOps Lab</h3>
               <div className={styles.unitSection}>
-                <h4>What Happens Here</h4>
+                <h4 aria-level={3}>What Happens Here</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#a855f7" style={{marginTop:'4px'}} /> Code review and vulnerability analysis</li>
                   <li><CheckCircle2 size={16} color="#a855f7" style={{marginTop:'4px'}} /> Secure CI/CD experimentation</li>
@@ -206,7 +206,7 @@ export default async function LabPage() {
                 </ul>
               </div>
               <div className={styles.unitSection}>
-                <h4>Outputs</h4>
+                <h4 aria-level={3}>Outputs</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#a855f7" style={{marginTop:'4px'}} /> Secure coding patterns</li>
                   <li><CheckCircle2 size={16} color="#a855f7" style={{marginTop:'4px'}} /> Vulnerability case studies</li>
@@ -313,28 +313,28 @@ export default async function LabPage() {
               <div className={styles.ethicsItem}>
                 <CheckCircle2 color="#10b981" size={24} style={{flexShrink:0}} />
                 <div>
-                  <h4>Responsible Disclosure</h4>
+                  <h4 aria-level={3}>Responsible Disclosure</h4>
                   <p>Vulnerabilities found are reported through proper channels before any publication.</p>
                 </div>
               </div>
               <div className={styles.ethicsItem}>
                 <CheckCircle2 color="#10b981" size={24} style={{flexShrink:0}} />
                 <div>
-                  <h4>No Live Exploits</h4>
+                  <h4 aria-level={3}>No Live Exploits</h4>
                   <p>We never publish working exploit code or tools that could be weaponized.</p>
                 </div>
               </div>
               <div className={styles.ethicsItem}>
                 <CheckCircle2 color="#10b981" size={24} style={{flexShrink:0}} />
                 <div>
-                  <h4>Data Privacy</h4>
+                  <h4 aria-level={3}>Data Privacy</h4>
                   <p>No sensitive victim data is exposed. All case data is anonymized and sanitized.</p>
                 </div>
               </div>
               <div className={styles.ethicsItem}>
                 <CheckCircle2 color="#10b981" size={24} style={{flexShrink:0}} />
                 <div>
-                  <h4>Defensive Intent</h4>
+                  <h4 aria-level={3}>Defensive Intent</h4>
                   <p>All research is conducted for educational and defensive purposes only.</p>
                 </div>
               </div>

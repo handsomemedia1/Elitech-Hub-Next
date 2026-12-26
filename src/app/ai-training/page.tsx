@@ -215,21 +215,21 @@ export default async function AITrainingPage() {
                 <div className={styles.audienceIconWrapper} style={{ background: 'rgba(34, 211, 238, 0.1)' }}>
                   <GraduationCap size={32} color="#22d3ee" />
                 </div>
-                <h4>Absolute Beginners</h4>
+                <h4 aria-level={3}>Absolute Beginners</h4>
                 <p>No prior coding or IT experience required. We start from the absolute basics and build up your confidence.</p>
               </div>
               <div className={styles.audienceCard}>
                 <div className={styles.audienceIconWrapper} style={{ background: 'rgba(239, 68, 68, 0.1)' }}>
                   <Code2 size={32} color="#ef4444" />
                 </div>
-                <h4>IT Professionals</h4>
+                <h4 aria-level={3}>IT Professionals</h4>
                 <p>Add AI automation, scripting and security skills to what you already know.</p>
               </div>
               <div className={styles.audienceCard}>
                 <div className={styles.audienceIconWrapper} style={{ background: 'rgba(16, 185, 129, 0.1)' }}>
                   <Shield size={32} color="#10b981" />
                 </div>
-                <h4>Career Switchers</h4>
+                <h4 aria-level={3}>Career Switchers</h4>
                 <p>Start moving into cybersecurity from another field, with internship experience to put on your CV.</p>
               </div>
             </div>

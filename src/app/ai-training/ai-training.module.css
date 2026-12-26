@@ -339,7 +339,7 @@
 }
 
 .priceTag {
-  font-size: 4rem;
+  font-size: clamp(1.9rem, 13vw, 4rem);
   font-weight: 800;
   color: var(--color-accent-bright);
   line-height: 1;

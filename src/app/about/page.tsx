@@ -87,7 +87,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.1)', padding: '0.75rem 1.25rem', borderRadius: '1rem' }}>
-              <Award size={20} style={{ color: '#c3151c' }} />
+              <Award size={20} style={{ color: 'var(--color-accent-bright)' }} />
               <div style={{ textAlign: 'left' }}>
                 <div style={{ color: 'white', fontWeight: 600, fontSize: '0.9rem' }}>CAC Registered</div>
                 <div style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '0.75rem' }}>RC: 8693883</div>
@@ -130,7 +130,7 @@ export default function AboutPage() {
               <div className={`${styles.mvIcon} ${styles.missionIcon}`}>
                 <Target size={32} />
               </div>
-              <div className={styles.badge} style={{ background: 'rgba(195, 21, 28, 0.1)', color: '#c3151c', border: 'none' }}>
+              <div className={styles.badge} style={{ background: 'rgba(195, 21, 28, 0.1)', color: 'var(--color-accent-bright)', border: 'none' }}>
                 Our Mission
               </div>
               <h3 className={styles.mvTitle}>Empowering Africa's Cyber Defenders</h3>
@@ -251,7 +251,7 @@ export default function AboutPage() {
                 <a href="https://wa.me/2347081968062" className="premium-button-outline">
                   <Phone size={16} /> WhatsApp
                 </a>
-                <a href="https://elijahadeyeye.vercel.app/" target="_blank" rel="noopener noreferrer" className="premium-button-outline" style={{ borderColor: 'var(--color-primary)', color: 'var(--color-primary)' }}>
+                <a href="https://elijahadeyeye.vercel.app/" target="_blank" rel="noopener noreferrer" className="premium-button-outline" style={{ borderColor: 'var(--color-primary)', color: 'var(--color-accent-bright)' }}>
                   <ExternalLink size={16} /> Portfolio
                 </a>
               </div>
@@ -273,7 +273,7 @@ export default function AboutPage() {
           {[
             { 
               slug: "olasunkanmi-kehinde", name: "Dr. Olasunkanmi J. Kehinde", role: "Ph.D., Educational Psychology (Washington State University)",
-              location: "Assistant Professor, Norfolk State University", color: "#c3151c", img: "olasunkanmi-kehinde.png",
+              location: "Assistant Professor, Norfolk State University", color: "var(--color-accent-bright)", img: "olasunkanmi-kehinde.png",
               desc: "Psychometrician and Assistant Professor of Psychology, using AI and data science to improve how learning is measured.",
               links: [
                 { icon: Mail, url: "mailto:ojkehinde@nsu.edu", label: "Email" },
@@ -350,7 +350,7 @@ export default function AboutPage() {
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Partnering with Elitech Hub to deliver professional writing and documentation services.
               </p>
-              <Link href="https://ceewriting.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 600 }}>
+              <Link href="https://ceewriting.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
                 Visit Partner <ArrowRight size={16} />
               </Link>
             </div>
@@ -365,7 +365,7 @@ export default function AboutPage() {
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Empowering scholars and researchers through collaborative academic initiatives.
               </p>
-              <Link href="https://optimisticscholar.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent)', fontSize: '0.9rem', fontWeight: 600 }}>
+              <Link href="https://optimisticscholar.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
                 Visit Partner <ArrowRight size={16} />
               </Link>
             </div>

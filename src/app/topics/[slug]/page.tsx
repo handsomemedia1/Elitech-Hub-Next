@@ -147,7 +147,7 @@ export default async function TopicPage({ params }: { params: Promise<{ slug: st
 
 const gridStyle = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))',
   gap: '1.5rem'
 };
 

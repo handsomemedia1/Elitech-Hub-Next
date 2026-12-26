@@ -17,7 +17,7 @@
 }
 
 .backLink:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 /* Hero Section */
@@ -31,7 +31,7 @@
   align-items: center;
   gap: 0.5rem;
   background-color: rgba(var(--color-accent-rgb), 0.1);
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   padding: 0.5rem 1rem;
   border-radius: 2rem;
   font-size: 0.875rem;
@@ -84,7 +84,7 @@
 .metaIcon {
   width: 18px;
   height: 18px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 /* Shared Section Title */
@@ -124,7 +124,7 @@
 .cardIcon {
   width: 32px;
   height: 32px;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
 }
 
@@ -185,7 +185,7 @@
 
 .chip::before {
   content: '>';
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   margin-right: 0.5rem;
 }
 

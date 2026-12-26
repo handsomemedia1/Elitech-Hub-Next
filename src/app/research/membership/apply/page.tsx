@@ -109,7 +109,7 @@ export default function ApplicationFormPage() {
   }
 
   return (
-    <div
+    <main
       style={{
         minHeight: '100vh',
         background: 'var(--color-bg-main)',
@@ -178,7 +178,7 @@ export default function ApplicationFormPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -203,7 +203,7 @@ export default function ApplicationFormPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -244,7 +244,7 @@ export default function ApplicationFormPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
                   gap: '1.25rem',
                 }}
               >
@@ -381,6 +381,6 @@ export default function ApplicationFormPage() {
           </form>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

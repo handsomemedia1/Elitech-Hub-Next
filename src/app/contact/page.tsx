@@ -171,15 +171,15 @@ export default function ContactPage() {
             <h2>Common Questions</h2>
             <div className={styles.faqGrid}>
               <div className={styles.faqCard}>
-                <h4>Do you offer physical classes?</h4>
+                <h4 aria-level={3}>Do you offer physical classes?</h4>
                 <p>Currently, all our programs are 100% virtual, allowing you to learn from anywhere in the world at your own pace with live instructor-led sessions.</p>
               </div>
               <div className={styles.faqCard}>
-                <h4>What are the payment options?</h4>
+                <h4 aria-level={3}>What are the payment options?</h4>
                 <p>We accept bank transfers, mobile money, and major credit cards. Installment plans are available for our comprehensive 16-Week Professional programs.</p>
               </div>
               <div className={styles.faqCard}>
-                <h4>Do I need prior experience?</h4>
+                <h4 aria-level={3}>Do I need prior experience?</h4>
                 <p>Not at all! Our programs are expertly designed to take you from absolute beginner to competent professional, with thorough foundational modules.</p>
               </div>
             </div>

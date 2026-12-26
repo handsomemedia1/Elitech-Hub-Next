@@ -154,11 +154,11 @@ export default function SecurityCheckPage() {
 
               <div style={{ marginTop: '1.5rem', padding: '1rem 1.25rem', borderRadius: '10px', background: 'rgba(15, 23, 42, 0.04)', border: '1px solid rgba(15, 23, 42, 0.1)', fontSize: '0.95rem', lineHeight: 1.6 }}>
                 <strong>Next steps for your business:</strong>{' '}
-                <Link href="/blog/business-email-compromise-in-nigeria" style={{ color: '#c3151c', fontWeight: 600, textDecoration: 'underline' }}>
+                <Link href="/blog/business-email-compromise-in-nigeria" style={{ color: 'var(--color-accent-bright)', fontWeight: 600, textDecoration: 'underline' }}>
                   Stop Business Email Compromise (SPF/DKIM/DMARC &amp; invoice fraud guide)
                 </Link>{' '}
                 and run through our{' '}
-                <Link href="/blog/cybersecurity-checklist-for-small-businesses-in-nigeria" style={{ color: '#c3151c', fontWeight: 600, textDecoration: 'underline' }}>
+                <Link href="/blog/cybersecurity-checklist-for-small-businesses-in-nigeria" style={{ color: 'var(--color-accent-bright)', fontWeight: 600, textDecoration: 'underline' }}>
                   15-point Cybersecurity Checklist for Small Businesses in Nigeria
                 </Link>.
               </div>

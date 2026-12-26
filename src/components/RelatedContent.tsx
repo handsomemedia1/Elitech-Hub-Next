@@ -61,23 +61,23 @@ export async function RelatedContent({ sourceId, sourceType }: RelatedContentPro
   return (
     <div style={{ marginTop: '3rem', borderTop: '1px solid var(--color-border)', paddingTop: '2rem' }}>
       <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: 'white' }}>Related Content</h3>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '1rem' }}>
         {blogs.map(blog => (
           <Link key={blog.id} href={`/blog/${blog.slug}`} style={cardStyle}>
             <span style={typeStyle}>Blog</span>
-            <h4 style={titleStyle}>{blog.title}</h4>
+            <h4 aria-level={3} style={titleStyle}>{blog.title}</h4>
           </Link>
         ))}
         {research.map(r => (
           <Link key={r.id} href={`/research/${r.slug}`} style={cardStyle}>
             <span style={typeStyle}>Research</span>
-            <h4 style={titleStyle}>{r.title}</h4>
+            <h4 aria-level={3} style={titleStyle}>{r.title}</h4>
           </Link>
         ))}
         {labs.map(lab => (
           <Link key={lab.id} href={`/lab/${lab.slug}`} style={cardStyle}>
             <span style={typeStyle}>Lab</span>
-            <h4 style={titleStyle}>{lab.title}</h4>
+            <h4 aria-level={3} style={titleStyle}>{lab.title}</h4>
           </Link>
         ))}
       </div>

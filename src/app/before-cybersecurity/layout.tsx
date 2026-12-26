@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Before Cybersecurity: What to Know Before Learning',
+  title: { absolute: 'Before Cybersecurity: What to Know Before Learning' },
   description:
     'Not sure cybersecurity is for you? Take the free assessment, see which career path fits your background, and get a clear plan for your first steps.',
   alternates: {

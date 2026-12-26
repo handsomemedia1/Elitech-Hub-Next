@@ -46,7 +46,7 @@
 }
 
 .heroHighlight {
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
 }
 
 .heroDesc {
@@ -267,7 +267,7 @@
   width: 64px;
   height: 64px;
   background: rgba(195, 21, 28, 0.1);
-  color: #c3151c;
+  color: var(--color-accent-bright);
   border-radius: 1rem;
   display: flex;
   align-items: center;

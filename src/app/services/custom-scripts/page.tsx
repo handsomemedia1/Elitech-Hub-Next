@@ -321,21 +321,21 @@ export default function CustomScriptsPage() {
                   <div className={styles.step}>
                     <div className={styles.stepNum}>01</div>
                     <div>
-                      <h4>Brief & Requirements</h4>
+                      <h4 aria-level={3}>Brief & Requirements</h4>
                       <p>We discuss your goals, environment constraints, and expected inputs/outputs.</p>
                     </div>
                   </div>
                   <div className={styles.step}>
                     <div className={styles.stepNum}>02</div>
                     <div>
-                      <h4>Build & Test</h4>
+                      <h4 aria-level={3}>Build & Test</h4>
                       <p>We write the code following best practices, and test it against edge cases.</p>
                     </div>
                   </div>
                   <div className={styles.step}>
                     <div className={styles.stepNum}>03</div>
                     <div>
-                      <h4>Deliver & Document</h4>
+                      <h4 aria-level={3}>Deliver & Document</h4>
                       <p>You receive the source code, installation guide, and usage instructions.</p>
                     </div>
                   </div>

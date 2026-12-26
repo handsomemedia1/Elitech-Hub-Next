@@ -13,7 +13,7 @@
   display: inline-block;
   margin-bottom: 1rem;
   padding: 0.4rem 1rem;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   font-size: 0.875rem;
   font-weight: 600;
   background: rgba(195, 21, 28, 0.1);
@@ -33,7 +33,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 2rem;
 }
 
@@ -74,7 +74,7 @@
 
 .credential {
   margin: 0;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 0.35rem;
   margin-left: auto;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -139,7 +139,7 @@
 }
 
 .nameLink:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
 }
 
 /* Profile page */
@@ -228,7 +228,7 @@
 
 @media (max-width: 860px) {
   .profile {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 

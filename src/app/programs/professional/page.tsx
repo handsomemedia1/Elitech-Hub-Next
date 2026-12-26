@@ -358,7 +358,7 @@ export default async function ProfessionalProgramPage() {
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
                   <div className={styles.timeSlot}>Step 1</div>
-                  <h4>Theory & Concepts</h4>
+                  <h4 aria-level={3}>Theory & Concepts</h4>
                   <p>A live class explains the idea and shows it working.</p>
                 </div>
               </div>
@@ -366,7 +366,7 @@ export default async function ProfessionalProgramPage() {
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
                   <div className={styles.timeSlot}>Step 2</div>
-                  <h4>Guided Lab Work</h4>
+                  <h4 aria-level={3}>Guided Lab Work</h4>
                   <p>Try it yourself in a safe lab, with step-by-step guidance.</p>
                 </div>
               </div>
@@ -374,7 +374,7 @@ export default async function ProfessionalProgramPage() {
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
                   <div className={styles.timeSlot}>Step 3</div>
-                  <h4>Capture The Flag (CTF) Challenges</h4>
+                  <h4 aria-level={3}>Capture The Flag (CTF) Challenges</h4>
                   <p>Independent problem solving, exploiting vulnerabilities or defending systems in gamified scenarios.</p>
                 </div>
               </div>
@@ -382,7 +382,7 @@ export default async function ProfessionalProgramPage() {
                 <div className={styles.timelineDot}></div>
                 <div className={styles.timelineContent}>
                   <div className={styles.timeSlot}>Step 4</div>
-                  <h4>Review & Mentorship</h4>
+                  <h4 aria-level={3}>Review & Mentorship</h4>
                   <p>Go over what went wrong, ask questions in the group or one-to-one, and plan what to practise next.</p>
                 </div>
               </div>

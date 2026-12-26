@@ -45,7 +45,7 @@ export async function generateMetadata(
 
   const description =
     paper.seo_description ||
-    (paper.abstract ? paper.abstract.substring(0, 200).trim() + '...' : `Read "${paper.title}" — a cybersecurity research paper published by Elitech Hub.`);
+    (paper.abstract ? paper.abstract.substring(0, 150).trim() + '...' : `Read "${paper.title}" — a cybersecurity research paper published by Elitech Hub.`);
 
   const title = paper.seo_title || paper.title;
 
@@ -352,7 +352,7 @@ export default async function ResearchPaperPage({ params }: Props) {
         <div className={styles.bodyGrid}>
 
           {/* ── MAIN CONTENT ── */}
-          <main>
+          <div>
             {/* Abstract */}
             <section style={{ marginBottom: '3rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
@@ -460,7 +460,7 @@ export default async function ResearchPaperPage({ params }: Props) {
               padding: '1.75rem', marginBottom: '3rem',
             }}>
               <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a', marginBottom: '1.25rem' }}>Paper Information</h2>
-              <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '1.25rem', margin: 0 }}>
+              <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(180px, 100%), 1fr))', gap: '1.25rem', margin: 0 }}>
                 {[
                   { label: 'Publisher', value: 'Elitech Hub' },
                   { label: 'Research Type', value: paper.research_type || paper.type?.toUpperCase() || 'PDF' },
@@ -568,7 +568,7 @@ export default async function ResearchPaperPage({ params }: Props) {
                 />
               </div>
             </section>
-          </main>
+          </div>
 
           {/* ── STICKY SIDEBAR ── */}
           <aside>
@@ -694,7 +694,7 @@ export default async function ResearchPaperPage({ params }: Props) {
                 </Link>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '1.5rem' }}>
                 {relatedPapers.map((rp: any) => (
                   <Link key={rp.slug} href={`/research/${rp.slug}`} style={{ textDecoration: 'none' }}>
                     <article style={{

@@ -43,7 +43,7 @@ export default function SecurityPage() {
           <AnimateOnScroll>
             <div className={styles.policyCard} style={{ borderLeftColor: '#c3151c' }}>
               <div className={styles.cardHeader}>
-                <span className={styles.icon} style={{ color: '#c3151c' }}><IconBug size="1em" className="inline-icon" aria-hidden="true" /></span>
+                <span className={styles.icon} style={{ color: 'var(--color-accent-bright)' }}><IconBug size="1em" className="inline-icon" aria-hidden="true" /></span>
                 <h2 className={styles.cardTitle}>Responsible Disclosure Policy</h2>
               </div>
               <p className={styles.cardText}>
@@ -117,7 +117,7 @@ export default function SecurityPage() {
               
               <div style={{ marginTop: '2rem', padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '8px' }}>
                 <p className={styles.cardText} style={{ margin: 0, fontSize: '0.9rem' }}>
-                  If you experience any difficulty accessing any part of this website, please email us at <a href="mailto:info@elitechub.com" style={{ color: '#c3151c' }}>info@elitechub.com</a>.
+                  If you experience any difficulty accessing any part of this website, please email us at <a href="mailto:info@elitechub.com" style={{ color: 'var(--color-accent-bright)' }}>info@elitechub.com</a>.
                 </p>
               </div>
             </div>

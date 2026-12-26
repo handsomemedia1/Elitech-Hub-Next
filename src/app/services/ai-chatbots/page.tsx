@@ -243,22 +243,22 @@ export default function AIChatbotsPage() {
             <div className={styles.processSteps}>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>1</div>
-                <h4>Discovery & Use Case</h4>
+                <h4 aria-level={3}>Discovery & Use Case</h4>
                 <p>Identifying the highest-impact processes to automate.</p>
               </div>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>2</div>
-                <h4>AI Model Selection</h4>
+                <h4 aria-level={3}>AI Model Selection</h4>
                 <p>Choosing the right LLM and architecture for your needs.</p>
               </div>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>3</div>
-                <h4>Build & Train</h4>
+                <h4 aria-level={3}>Build & Train</h4>
                 <p>Developing the agent and training it on your custom data.</p>
               </div>
               <div className={styles.step}>
                 <div className={styles.stepNumber}>4</div>
-                <h4>Deploy & Monitor</h4>
+                <h4 aria-level={3}>Deploy & Monitor</h4>
                 <p>Launching securely and continuously improving performance.</p>
               </div>
             </div>
@@ -272,17 +272,17 @@ export default function AIChatbotsPage() {
             <div className={styles.whyUsPoints}>
               <div className={styles.whyUsPoint}>
                 <Shield className={styles.whyUsIcon} />
-                <h4>Security-Conscious AI</h4>
+                <h4 aria-level={3}>Security-Conscious AI</h4>
                 <p>We teach people how chatbots are attacked, so we build yours to give away as little as possible.</p>
               </div>
               <div className={styles.whyUsPoint}>
                 <Network className={styles.whyUsIcon} />
-                <h4>Local Business Context</h4>
+                <h4 aria-level={3}>Local Business Context</h4>
                 <p>Your bot answers with your own prices, delivery areas and rules, in the way your customers talk.</p>
               </div>
               <div className={styles.whyUsPoint}>
                 <Zap className={styles.whyUsIcon} />
-                <h4>Checked After Launch</h4>
+                <h4 aria-level={3}>Checked After Launch</h4>
                 <p>We read how it answers real customers and correct what it gets wrong.</p>
               </div>
             </div>

@@ -28,7 +28,7 @@
   /* ── Typography ── */
   --color-text-primary:   #f8fafc;
   --color-text-secondary: #94a3b8;
-  --color-text-muted:     #64748b;
+  --color-text-muted:     #8896ab;
 
   /* ── Legacy compatibility aliases ── */
   --color-primary:       var(--color-accent);
@@ -74,8 +74,24 @@ html {
   }
 }
 
+/* Button phones and other very small screens */
+@media (max-width: 300px) {
+  html {
+    font-size: 78%;
+  }
+}
+
+/* AnimateOnScroll sections start see-through; never leave them that way when motion is off. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 body {
   max-width: 100vw;
+  overflow-wrap: break-word;
   overflow-x: hidden;
   background-color: var(--color-bg-main);
   color: var(--color-text-primary);

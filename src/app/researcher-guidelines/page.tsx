@@ -132,28 +132,28 @@ export default function ResearcherGuidelinesPage() {
                 <div className={styles.processStep}>
                   <div className={styles.stepNumber}>1</div>
                   <div className={styles.stepContent}>
-                    <h4>Initial Screening (1-2 days)</h4>
+                    <h4 aria-level={3}>Initial Screening (1-2 days)</h4>
                     <p>Automated checks for formatting, plagiarism, and scope alignment.</p>
                   </div>
                 </div>
                 <div className={styles.processStep}>
                   <div className={styles.stepNumber}>2</div>
                   <div className={styles.stepContent}>
-                    <h4>Peer Review (7-14 days)</h4>
+                    <h4 aria-level={3}>Peer Review (7-14 days)</h4>
                     <p>Double-blind review by two subject matter experts.</p>
                   </div>
                 </div>
                 <div className={styles.processStep}>
                   <div className={styles.stepNumber}>3</div>
                   <div className={styles.stepContent}>
-                    <h4>Decision</h4>
+                    <h4 aria-level={3}>Decision</h4>
                     <p>Accepted, Accepted with Minor Revisions, Revise & Resubmit, or Rejected.</p>
                   </div>
                 </div>
                 <div className={styles.processStep}>
                   <div className={styles.stepNumber}>4</div>
                   <div className={styles.stepContent}>
-                    <h4>Publication (2-3 days)</h4>
+                    <h4 aria-level={3}>Publication (2-3 days)</h4>
                     <p>Final formatting and publication on the Elitech Hub Research Portal.</p>
                   </div>
                 </div>

@@ -21,7 +21,7 @@ const URL = 'https://www.elitechub.com/consultation';
 export const metadata: Metadata = {
   title: 'Cybersecurity Career & Transition Consultation',
   description:
-    'Book a one-to-one cybersecurity career consultation with Elijah Adeyeye. Get an honest assessment, a career map built around your background, and a clear roadmap.',
+    'Book a one-to-one cybersecurity career consultation with Elijah Adeyeye. Get an honest assessment and a clear plan built around your background.',
   keywords: [
     'cybersecurity career consultation',
     'career transition to cybersecurity',

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface Props {
@@ -18,8 +18,10 @@ const OFFSET = 12;
 const MAX_DELAY_MS = 150;
 
 /**
- * Fades content in once as it scrolls into view. Honours the visitor's
- * reduced-motion setting by rendering immediately with no animation.
+ * Fades content in once as it scrolls into view. For visitors who ask for
+ * reduced motion, the [data-reveal] rule in globals.css shows it at once.
+ * Keep that in CSS: checking the setting here makes the browser's first render
+ * differ from the server's.
  */
 export default function AnimateOnScroll({
   children,
@@ -28,16 +30,6 @@ export default function AnimateOnScroll({
   direction = "up",
   style,
 }: Props) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return (
-      <div className={className} style={style}>
-        {children}
-      </div>
-    );
-  }
-
   const hidden =
     direction === "up"
       ? { opacity: 0, y: OFFSET }
@@ -49,6 +41,7 @@ export default function AnimateOnScroll({
 
   return (
     <motion.div
+      data-reveal
       className={className}
       style={style}
       variants={{ hidden, visible: { opacity: 1, x: 0, y: 0 } }}

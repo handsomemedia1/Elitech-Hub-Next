@@ -19,7 +19,7 @@
 }
 
 .backLink:hover {
-  color: var(--color-primary);
+  color: var(--color-accent-bright);
 }
 
 .header {
@@ -48,7 +48,7 @@
 
 .category {
   background: rgba(195, 21, 28, 0.1);
-  color: #c3151c;
+  color: var(--color-accent-bright);
 }
 
 .title {
@@ -207,6 +207,6 @@
   border-radius: 4px;
   overflow-x: auto;
   font-size: 0.85rem;
-  color: #c3151c;
+  color: var(--color-accent-bright);
   margin: 0;
 }

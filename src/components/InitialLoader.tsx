@@ -170,7 +170,7 @@ export default function InitialLoader() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1.4 }}
-                  style={{ color: "#c3151c" }}
+                  style={{ color: "var(--color-accent-bright)" }}
                 >
                   <span style={{ color: "#22c55e" }}>[SUCCESS]</span> Access Granted. Welcome.
                 </motion.div>

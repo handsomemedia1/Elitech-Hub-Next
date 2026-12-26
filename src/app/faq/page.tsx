@@ -5,7 +5,7 @@ import { ChevronDown, ArrowRight } from '@/components/icons';
 import styles from './faq.module.css';
 
 export const metadata = {
-  title: 'Cybersecurity Training FAQ: Fees, Jobs, Classes',
+  title: 'Cybersecurity Training FAQ: Fees, Jobs, Dates',
   description: 'Will a short course get you a job? What does it cost? When are classes? Straight answers about our cybersecurity training and website services in Nigeria.',
   alternates: {
     canonical: 'https://www.elitechub.com/faq',

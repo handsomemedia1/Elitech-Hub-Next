@@ -21,7 +21,7 @@ import { Brain, Path, ShieldCheck, Target, UserFocus, Video } from '@/components
 const URL = 'https://www.elitechub.com/coaching';
 
 export const metadata: Metadata = {
-  title: 'Cybersecurity Mentorship in Nigeria | 1-on-1 Coaching',
+  title: 'Cybersecurity Mentorship in Nigeria, 1-on-1',
   description:
     'One-to-one cybersecurity mentorship in Nigeria and online worldwide. Start with an assessment, then get a plan and price shaped around your goals and gaps.',
   keywords: [

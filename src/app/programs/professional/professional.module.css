@@ -19,7 +19,7 @@
 }
 
 .backLink:hover {
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
 }
 
 /* Hero Section */
@@ -39,7 +39,7 @@
   background: rgba(255, 42, 85, 0.1);
   border: 1px solid rgba(255, 42, 85, 0.3);
   border-radius: 50px;
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 1px;
@@ -91,7 +91,7 @@
   gap: 1.5rem;
   text-align: left;
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   max-width: 400px;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -112,7 +112,7 @@
 }
 
 .statIcon {
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   width: 24px;
   height: 24px;
 }
@@ -225,7 +225,7 @@
 }
 
 .flexiblePayment {
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   font-weight: 500;
   margin-bottom: 2rem;
 }
@@ -247,7 +247,7 @@
 }
 
 .checkIcon {
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   flex-shrink: 0;
   width: 20px;
   height: 20px;
@@ -347,7 +347,7 @@
   content: '→';
   position: absolute;
   left: 0;
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
 }
 
 /* Certifications & Career */
@@ -374,7 +374,7 @@
 .certIcon, .careerIcon {
   width: 48px;
   height: 48px;
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
   background: rgba(255, 42, 85, 0.1);
   padding: 12px;
@@ -478,7 +478,7 @@
   display: inline-block;
   padding: 0.25rem 0.75rem;
   background: rgba(255, 42, 85, 0.1);
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -543,7 +543,7 @@
 .faqIcon {
   width: 20px;
   height: 20px;
-  color: var(--color-accent, #ff2a55);
+  color: var(--color-accent-bright);
   transition: transform 0.3s ease;
 }
 
@@ -650,3 +650,8 @@
   }
 }
 
+/* Keeps each section inside the page: auto margins stop a flex item from stretching to fit. */
+.container > * {
+  width: 100%;
+  min-width: 0;
+}

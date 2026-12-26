@@ -40,7 +40,7 @@
 }
 
 .chevron {
-  color: #c3151c;
+  color: var(--color-accent-bright);
 }
 
 .faqAnswer {

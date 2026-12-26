@@ -90,7 +90,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   margin-bottom: 1.25rem;
 }
 

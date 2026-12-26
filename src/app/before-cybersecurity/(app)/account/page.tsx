@@ -110,7 +110,7 @@ export default function AccountPage() {
           </span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
           <div>
             <div style={{ fontSize: '0.75rem', color: '#71717A', textTransform: 'uppercase' }}>Current Version</div>
             <div style={{ color: '#fff', fontWeight: 600, fontSize: '0.95rem' }}>

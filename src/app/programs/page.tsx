@@ -490,7 +490,7 @@ export default async function ProgramsPage() {
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
                     <div className={styles.weekNumberRed}>1</div>
-                    <h5>Training: Foundations</h5>
+                    <h5 aria-level={4}>Training: Foundations</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Linux / Ubuntu command line</li>
@@ -502,7 +502,7 @@ export default async function ProgramsPage() {
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
                     <div className={styles.weekNumberBlue}>2</div>
-                    <h5>Training: Automation</h5>
+                    <h5 aria-level={4}>Training: Automation</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Python for security</li>
@@ -514,7 +514,7 @@ export default async function ProgramsPage() {
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
                     <div className={styles.weekNumberGreen}>3</div>
-                    <h5>Training: AI Security</h5>
+                    <h5 aria-level={4}>Training: AI Security</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Prompt engineering for security operations</li>
@@ -526,7 +526,7 @@ export default async function ProgramsPage() {
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
                     <div className={styles.weekNumberRed}>4</div>
-                    <h5>Weeks 5-6: Internship</h5>
+                    <h5 aria-level={4}>Weeks 5-6: Internship</h5>
                   </div>
                   <ul className={styles.weekList}>
                     <li>Apply what you learned</li>
@@ -583,14 +583,14 @@ export default async function ProgramsPage() {
                   <div className={styles.phaseHeaderGreen}>
                     <div>
                       <div className={styles.phaseWeeks}>Weeks 1-4</div>
-                      <h5 className={styles.phaseTitle}>Foundations</h5>
+                      <h5 aria-level={4} className={styles.phaseTitle}>Foundations</h5>
                       <p className={styles.phaseSubtitle}>Network Security, Linux, Python basics</p>
                     </div>
                   </div>
                   <div className={styles.phaseBody}>
                     <div className={styles.phaseGrid}>
                       <div className={styles.phaseCard}>
-                        <h6>PowerShell Live Forensics</h6>
+                        <h6 aria-level={4}>PowerShell Live Forensics</h6>
                         <p>Process analysis, logs, and memory</p>
                         <ul>
                           <li><Terminal size={14} color="#6ee7b7" /> <span><strong>Process Analysis:</strong> Build suspicious process scanner</span></li>
@@ -599,7 +599,7 @@ export default async function ProgramsPage() {
                         </ul>
                       </div>
                       <div className={styles.phaseCard}>
-                        <h6>Disk & Network Forensics</h6>
+                        <h6 aria-level={4}>Disk & Network Forensics</h6>
                         <p>NTFS, Packets, and Automated Triage</p>
                         <ul>
                           <li><Database size={14} color="#6ee7b7" /> <span><strong>Disk Forensics:</strong> Build $MFT analyzer</span></li>
@@ -608,7 +608,7 @@ export default async function ProgramsPage() {
                         </ul>
                       </div>
                       <div className={styles.phaseCard}>
-                        <h6>Python Security Essentials</h6>
+                        <h6 aria-level={4}>Python Security Essentials</h6>
                         <p>Scapy, Yara, and Forensic Automation</p>
                         <ul>
                           <li><Code size={14} color="#6ee7b7" /> <span><strong>Python Basics:</strong> Custom network scanner with Scapy</span></li>
@@ -617,7 +617,7 @@ export default async function ProgramsPage() {
                         </ul>
                       </div>
                       <div className={styles.phaseCard}>
-                        <h6>AI Threat Detection</h6>
+                        <h6 aria-level={4}>AI Threat Detection</h6>
                         <p>Machine Learning for Security</p>
                         <ul>
                           <li><Brain size={14} color="#6ee7b7" /> <span><strong>AI Threat Detection:</strong> Login anomaly detector</span></li>
@@ -645,7 +645,7 @@ export default async function ProgramsPage() {
                   <div className={styles.phaseHeaderBlue}>
                     <div>
                       <div className={styles.phaseWeeks}>Weeks 5-8</div>
-                      <h5 className={styles.phaseTitle}>Offensive Security</h5>
+                      <h5 aria-level={4} className={styles.phaseTitle}>Offensive Security</h5>
                       <p className={styles.phaseSubtitle}>Penetration testing, web app hacking</p>
                     </div>
                   </div>
@@ -678,13 +678,13 @@ export default async function ProgramsPage() {
                   <div className={styles.phaseHeaderRed}>
                     <div>
                       <div className={styles.phaseWeeks}>Weeks 9-12</div>
-                      <h5 className={styles.phaseTitle}>Defensive Security</h5>
+                      <h5 aria-level={4} className={styles.phaseTitle}>Defensive Security</h5>
                     </div>
                   </div>
                   <div className={styles.phaseBody}>
                     <div className={styles.phaseGrid}>
                       <div className={styles.phaseCard}>
-                        <h6>Vulnerability Assessment & Exploitation</h6>
+                        <h6 aria-level={4}>Vulnerability Assessment & Exploitation</h6>
                         <p>Find and exploit vulnerabilities</p>
                         <ul>
                           <li><ChevronRight size={14} color="#6ee7b7" /> Advanced vulnerability scanning (Nessus, OpenVAS, Qualys)</li>
@@ -695,7 +695,7 @@ export default async function ProgramsPage() {
                         </ul>
                       </div>
                       <div className={styles.phaseCard}>
-                        <h6>Advanced Penetration Testing</h6>
+                        <h6 aria-level={4}>Advanced Penetration Testing</h6>
                         <p>Master advanced attack techniques</p>
                         <ul>
                           <li><ChevronRight size={14} color="#6ee7b7" /> Metasploit Framework mastery and exploit development</li>
@@ -725,13 +725,13 @@ export default async function ProgramsPage() {
                   <div className={styles.phaseHeaderDarkRed}>
                     <div>
                       <div className={styles.phaseWeeks}>Weeks 13-16</div>
-                      <h5 className={styles.phaseTitle}>The Internship</h5>
+                      <h5 aria-level={4} className={styles.phaseTitle}>The Internship</h5>
                     </div>
                   </div>
                   <div className={styles.phaseBody}>
                     <div className={styles.phaseGrid}>
                       <div className={styles.phaseCard}>
-                        <h6>Specialized Security Tracks</h6>
+                        <h6 aria-level={4}>Specialized Security Tracks</h6>
                         <p>Choose your specialization path</p>
                         <ul>
                           <li><ChevronRight size={14} color="#6ee7b7" /> Cloud security (AWS, Azure security fundamentals)</li>
@@ -742,7 +742,7 @@ export default async function ProgramsPage() {
                         </ul>
                       </div>
                       <div className={styles.phaseCardGreen}>
-                        <h6>Capstone Project & Career Preparation</h6>
+                        <h6 aria-level={4}>Capstone Project & Career Preparation</h6>
                         <p>Real-world application at partner companies</p>
                         <ul>
                           <li><Award size={14} color="white" /> Full-scale penetration testing capstone project</li>
@@ -770,28 +770,28 @@ export default async function ProgramsPage() {
               <div className={styles.timelineItem}>
                 <div className={styles.timelineTime}>[09:00 AM]</div>
                 <div className={styles.timelineContent}>
-                  <h5>Threat Intel Briefing</h5>
+                  <h5 aria-level={4}>Threat Intel Briefing</h5>
                   <p>Review the latest overnight CVEs and zero-days. Discuss real-world attacks happening right now and how to defend against them.</p>
                 </div>
               </div>
               <div className={styles.timelineItem}>
                 <div className={styles.timelineTime}>[11:00 AM]</div>
                 <div className={styles.timelineContent}>
-                  <h5>Live Attack Simulation</h5>
+                  <h5 aria-level={4}>Live Attack Simulation</h5>
                   <p>Connect to the Elitech Hypervisor. We launch an active Ransomware simulation on a dummy network. Your job? Detect it, isolate the infected nodes, and stop the spread.</p>
                 </div>
               </div>
               <div className={styles.timelineItem}>
                 <div className={styles.timelineTime}>[14:00 PM]</div>
                 <div className={styles.timelineContent}>
-                  <h5>Defensive Coding & Scripting</h5>
+                  <h5 aria-level={4}>Defensive Coding & Scripting</h5>
                   <p>Build custom Python scripts to parse massive log files in seconds. Write YARA rules to detect the malware signature you saw in the morning session.</p>
                 </div>
               </div>
               <div className={styles.timelineItem}>
                 <div className={styles.timelineTime}>[16:00 PM]</div>
                 <div className={styles.timelineContent}>
-                  <h5>Code Review & Hot Seat</h5>
+                  <h5 aria-level={4}>Code Review & Hot Seat</h5>
                   <p>Present your findings to the instructor and peers. Defend your incident response decisions. This is where real confidence is built before job interviews.</p>
                 </div>
               </div>
@@ -810,21 +810,21 @@ export default async function ProgramsPage() {
                   <div className={styles.certCard}>
                     <Shield size={24} className={styles.certIcon} />
                     <div>
-                      <h5>CompTIA Security+</h5>
+                      <h5 aria-level={4}>CompTIA Security+</h5>
                       <p>Foundation certification covering essential security concepts</p>
                     </div>
                   </div>
                   <div className={styles.certCard}>
                     <Code size={24} className={styles.certIcon} />
                     <div>
-                      <h5>Certified Ethical Hacker (CEH)</h5>
+                      <h5 aria-level={4}>Certified Ethical Hacker (CEH)</h5>
                       <p>Advanced penetration testing and ethical hacking</p>
                     </div>
                   </div>
                   <div className={styles.certCard}>
                     <Target size={24} className={styles.certIcon} />
                     <div>
-                      <h5>OSCP (Recommended)</h5>
+                      <h5 aria-level={4}>OSCP (Recommended)</h5>
                       <p>Hands-on penetration testing certification</p>
                     </div>
                   </div>
@@ -840,35 +840,35 @@ export default async function ProgramsPage() {
                   <div className={styles.supportItem}>
                     <UserPlus size={20} className={styles.supportIcon} />
                     <div>
-                      <h6>1-on-1 Mentorship</h6>
+                      <h6 aria-level={4}>1-on-1 Mentorship</h6>
                       <p>Personal guidance from industry professionals</p>
                     </div>
                   </div>
                   <div className={styles.supportItem}>
                     <Briefcase size={20} className={styles.supportIcon} />
                     <div>
-                      <h6>Internship Experience</h6>
+                      <h6 aria-level={4}>Internship Experience</h6>
                       <p>Real-world experience with our partner companies</p>
                     </div>
                   </div>
                   <div className={styles.supportItem}>
                     <FileSearch size={20} className={styles.supportIcon} />
                     <div>
-                      <h6>Resume & LinkedIn Optimization</h6>
+                      <h6 aria-level={4}>Resume & LinkedIn Optimization</h6>
                       <p>Professional profile building and personal branding</p>
                     </div>
                   </div>
                   <div className={styles.supportItem}>
                     <Users size={20} className={styles.supportIcon} />
                     <div>
-                      <h6>Interview Preparation</h6>
+                      <h6 aria-level={4}>Interview Preparation</h6>
                       <p>Mock interviews and technical assessment practice</p>
                     </div>
                   </div>
                   <div className={styles.supportItem}>
                     <Network size={20} className={styles.supportIcon} />
                     <div>
-                      <h6>Alumni Network</h6>
+                      <h6 aria-level={4}>Alumni Network</h6>
                       <p>Stay in touch with past students after your course</p>
                     </div>
                   </div>

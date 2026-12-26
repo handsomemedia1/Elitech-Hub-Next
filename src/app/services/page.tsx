@@ -219,7 +219,7 @@ export default function ServicesPage() {
           <h2 style={{ textAlign: 'center', color: 'white', fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)', fontWeight: 800, marginBottom: '2rem' }}>What do you need help with?</h2>
         </AnimateOnScroll>
         <AnimateOnScroll direction="up">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem', maxWidth: '1100px', margin: '0 auto 1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))', gap: '1rem', maxWidth: '1100px', margin: '0 auto 1rem' }}>
             <HubCard href="/services/web-development" icon={<IconGlobe size="1em" aria-hidden="true" />} label="Web Development" sub="From ₦250,000" color="#3b82f6" />
             <HubCard href="/services/ai-chatbots" icon={<IconBot size="1em" aria-hidden="true" />} label="AI Chatbots & Agents" sub="From ₦300,000" color="#a855f7" />
             <HubCard href="/services/penetration-testing" icon={<IconShieldCheck size="1em" aria-hidden="true" />} label="Penetration Testing" sub="From ₦300,000" color="#ef4444" />
@@ -253,7 +253,7 @@ export default function ServicesPage() {
               <p className={styles.serviceDesc}>Comprehensive cybersecurity training for individuals and organizations</p>
 
               <div className={styles.serviceGroup}>
-                <h4>For Individuals:</h4>
+                <h4 aria-level={3}>For Individuals:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#ef4444" /> AI-Powered Cybersecurity (6 Weeks)</li>
                   <li><CheckCircle2 size={16} color="#ef4444" /> AI Security and Reverse Engineering</li>
@@ -264,7 +264,7 @@ export default function ServicesPage() {
               </div>
 
               <div className={styles.serviceGroup}>
-                <h4>For Organizations:</h4>
+                <h4 aria-level={3}>For Organizations:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#ef4444" /> Corporate Training Programs</li>
                   <li><CheckCircle2 size={16} color="#ef4444" /> Security Awareness Training</li>
@@ -290,7 +290,7 @@ export default function ServicesPage() {
               <p className={styles.serviceDesc}>Protecting your business with enterprise-grade security consulting and testing</p>
 
               <div className={styles.serviceGroup}>
-                <h4>Offensive Security:</h4>
+                <h4 aria-level={3}>Offensive Security:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#10b981" /> Web Application Pentesting</li>
                   <li><CheckCircle2 size={16} color="#10b981" /> Network Penetration Testing</li>
@@ -300,7 +300,7 @@ export default function ServicesPage() {
               </div>
 
               <div className={styles.serviceGroup}>
-                <h4>Defensive & Consulting:</h4>
+                <h4 aria-level={3}>Defensive & Consulting:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#10b981" /> Virtual CISO (vCISO) Services</li>
                   <li><CheckCircle2 size={16} color="#10b981" /> ISO 27001 / NDPR Readiness</li>
@@ -325,7 +325,7 @@ export default function ServicesPage() {
               <p className={styles.serviceDesc}>Pushing the boundaries of cybersecurity through community-driven research</p>
 
               <div className={styles.serviceGroup}>
-                <h4>Our Focus Areas:</h4>
+                <h4 aria-level={3}>Our Focus Areas:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#3b82f6" /> Threat Intelligence Analysis</li>
                   <li><CheckCircle2 size={16} color="#3b82f6" /> Malware & Reverse Engineering</li>
@@ -335,7 +335,7 @@ export default function ServicesPage() {
               </div>
 
               <div className={styles.serviceGroup}>
-                <h4>For Researchers:</h4>
+                <h4 aria-level={3}>For Researchers:</h4>
                 <ul>
                   <li><CheckCircle2 size={16} color="#3b82f6" /> Access to Cyber Lab</li>
                   <li><CheckCircle2 size={16} color="#3b82f6" /> Research Grants & Funding</li>

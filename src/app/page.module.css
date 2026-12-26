@@ -440,7 +440,7 @@
 
 .bentoPrice {
   font-size: 1.25rem;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   font-weight: 600;
   margin-bottom: 1.75rem;
   font-family: var(--font-mono);
@@ -717,7 +717,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--color-accent);
+  color: var(--color-accent-bright);
   margin-bottom: 1.5rem;
 }
 
