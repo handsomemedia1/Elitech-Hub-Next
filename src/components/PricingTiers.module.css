@@ -118,7 +118,7 @@
 
 @media (max-width: 768px) {
   .pricingGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -14,8 +14,7 @@ import { ChristmasGreeting, Snowfall } from "@/components/Seasonal";
 import ParallaxWrapper from "@/components/ParallaxWrapper";
 import PriceDisplay from "@/components/PriceDisplay";
 import Footer from "@/components/Footer";
-import { getSupabaseServerClient } from "@/lib/supabase";
-import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
+import InViewFrame from "@/components/InViewFrame";
 import { 
   ShieldAlert, Terminal, Lock, ChevronRight, CheckCircle2, 
   BrainCircuit, Database, Network, Building2, Send, Zap,
@@ -24,28 +23,17 @@ import {
 } from '@/components/icons';
 import { Flame as IconFlame, Star as IconStar } from '@/components/icons';
 
-export default function Home({ cohort, reviews }: { cohort: Cohort | null; reviews: React.ReactNode }) {
-  const [latestPost, setLatestPost] = React.useState<any>(null);
+export type PopularPost = {
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  category: string | null;
+  author: string | null;
+  thumbnail: string | null;
+  views: number | null;
+};
 
-  React.useEffect(() => {
-    async function fetchData() {
-      const supabase = getSupabaseServerClient();
-      
-      // Fetch latest blog post
-      const { data: posts } = await supabase
-        .from("blog_posts")
-        .select("id, title, slug, excerpt, category, author, thumbnail, views")
-        .or(getPublishedOrDueFilter())
-        .order("views", { ascending: false })
-        .limit(1);
-
-      if (posts && posts.length > 0) {
-        setLatestPost(posts[0]);
-      }
-    }
-    fetchData();
-  }, []);
-
+export default function Home({ cohort, reviews, popularPost }: { cohort: Cohort | null; reviews: React.ReactNode; popularPost: PopularPost | null }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -380,15 +368,15 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
         <AnimateOnScroll direction="up">
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4rem', padding: '0 1rem' }}>
             <div className="glass-panel" style={{ padding: '0.5rem', borderRadius: '16px', overflow: 'hidden', width: '100%', maxWidth: '504px' }}>
-              <iframe 
+              <InViewFrame 
                 src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7353777252897099777" 
-                height="817" 
+                height={817} 
                 width="100%" 
                 frameBorder="0" 
                 allowFullScreen={false} 
                 title="Roy's project post on LinkedIn" 
                 style={{ background: 'var(--color-bg-panel)', borderRadius: '12px' }}
-              ></iframe>
+              />
             </div>
           </div>
           <p style={{ textAlign: 'center', margin: '-2.5rem 0 4rem' }}>
@@ -473,13 +461,14 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
       </section>
 
       {/* ─── MOST READ ARTICLE ──────────────────────────────────── */}
+      {popularPost && (
       <section className={styles.section}>
         <AnimateOnScroll direction="fade">
           <div className={styles.sectionHeader} style={{ textAlign: 'left', margin: '0 auto 2rem', maxWidth: '1100px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(195,21,28,0.1)', border: '1px solid rgba(195,21,28,0.2)', padding: '0.4rem 1rem', borderRadius: '2rem', marginBottom: '0.75rem' }}>
                 <Flame size={14} color="var(--color-primary)" />
-                <span style={{ color: 'var(--color-accent-bright)', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>This Week</span>
+                <span style={{ color: 'var(--color-accent-bright)', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Popular</span>
               </div>
               <h2 className={styles.sectionTitle} style={{ margin: 0 }}><IconFlame size="1em" className="inline-icon" aria-hidden="true" /> Most Read Article</h2>
             </div>
@@ -493,30 +482,29 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
           <div className="glass-panel" style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '0', overflow: 'hidden', padding: 0 }}>
             <div style={{ padding: '2.5rem' }}>
               <span style={{ display: 'inline-block', padding: '0.3rem 0.85rem', background: 'rgba(195,21,28,0.1)', color: 'var(--color-accent-bright)', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
-                {latestPost?.category || 'THREAT INTEL'}
+                {popularPost.category}
               </span>
               <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '1rem', lineHeight: 1.3 }}>
-                {latestPost?.title || 'Understanding the Rise of AI-Powered Phishing Attacks in African Enterprises'}
+                {popularPost.title}
               </h3>
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                {latestPost?.excerpt || 'Discover how malicious actors are leveraging large language models to craft hyper-personalized social engineering campaigns, and what organizations can do to detect and prevent them.'}
+                {popularPost.excerpt}
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
                 <span style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <User size={14} color="var(--color-primary)" /> {latestPost?.author || 'Elijah Adeyeye'}
+                  <User size={14} color="var(--color-primary)" /> {popularPost.author}
                 </span>
                 <span style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Eye size={14} color="var(--color-primary)" /> {latestPost?.views || 4205} reads
+                  <Eye size={14} color="var(--color-primary)" /> {popularPost.views ?? 0} reads
                 </span>
-                <Link href={`/blog/${latestPost?.slug || ''}`} className="premium-button" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
+                <Link href={`/blog/${popularPost.slug}`} className="premium-button" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
                   Read Article <ChevronRight size={14} />
                 </Link>
               </div>
             </div>
             <div style={{ background: 'linear-gradient(135deg, var(--color-bg-base), var(--color-primary))', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '220px', position: 'relative', overflow: 'hidden' }}>
-              {latestPost?.thumbnail ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={latestPost.thumbnail} alt={latestPost.title} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.8 }} />
+              {popularPost.thumbnail ? (
+                <Image src={popularPost.thumbnail} alt="" fill sizes="(max-width: 768px) 100vw, 550px" style={{ objectFit: 'cover', opacity: 0.8 }} />
               ) : (
                 <Newspaper size={80} color="rgba(255,255,255,0.2)" />
               )}
@@ -524,6 +512,7 @@ export default function Home({ cohort, reviews }: { cohort: Cohort | null; revie
           </div>
         </AnimateOnScroll>
       </section>
+      )}
 
       {/* ─── COMMUNITY / TELEGRAM BANNER ────────────────────────── */}
       <section className={styles.section} style={{ background: 'var(--color-bg-panel)' }}>

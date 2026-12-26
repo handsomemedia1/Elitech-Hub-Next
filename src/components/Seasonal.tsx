@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./Seasonal.module.css";
 
@@ -185,8 +186,7 @@ export function ChristmasGreeting() {
       <section className={`${styles.card} ${styles[`card_${holiday}`]}`} aria-label={card.title}>
         <div className={styles.pictures}>
           {card.pictures.map((p) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} style={{ flexGrow: p.width / p.height }} />
+            <Image key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(max-width: 768px) 90vw, 440px" style={{ flexGrow: p.width / p.height }} />
           ))}
         </div>
         <Link href={card.href} className={styles.cardLink}>

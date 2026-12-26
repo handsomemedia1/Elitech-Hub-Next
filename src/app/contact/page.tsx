@@ -107,7 +107,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.cardContent}>
                   <h3 aria-level={2}>Email</h3>
-                  <a href="mailto:info@elitechub.com">info@elitechub.com</a>
+                  <a href="mailto:info@elitechub.com">info{'@'}elitechub.com</a>
                 </div>
               </div>
             </AnimateOnScroll>

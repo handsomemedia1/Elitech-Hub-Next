@@ -106,12 +106,13 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contact */}
+        {/* Contact. The @ is separate because Cloudflare rewrites plain email
+            text, which breaks React's first render on every page. */}
         <div>
           <h2 className={styles.footerColTitle}>Get In Touch</h2>
           <a href="https://maps.google.com/?q=Ibadan,Nigeria" target="_blank" rel="noopener noreferrer" className={styles.footerContact}><IconMapPin size="1em" aria-hidden="true" /> Ibadan, Nigeria</a>
           <a href="https://wa.me/2347081968062" className={styles.footerContact}><IconWhatsappLogo size="1em" aria-hidden="true" /> +234 708 196 8062</a>
-          <a href="mailto:info@elitechub.com" className={styles.footerContact}><IconMail size="1em" aria-hidden="true" /> info@elitechub.com</a>
+          <a href="mailto:info@elitechub.com" className={styles.footerContact}><IconMail size="1em" aria-hidden="true" /> info{'@'}elitechub.com</a>
         </div>
       </div>
 

@@ -84,10 +84,11 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0;
 }
 
 .footerLinks a {
+  min-height: 32px; /* easy to tap on a phone */
   display: flex;
   align-items: center;
   gap: 0.6rem;
