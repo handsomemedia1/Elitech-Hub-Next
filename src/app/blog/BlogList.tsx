@@ -215,7 +215,7 @@ export default function BlogList({ posts }: { posts: BlogPost[] }) {
                       className={styles.categoryTag}
                       style={{
                         background: `${getCategoryColor(featuredPost.category)}22`,
-                        color: getCategoryColor(featuredPost.category),
+                        color: "#fff",
                         borderColor: `${getCategoryColor(featuredPost.category)}44`
                       }}
                     >

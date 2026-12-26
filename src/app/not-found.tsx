@@ -47,7 +47,7 @@ export default function NotFound() {
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link href="/" style={{
             padding: '1rem 2rem',
-            background: '#3b82f6',
+            background: '#2563eb',
             color: 'white',
             borderRadius: '8px',
             textDecoration: 'none',

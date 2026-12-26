@@ -280,3 +280,10 @@
   .expandedBanner,
   .minimizedTab { display: none; }
 }
+
+/* On phones the leftover icon sat on top of page titles. The menu still links there. */
+@media (max-width: 640px) {
+  .minimizedTab {
+    display: none;
+  }
+}

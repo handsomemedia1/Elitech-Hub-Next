@@ -136,7 +136,7 @@ export default function ApplyForm() {
       >
         <div className={styles.successScreen}>
           <div className={styles.successIcon}>✓</div>
-          <h3 className={styles.successTitle}>Application Submitted!</h3>
+          <h3 aria-level={2} className={styles.successTitle}>Application Submitted!</h3>
 
           {applicationResult.applicationId && (
             <div className={styles.appRefBox}>
@@ -257,7 +257,7 @@ export default function ApplyForm() {
                 exit="exit"
                 className={styles.stepContent}
               >
-                <h3>Step 1: Personal Information</h3>
+                <h3 aria-level={2}>Step 1: Personal Information</h3>
 
                 <div className={styles.formGroup}>
                   <label htmlFor="fullName">Full Name</label>
@@ -314,7 +314,7 @@ export default function ApplyForm() {
                 exit="exit"
                 className={styles.stepContent}
               >
-                <h3>Step 2: Program Selection</h3>
+                <h3 aria-level={2}>Step 2: Program Selection</h3>
 
                 <div className={styles.formGroup}>
                   <label htmlFor="program">Which program are you interested in?</label>
@@ -370,7 +370,7 @@ export default function ApplyForm() {
                 exit="exit"
                 className={styles.stepContent}
               >
-                <h3>Step 3: Review &amp; Confirm</h3>
+                <h3 aria-level={2}>Step 3: Review &amp; Confirm</h3>
 
                 <div className={styles.reviewSection}>
                   <div className={styles.reviewItem}>

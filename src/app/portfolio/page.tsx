@@ -220,7 +220,7 @@ export default function PortfolioPage() {
                   </div>
                   <div className={styles.cardContent}>
                     <span className={styles.tag}>{project.tag}</span>
-                    <h3 className={styles.title}>{project.title}</h3>
+                    <h3 aria-level={2} className={styles.title}>{project.title}</h3>
                     <p className={styles.description}>{project.description}</p>
                     {project.link && <a
                       href={project.link}

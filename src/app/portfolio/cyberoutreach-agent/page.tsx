@@ -43,21 +43,21 @@ export default function CyberOutreachCaseStudy() {
               <div style={{ padding: '3rem 2rem' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '2rem', marginBottom: '3rem' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>The Challenge</h3>
+                    <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>The Challenge</h3>
                     <p style={{ color: '#475569', lineHeight: 1.7 }}>
                       Organizations needed a way to continuously train and test their employees against sophisticated phishing attacks without the overhead of manual campaign management. The system required high availability, strict data privacy controls, and real-time AI generation of tailored phishing scenarios.
                     </p>
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Our Solution</h3>
+                    <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Our Solution</h3>
                     <p style={{ color: '#475569', lineHeight: 1.7 }}>
-                      Through our <Link href="/services/web-development" style={{ color: '#3b82f6', textDecoration: 'underline' }}>custom web development services</Link>, we developed a fully automated SaaS platform leveraging Next.js for a lightning-fast frontend, coupled with a highly secure Supabase backend. The platform integrates LLMs to generate context-aware phishing simulations, deployed within isolated, secure sandboxes to prevent data leakage.
+                      Through our <Link href="/services/web-development" style={{ color: '#1d4ed8', textDecoration: 'underline' }}>custom web development services</Link>, we developed a fully automated SaaS platform leveraging Next.js for a lightning-fast frontend, coupled with a highly secure Supabase backend. The platform integrates LLMs to generate context-aware phishing simulations, deployed within isolated, secure sandboxes to prevent data leakage.
                     </p>
                   </div>
                 </div>
 
                 <div style={{ background: '#f1f5f9', padding: '2rem', borderRadius: '12px', marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a', textAlign: 'center' }}>Key Features</h3>
+                  <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a', textAlign: 'center' }}>Key Features</h3>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem' }}>
                     {[
                       'Real-time AI Scenario Generation',
@@ -76,7 +76,7 @@ export default function CyberOutreachCaseStudy() {
                 </div>
 
                 <div style={{ textAlign: 'center' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a' }}>Tech Stack</h3>
+                  <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a' }}>Tech Stack</h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
                     {[
                       { icon: <Globe size={18} />, name: 'Next.js 14' },

@@ -139,6 +139,9 @@ export default async function AdvisorProfilePage({ params }: { params: Promise<{
               </article>
             </AnimateOnScroll>
           </div>
+          <p style={{ marginTop: '3rem', textAlign: 'center', color: 'var(--color-text-secondary)' }}>
+            Want to learn cybersecurity with us? <Link href="/programs" style={{ color: 'white', textDecoration: 'underline' }}>See our courses, fees and start dates</Link>
+          </p>
         </div>
       </section>
     </PageLayout>

@@ -43,21 +43,21 @@ export default function AdminBotCaseStudy() {
               <div style={{ padding: '3rem 2rem' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '2rem', marginBottom: '3rem' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>The Challenge</h3>
+                    <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>The Challenge</h3>
                     <p style={{ color: '#475569', lineHeight: 1.7 }}>
                       As Elitech Hub grew, managing student applications, course content, writers, and payments across multiple fragmented tools became a bottleneck. The administrative team needed a single, secure source of truth to oversee all operations without compromising on data privacy.
                     </p>
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Our Solution</h3>
+                    <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Our Solution</h3>
                     <p style={{ color: '#475569', lineHeight: 1.7 }}>
-                      Through our <Link href="/services/web-development" style={{ color: '#10b981', textDecoration: 'underline' }}>custom web development services</Link>, we built a bespoke Next.js admin dashboard connected to our Supabase backend. The system features strict Role-Based Access Control (RBAC), allowing fine-grained permissions for writers, researchers, and super-admins, ensuring each role only sees the data they are authorized to interact with.
+                      Through our <Link href="/services/web-development" style={{ color: '#047857', textDecoration: 'underline' }}>custom web development services</Link>, we built a bespoke Next.js admin dashboard connected to our Supabase backend. The system features strict Role-Based Access Control (RBAC), allowing fine-grained permissions for writers, researchers, and super-admins, ensuring each role only sees the data they are authorized to interact with.
                     </p>
                   </div>
                 </div>
 
                 <div style={{ background: '#f1f5f9', padding: '2rem', borderRadius: '12px', marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a', textAlign: 'center' }}>Key Features</h3>
+                  <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a', textAlign: 'center' }}>Key Features</h3>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem' }}>
                     {[
                       'Unified User Management',
@@ -76,7 +76,7 @@ export default function AdminBotCaseStudy() {
                 </div>
 
                 <div style={{ textAlign: 'center' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a' }}>Tech Stack</h3>
+                  <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a' }}>Tech Stack</h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
                     {[
                       { icon: <Code size={18} />, name: 'Next.js App Router' },

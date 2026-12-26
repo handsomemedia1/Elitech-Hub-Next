@@ -472,7 +472,7 @@ export default async function ResearchPaperPage({ params }: Props) {
                   ...(paper.license ? [{ label: 'License', value: paper.license }] : []),
                 ].map(({ label, value }) => (
                   <div key={label}>
-                    <dt style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{label}</dt>
+                    <dt style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>{label}</dt>
                     <dd style={{ fontSize: '0.95rem', color: '#0f172a', fontWeight: 500, margin: 0, wordBreak: 'break-all' }}>{value}</dd>
                   </div>
                 ))}

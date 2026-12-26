@@ -306,7 +306,7 @@ export default async function LabPage() {
         <AnimateOnScroll direction="fade">
           <div className={styles.ethicsGrid}>
             <div>
-              <h2 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'white', marginBottom: '1.5rem', lineHeight: 1.1 }}>Ethics & Responsibility</h2>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 9vw, 2.5rem)', fontWeight: 800, color: 'white', marginBottom: '1.5rem', lineHeight: 1.1 }}>Ethics & Responsibility</h2>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.15rem', lineHeight: 1.6 }}>All lab work is conducted under strict ethical guidelines. We exist to defend, not exploit.</p>
             </div>
             <div className={styles.ethicsList}>

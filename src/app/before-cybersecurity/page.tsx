@@ -439,7 +439,7 @@ export default function BeforeCybersecurityLandingPage() {
           <div className={styles.excerptBox}>
             <div className={styles.excerptHeader}>
               <span className={styles.excerptLabel}>Field Inspection // Excerpt from Chapter 3 & 18</span>
-              <span style={{ fontSize: '0.8rem', color: '#71717A' }}>The Office-Pin Analogy & Statutory Cyber Law</span>
+              <span style={{ fontSize: '0.8rem', color: '#8E8E98' }}>The Office-Pin Analogy & Statutory Cyber Law</span>
             </div>
             <div className={styles.excerptText}>
               &ldquo;An ordinary metal office pin is manufactured to hold sheets of paper together. Yet in practice, engineers frequently unbend that pin to press a recessed reset button on a router circuit board or eject a locked drive tray. <strong>Core Principle: Systems and objects do not always behave solely within the assumptions made by their designers.</strong> That is a powerful intuition for hacking—though not its formal legal definition.&rdquo;
@@ -522,15 +522,15 @@ export default function BeforeCybersecurityLandingPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem', background: '#121215', padding: '1.25rem', borderRadius: '8px' }}>
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#71717A', textTransform: 'uppercase' }}>Key Strength</div>
+                <div style={{ fontSize: '0.75rem', color: '#8E8E98', textTransform: 'uppercase' }}>Key Strength</div>
                 <div style={{ color: '#fff', fontWeight: 600, fontSize: '0.95rem' }}>Log & Telemetry Analysis</div>
               </div>
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#71717A', textTransform: 'uppercase' }}>Recommended Starting Role</div>
+                <div style={{ fontSize: '0.75rem', color: '#8E8E98', textTransform: 'uppercase' }}>Recommended Starting Role</div>
                 <div style={{ color: '#fff', fontWeight: 600, fontSize: '0.95rem' }}>Junior SOC Analyst</div>
               </div>
               <div>
-                <div style={{ fontSize: '0.75rem', color: '#71717A', textTransform: 'uppercase' }}>First Knowledge Gap</div>
+                <div style={{ fontSize: '0.75rem', color: '#8E8E98', textTransform: 'uppercase' }}>First Knowledge Gap</div>
                 <div style={{ color: '#fff', fontWeight: 600, fontSize: '0.95rem' }}>TCP/UDP Transport Protocols</div>
               </div>
             </div>
@@ -785,7 +785,7 @@ export default function BeforeCybersecurityLandingPage() {
           </div>
 
           <div className={styles.pricingWrapper}>
-            <p style={{ margin: '0 0 1.5rem', textAlign: 'center', color: '#71717A', fontSize: '0.85rem' }}>
+            <p style={{ margin: '0 0 1.5rem', textAlign: 'center', color: '#8E8E98', fontSize: '0.85rem' }}>
               {localPrice?.detected
                 ? `Prices shown in ${localPrice.currency} for your location.`
                 : 'Prices are shown in your local currency where available.'}
@@ -925,7 +925,7 @@ export default function BeforeCybersecurityLandingPage() {
               <p style={{ fontSize: '0.85rem', lineHeight: '1.6', color: '#8E8E93', marginBottom: '1rem' }}>
                 An interactive orientation system authored by Elijah Adegboyega Adeyeye and published by Elitech Hub Press.
               </p>
-              <div style={{ fontSize: '0.8rem', color: '#71717A' }}>
+              <div style={{ fontSize: '0.8rem', color: '#8E8E98' }}>
                 Lagos, Nigeria // Serving global learners
               </div>
             </div>

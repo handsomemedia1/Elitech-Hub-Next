@@ -353,7 +353,7 @@ export default function WebDevelopmentPage() {
             <h2 className={styles.sectionTitle}>Why Security-First?</h2>
             <p className={styles.securityIntro}>
               Our cybersecurity background means security is built into your digital infrastructure from day 1, not bolted on as an afterthought.{' '}
-              <ReleasedPostLink slug="how-to-secure-your-business-website" style={{ color: 'var(--brand-primary, #c3151c)', fontWeight: 600, textDecoration: 'underline' }}>
+              <ReleasedPostLink slug="how-to-secure-your-business-website" style={{ color: 'var(--color-accent-bright)', fontWeight: 600, textDecoration: 'underline' }}>
                 Read how to secure your business website (even if AI built it) →
               </ReleasedPostLink>
             </p>
@@ -395,7 +395,7 @@ export default function WebDevelopmentPage() {
                 <Zap size={18} color="#f59e0b" /> Rusty Threads Bot
               </Link>
             </div>
-            <Link href="/portfolio" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#3b82f6', fontWeight: 700, textDecoration: 'none' }}>
+            <Link href="/portfolio" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#1d4ed8', fontWeight: 700, textDecoration: 'none' }}>
               View all case studies <ArrowRight size={16} />
             </Link>
           </AnimateOnScroll>

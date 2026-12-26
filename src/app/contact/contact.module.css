@@ -13,13 +13,13 @@
    ========================================================================= */
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4rem;
 }
 
 @media (min-width: 900px) {
   .grid {
-    grid-template-columns: 1fr 1.3fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   }
 }
 

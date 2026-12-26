@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 import styles from './behavioral.module.css';
 import { BookOpen, AlertCircle, Users, Shield, Brain, Target } from '@/components/icons';
@@ -90,6 +91,9 @@ export default function BehavioralCybersecurityPage() {
               </p>
             </div>
           </section>
+          <p style={{ marginTop: '3rem', textAlign: 'center', color: 'var(--color-text-secondary)' }}>
+            Want to do research with us? <Link href="/research/membership" style={{ color: 'white', textDecoration: 'underline' }}>See how research membership works</Link>
+          </p>
         </div>
       </div>
     </main>

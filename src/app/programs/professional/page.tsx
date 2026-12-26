@@ -180,7 +180,7 @@ export default async function ProfessionalProgramPage() {
                   <Briefcase className={styles.statIcon} />
                 </div>
                 <div className={styles.statInfo}>
-                  <h3>Internship Experience</h3>
+                  <h3 aria-level={2}>Internship Experience</h3>
                   <p>Gain real-world workflow experience</p>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default async function ProfessionalProgramPage() {
                   <Target className={styles.statIcon} />
                 </div>
                 <div className={styles.statInfo}>
-                  <h3>Career Support</h3>
+                  <h3 aria-level={2}>Career Support</h3>
                   <p>CV, LinkedIn and interview preparation</p>
                 </div>
               </div>

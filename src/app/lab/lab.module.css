@@ -535,7 +535,7 @@
 
 .ethicsGrid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 4rem;
   max-width: 1200px;
   margin: 0 auto;
@@ -543,7 +543,7 @@
 
 @media (max-width: 900px) {
   .ethicsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

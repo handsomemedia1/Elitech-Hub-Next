@@ -176,7 +176,7 @@ export default async function LaptopDetailPage(props: { params: Promise<{ slug: 
 
             {/* CTA */}
             <div style={{ background: 'rgba(15, 23, 42, 0.6)', border: '1px solid var(--color-border)', borderRadius: '1rem', padding: '1.5rem', marginBottom: '3rem' }}>
-              <h3 style={{ color: 'white', marginTop: 0, marginBottom: '0.5rem' }}>Interested in this laptop?</h3>
+              <h3 aria-level={2} style={{ color: 'white', marginTop: 0, marginBottom: '0.5rem' }}>Interested in this laptop?</h3>
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
                 {laptop.condition === 'uk-used' ? 'UK-used laptop availability changes rapidly.' : 'Need to confirm current stock or variations?'} Contact us for the latest availability and to arrange purchase.
               </p>

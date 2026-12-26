@@ -79,9 +79,9 @@ export default function ContactPage() {
               <div className={styles.card}>
                 <div className={styles.iconWrapper}><MapPin size={24} /></div>
                 <div className={styles.cardContent}>
-                  <h3>Location</h3>
+                  <h3 aria-level={2}>Location</h3>
                   <p>Ibadan, Nigeria</p>
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.2rem' }}>100% virtual classes available globally</p>
+                  <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginTop: '0.2rem' }}>100% virtual classes available globally</p>
                 </div>
               </div>
             </AnimateOnScroll>
@@ -92,7 +92,7 @@ export default function ContactPage() {
                   <MessageCircle size={24} />
                 </div>
                 <div className={styles.cardContent}>
-                  <h3>WhatsApp</h3>
+                  <h3 aria-level={2}>WhatsApp</h3>
                   <a href="https://wa.me/2347081968062" target="_blank" rel="noopener noreferrer">
                     +234 708 196 8062
                   </a>
@@ -106,7 +106,7 @@ export default function ContactPage() {
                   <Mail size={24} />
                 </div>
                 <div className={styles.cardContent}>
-                  <h3>Email</h3>
+                  <h3 aria-level={2}>Email</h3>
                   <a href="mailto:info@elitechub.com">info@elitechub.com</a>
                 </div>
               </div>
@@ -118,7 +118,7 @@ export default function ContactPage() {
                   <Send size={24} />
                 </div>
                 <div className={styles.cardContent}>
-                  <h3>Telegram</h3>
+                  <h3 aria-level={2}>Telegram</h3>
                   <a href="https://t.me/Elitechub" target="_blank" rel="noopener noreferrer">
                     @Elitechub
                   </a>
@@ -132,7 +132,7 @@ export default function ContactPage() {
                   <Clock size={24} />
                 </div>
                 <div className={styles.cardContent}>
-                  <h3>Working Hours</h3>
+                  <h3 aria-level={2}>Working Hours</h3>
                   <p>Mon - Sat: 9:00 AM - 6:00 PM (WAT)</p>
                 </div>
               </div>

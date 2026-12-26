@@ -147,7 +147,7 @@ export default async function ResearchPage() {
             Elitech Hub <span className={layoutStyles.accentText}>Research</span>
           </h1>
           <p className={layoutStyles.pageSubtitle} style={{ maxWidth: '800px', margin: '0 auto 2rem' }}>
-            A curated open-access repository for selected cybersecurity and technology research. Submissions are administratively reviewed for relevance and quality before publication, making them publicly discoverable and citable.
+            Free cybersecurity and technology research papers you can read, download and cite. We check every paper before we publish it.
           </p>
 
           <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '2rem' }}>
@@ -189,7 +189,7 @@ export default async function ResearchPage() {
               ].map(({ value, label }) => (
                 <div key={label} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '1.25rem', textAlign: 'center' }}>
                   <div style={{ fontSize: '2rem', fontWeight: 800, color: '#3b82f6', lineHeight: 1 }}>{value}</div>
-                  <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '4px', fontWeight: 500 }}>{label}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '4px', fontWeight: 500 }}>{label}</div>
                 </div>
               ))}
             </div>
@@ -216,7 +216,7 @@ export default async function ResearchPage() {
                     {featuredAuthors.map((a: any) => a.name).join(', ')}
                   </div>
                   {featuredAuthors[0]?.institution && (
-                    <div style={{ color: '#64748b', fontSize: '0.78rem', marginTop: '2px' }}>{featuredAuthors[0].institution}</div>
+                    <div style={{ color: '#94a3b8', fontSize: '0.78rem', marginTop: '2px' }}>{featuredAuthors[0].institution}</div>
                   )}
                   {featuredDate && (
                     <div style={{ color: '#475569', fontSize: '0.78rem', marginTop: '2px' }}>Published {featuredDate}</div>
@@ -239,19 +239,19 @@ export default async function ResearchPage() {
             <div style={{ marginTop: '4rem', background: 'rgba(15,23,42,0.6)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '16px', padding: '2.5rem' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'white', marginBottom: '1.25rem' }}>Editorial Review</h2>
               <p style={{ color: '#94a3b8', lineHeight: 1.7, marginBottom: '1.5rem', maxWidth: '720px' }}>
-                Every submission to the Elitech Hub Research Repository goes through an administrative editorial review before publication. The repository is not an unrestricted file host — it is a curated collection of relevant research.
+                We check every paper before it goes on this page. We only publish work that fits our topics and that the author has the right to share.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: '1rem' }}>
                 {[
-                  { step: '01', title: 'Submission', desc: 'Researcher submits title, abstract, authors, keywords, and PDF.' },
-                  { step: '02', title: 'Review', desc: 'Admin checks relevance, metadata completeness, authorship, and rights confirmation.' },
-                  { step: '03', title: 'Revision', desc: 'If required, the researcher may be asked to revise before acceptance.' },
-                  { step: '04', title: 'Publication', desc: 'Accepted research is published, indexed, and becomes publicly citable.' },
+                  { step: '01', title: 'Submission', desc: 'You send the title, a short summary, the authors, keywords and the PDF.' },
+                  { step: '02', title: 'Review', desc: 'We check the topic, the details, who wrote it and that you have the right to publish it.' },
+                  { step: '03', title: 'Revision', desc: 'We may ask you to make changes first.' },
+                  { step: '04', title: 'Publication', desc: 'We publish it here, where anyone can read and cite it.' },
                 ].map(({ step, title, desc }) => (
                   <div key={step} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '10px', padding: '1.25rem' }}>
                     <div style={{ fontSize: '0.7rem', color: '#3b82f6', fontWeight: 800, letterSpacing: '0.1em', marginBottom: '0.5rem' }}>{step}</div>
                     <div style={{ color: 'white', fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.5rem' }}>{title}</div>
-                    <div style={{ color: '#64748b', fontSize: '0.82rem', lineHeight: 1.5 }}>{desc}</div>
+                    <div style={{ color: '#94a3b8', fontSize: '0.82rem', lineHeight: 1.5 }}>{desc}</div>
                   </div>
                 ))}
               </div>
@@ -264,7 +264,7 @@ export default async function ResearchPage() {
               <span className={styles.bannerDecor}><IconMicroscope size="1em" className="inline-icon" aria-hidden="true" /></span>
               <h2 className={styles.researchBannerTitle}>Have Research to Share?</h2>
               <p className={styles.researchBannerText}>
-                Have relevant cybersecurity or technology research to share? Submit your work for consideration in the Elitech Hub Research Repository. Submissions are administratively reviewed before publication.
+                Have you written about cybersecurity or technology? Send us your paper. We check every one before we publish it.
               </p>
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                 <Link href="/researcher/submit" className="premium-button">

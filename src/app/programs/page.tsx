@@ -485,7 +485,7 @@ export default async function ProgramsPage() {
             </AnimateOnScroll>
 
             <AnimateOnScroll direction="up">
-              <h4 className={styles.subTitle}>What You Will Learn</h4>
+              <h4 aria-level={3} className={styles.subTitle}>What You Will Learn</h4>
               <div className={styles.curriculumGrid}>
                 <div className={styles.weekCard}>
                   <div className={styles.weekHeader}>
@@ -762,7 +762,7 @@ export default async function ProgramsPage() {
           {/* NEW: A Day in the Trenches */}
           <AnimateOnScroll direction="fade" delay={100}>
             <div className={styles.trenchesHero}>
-              <h4 className={styles.trenchesTitle}>IMMERSIVE EXPERIENCE</h4>
+              <h4 aria-level={3} className={styles.trenchesTitle}>IMMERSIVE EXPERIENCE</h4>
               <h3>A Day in the Trenches</h3>
               <p>This isn&apos;t a passive lecture. Experience what a typical day looks like during the intensive phases of the 16-Week Professional Program.</p>
             </div>
@@ -935,7 +935,7 @@ export default async function ProgramsPage() {
           <AnimateOnScroll direction="fade">
             <div className={styles.applyContainer}>
               <div className={styles.applyHeader}>
-                <h4 className={styles.applyPretitle}>START YOUR JOURNEY</h4>
+                <h4 aria-level={3} className={styles.applyPretitle}>START YOUR JOURNEY</h4>
                 <h2 className={styles.applyTitle}>Apply to Elitech Hub</h2>
                 <p>Take the first step towards your cybersecurity career. Fill out the form below and we&apos;ll get back to you within 48 hours.</p>
                 <p style={{ marginTop: '0.75rem' }}>
@@ -963,11 +963,11 @@ export default async function ProgramsPage() {
               </p>
               <div className={styles.warningGrid}>
                 <div className={styles.warningBoxRed}>
-                  <h4>We demand grit.</h4>
+                  <h4 aria-level={3}>We demand grit.</h4>
                   <p>You will get stuck. Servers will crash. Scripts will fail. You must be willing to troubleshoot and fight through the frustration.</p>
                 </div>
                 <div className={styles.warningBoxDark}>
-                  <h4>We demand time.</h4>
+                  <h4 aria-level={3}>We demand time.</h4>
                   <p>This requires intensive focus. You must commit to the schedule and the demanding hands-on labs.</p>
                 </div>
               </div>

@@ -133,7 +133,7 @@ export default function AboutPage() {
               <div className={styles.badge} style={{ background: 'rgba(195, 21, 28, 0.1)', color: 'var(--color-accent-bright)', border: 'none' }}>
                 Our Mission
               </div>
-              <h3 className={styles.mvTitle}>Empowering Africa's Cyber Defenders</h3>
+              <h3 aria-level={2} className={styles.mvTitle}>Empowering Africa's Cyber Defenders</h3>
               <p className={styles.mvDesc}>
                 To make practical cybersecurity training affordable in Africa, so more people can learn to protect systems and build a career from it.
               </p>
@@ -153,7 +153,7 @@ export default function AboutPage() {
               <div className={styles.badge} style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: 'none' }}>
                 Our Vision
               </div>
-              <h3 className={styles.mvTitle}>Skilled Defenders Across Africa</h3>
+              <h3 aria-level={2} className={styles.mvTitle}>Skilled Defenders Across Africa</h3>
               <p className={styles.mvDesc}>
                 To be a cybersecurity training company Africans trust, known for graduates who can do the work and protect the businesses around them.
               </p>
@@ -171,16 +171,16 @@ export default function AboutPage() {
         <AnimateOnScroll direction="fade">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Our Core <span className="text-gradient">Values</span></h2>
-            <p className={styles.subtitle}>The principles that guide everything we do</p>
+            <p className={styles.subtitle}>What we hold ourselves to</p>
           </div>
         </AnimateOnScroll>
 
         <div className={styles.valuesGrid}>
           {[
             { icon: Award, title: "Excellence", desc: "We teach with live classes, real tools and work you can show an employer.", color: "#f59e0b" },
-            { icon: Users, title: "Community", desc: "We foster a supportive environment where everyone grows together.", color: "#3b82f6" },
-            { icon: Brain, title: "Innovation", desc: "We adapt our curriculum to stay ahead of emerging cyber threats.", color: "#a855f7" },
-            { icon: Shield, title: "Integrity", desc: "We instill strong ethical principles in all our students.", color: "#10b981" }
+            { icon: Users, title: "Community", desc: "Students help each other, and nobody is left to figure it out alone.", color: "#3b82f6" },
+            { icon: Brain, title: "Innovation", desc: "We update our lessons as new threats appear.", color: "#a855f7" },
+            { icon: Shield, title: "Integrity", desc: "We teach every student to test only what they have permission to test.", color: "#10b981" }
           ].map((val, i) => (
             <AnimateOnScroll key={val.title} direction="up" delay={i * 100}>
               <div className={styles.valueCard}>
@@ -218,10 +218,10 @@ export default function AboutPage() {
               <div className={styles.founderRole}>Founder & Lead Instructor</div>
               
               <p className={styles.founderDesc}>
-                With a unique background in <strong>Guidance and Counselling</strong> from the University of Ibadan paired with advanced certifications in <strong>Cybersecurity and Data Analysis</strong>, Elijah approaches digital security through a behavioral lens.
+                Elijah studied <strong>Guidance and Counselling</strong> at the University of Ibadan, then earned certifications in <strong>Cybersecurity and Data Analysis</strong>. That is why he looks at security through how people behave.
               </p>
               <p className={styles.founderDesc}>
-                His interdisciplinary approach enables him to see connections where others don't. 
+                He teaches students to understand the attacker, not only the tools. 
                 <em> "Cybersecurity isn't just about firewalls—it's about profiling. Hackers study their victims' habits, fears, and routines."</em>
               </p>
 
@@ -335,7 +335,7 @@ export default function AboutPage() {
         <AnimateOnScroll direction="fade">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Partnership <span className="text-gradient-primary">Opportunities</span></h2>
-            <p className={styles.subtitle}>We're open to partnering with organizations committed to advancing cybersecurity in Africa</p>
+            <p className={styles.subtitle}>We work with organisations that want more people in Africa to learn cybersecurity</p>
           </div>
         </AnimateOnScroll>
 
@@ -348,7 +348,7 @@ export default function AboutPage() {
               </div>
               <img src="/assets/images/cee-partner.png" alt="Ceewritingservices Logo" style={{ maxWidth: '180px', maxHeight: '60px', objectFit: 'contain', marginBottom: '1rem' }} />
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
-                Partnering with Elitech Hub to deliver professional writing and documentation services.
+                Works with us on professional writing and documents.
               </p>
               <Link href="https://ceewriting.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
                 Visit Partner <ArrowRight size={16} />
@@ -363,7 +363,7 @@ export default function AboutPage() {
               </div>
               <img src="https://optimisticscholar.com/wp-content/uploads/2022/01/OptimisticScholar-logo-White-1.png" alt="Optimistic Scholar Logo" style={{ maxWidth: '200px', marginBottom: '1rem' }} />
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
-                Empowering scholars and researchers through collaborative academic initiatives.
+                Works with us to support students and researchers.
               </p>
               <Link href="https://optimisticscholar.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
                 Visit Partner <ArrowRight size={16} />
@@ -377,7 +377,7 @@ export default function AboutPage() {
           <div style={{ marginTop: '4rem', textAlign: 'center' }}>
             <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Interested in Partnering?</h3>
             <p style={{ color: 'var(--color-text-secondary)', maxWidth: '600px', margin: '0 auto 2rem' }}>
-              Contact us to discuss partnership opportunities and how we can work together to advance cybersecurity education in Africa.
+              Tell us what you have in mind and we will work out how to do it together.
             </p>
             <Link href="/contact" className="premium-button">
               Contact Us for Partnership <ChevronRight size={16} />

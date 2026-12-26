@@ -100,7 +100,7 @@ export default function ContactForm() {
       <div className={styles.formContainer}>
         <div className={styles.successCard}>
           <div className={styles.successIcon}>✓</div>
-          <h3>Message Sent Successfully!</h3>
+          <h3 aria-level={2}>Message Sent Successfully!</h3>
           <p>Thank you for reaching out to Elitech Hub. Our team will get back to you within 1–2 business days. Check your inbox for a confirmation email.</p>
           <button onClick={resetForm} className={styles.resetBtn}>
             Send Another Message

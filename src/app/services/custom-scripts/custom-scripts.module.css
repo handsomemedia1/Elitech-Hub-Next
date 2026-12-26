@@ -377,7 +377,7 @@
 .stepNum {
   font-size: 2rem;
   font-weight: 900;
-  color: var(--color-accent-dim);
+  color: var(--color-accent-bright);
   font-family: var(--font-mono);
   flex-shrink: 0;
 }

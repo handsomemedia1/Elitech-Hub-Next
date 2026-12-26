@@ -43,21 +43,21 @@ export default function RustyThreadsCaseStudy() {
               <div style={{ padding: '3rem 2rem' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '2rem', marginBottom: '3rem' }}>
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>The Challenge</h3>
+                    <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>The Challenge</h3>
                     <p style={{ color: '#475569', lineHeight: 1.7 }}>
                       Our cybersecurity community on Discord was growing rapidly. Existing Python and Node.js bots were consuming too much memory and hitting API rate limits during high-traffic events. We needed a highly concurrent, memory-safe, and blazingly fast solution to handle moderation and automation.
                     </p>
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Our Solution</h3>
+                    <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Our Solution</h3>
                     <p style={{ color: '#475569', lineHeight: 1.7 }}>
-                      Using our expertise in <Link href="/services/ai-chatbots" style={{ color: '#f59e0b', textDecoration: 'underline' }}>custom AI chatbot development</Link>, we re-wrote our entire bot infrastructure from scratch using Rust and the Serenity framework. The new bot architecture handles thousands of concurrent events with an incredibly tiny memory footprint, utilizing asynchronous programming to avoid any blocking operations during moderation tasks.
+                      Using our expertise in <Link href="/services/ai-chatbots" style={{ color: '#b45309', textDecoration: 'underline' }}>custom AI chatbot development</Link>, we re-wrote our entire bot infrastructure from scratch using Rust and the Serenity framework. The new bot architecture handles thousands of concurrent events with an incredibly tiny memory footprint, utilizing asynchronous programming to avoid any blocking operations during moderation tasks.
                     </p>
                   </div>
                 </div>
 
                 <div style={{ background: '#f1f5f9', padding: '2rem', borderRadius: '12px', marginBottom: '3rem' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a', textAlign: 'center' }}>Key Features</h3>
+                  <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a', textAlign: 'center' }}>Key Features</h3>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))', gap: '1rem' }}>
                     {[
                       'Sub-millisecond Response Times',
@@ -76,7 +76,7 @@ export default function RustyThreadsCaseStudy() {
                 </div>
 
                 <div style={{ textAlign: 'center' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a' }}>Tech Stack</h3>
+                  <h3 aria-level={2} style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1.5rem', color: '#0f172a' }}>Tech Stack</h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center' }}>
                     {[
                       { icon: <Terminal size={18} />, name: 'Rust' },

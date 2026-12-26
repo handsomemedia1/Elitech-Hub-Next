@@ -119,7 +119,7 @@ export default async function BlogPage() {
         <AnimateOnScroll direction="up">
           <h2 style={{ textAlign: 'center', color: 'white', fontSize: 'clamp(1.5rem, 3vw, 2.25rem)', fontWeight: 900, marginBottom: '0.75rem' }}>Want someone to teach you, live?</h2>
           <p style={{ textAlign: 'center', color: 'var(--color-text-secondary)', maxWidth: '600px', margin: '0 auto 2.5rem', lineHeight: 1.7 }}>
-            Our guides are free. Learning goes faster when someone can answer your questions and check your work. You can also <Link href="/testimonials" style={{ color: 'white' }}>read what our students say</Link> first.
+            Our guides are free. Learning goes faster when someone can answer your questions and check your work. You can also <Link href="/testimonials" style={{ color: 'white', textDecoration: 'underline' }}>read what our students say</Link> first.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem', maxWidth: '960px', margin: '0 auto' }}>
             <HubCard href="/ai-training" label="Beginner Cybersecurity Course" sub="6 weeks, live online · ₦100,000" color="#ef4444" cta="See the course →" />

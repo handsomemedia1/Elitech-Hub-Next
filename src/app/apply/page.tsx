@@ -145,7 +145,7 @@ export default async function ApplyPage() {
               <div className={styles.cardIcon}>
                 <Users size={40} color="#22d3ee" />
               </div>
-              <h3 className={styles.cardTitle}>Small Classes</h3>
+              <h3 aria-level={2} className={styles.cardTitle}>Small Classes</h3>
               <p className={styles.cardText}>
                 {cohort?.seats && cohort.aiSecuritySeats ? `The next 6-week class has ${cohort.seats} seats, and the 8-week class has ${cohort.aiSecuritySeats}. ` : ''}We keep class sizes small so every student gets personal attention.
               </p>
@@ -156,7 +156,7 @@ export default async function ApplyPage() {
               <div className={styles.cardIcon}>
                 <Rocket size={40} color="#f59e0b" />
               </div>
-              <h3 className={styles.cardTitle}>{cohort ? `Starts ${cohort.label}` : 'Next Class'}</h3>
+              <h3 aria-level={2} className={styles.cardTitle}>{cohort ? `Starts ${cohort.label}` : 'Next Class'}</h3>
               <p className={styles.cardText}>
                 {cohort
                   ? `The next 6-week and 8-week classes begin on ${cohort.longLabel}. Classes are live and online, and your class votes on the days and times.`
@@ -169,7 +169,7 @@ export default async function ApplyPage() {
               <div className={styles.cardIcon}>
                 <CreditCard size={40} color="#10b981" />
               </div>
-              <h3 className={styles.cardTitle}>Pay in 2 Parts (16-Week Only)</h3>
+              <h3 aria-level={2} className={styles.cardTitle}>Pay in 2 Parts (16-Week Only)</h3>
               <p className={styles.cardText}>
                 The 16-week fee can be split into 2 payments at most. The 6 and 8-week fees are paid once. All payments are non-refundable.
               </p>
@@ -181,7 +181,7 @@ export default async function ApplyPage() {
         <section className={styles.bottomSection}>
           <AnimateOnScroll direction="left" delay={100}>
             <div className={styles.infoCard}>
-              <h3 className={styles.infoTitle}>
+              <h3 aria-level={2} className={styles.infoTitle}>
                 <Briefcase size={24} color="#38bdf8" /> What Happens in the Internship
               </h3>
               <ul className={styles.infoList}>
@@ -212,7 +212,7 @@ export default async function ApplyPage() {
 
           <AnimateOnScroll direction="right" delay={200}>
             <div className={styles.infoCard}>
-              <h3 className={styles.infoTitle}>
+              <h3 aria-level={2} className={styles.infoTitle}>
                 <CreditCard size={24} color="#38bdf8" /> Payment Information
               </h3>
               <ul className={styles.infoList}>

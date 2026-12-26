@@ -110,7 +110,7 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
         ) : filteredPapers.length === 0 ? (
           <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#94a3b8', padding: '3rem', background: 'rgba(15, 23, 42, 0.5)', borderRadius: '12px', border: '1px dashed rgba(255,255,255,0.1)' }}>
             <Search size={48} style={{ margin: '0 auto 1rem', opacity: 0.3 }} />
-            <h3 style={{ color: 'white', marginBottom: '0.5rem' }}>No research matched your search</h3>
+            <h3 aria-level={2} style={{ color: 'white', marginBottom: '0.5rem' }}>No research matched your search</h3>
             <p>Try a different title, author, keyword, or category.</p>
             <button onClick={() => { setSearch(''); setCategory('All'); }} style={{ marginTop: '1rem', padding: '0.5rem 1rem', background: 'transparent', border: '1px solid #3b82f6', color: '#3b82f6', borderRadius: '4px', cursor: 'pointer' }}>Clear Filters</button>
           </div>
@@ -120,13 +120,13 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
               <div style={{ padding: '2rem' }}>
                 <div className={styles.cardTags} style={{ marginBottom: '1.5rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>Published</span>
-                  <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.2)' }}>{paper.category}</span>
+                  <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(59, 130, 246, 0.1)', color: '#93c5fd', border: '1px solid rgba(59, 130, 246, 0.2)' }}>{paper.category}</span>
                   {paper.type === 'pdf' && (
                     <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)', display: 'flex', alignItems: 'center', gap: '4px' }}><Download size={10} /> PDF</span>
                   )}
                 </div>
                 
-                <h3 className={styles.cardTitle} style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white', marginBottom: '1rem', lineHeight: 1.4 }}>
+                <h3 aria-level={2} className={styles.cardTitle} style={{ fontSize: '1.25rem', fontWeight: 700, color: 'white', marginBottom: '1rem', lineHeight: 1.4 }}>
                   <Link href={`/research/${paper.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
                     {paper.title}
                   </Link>
@@ -143,7 +143,7 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
                         : paper.author || 'Elitech Research Labs'}
                     </p>
                     {paper.authors && Array.isArray(paper.authors) && paper.authors[0]?.institution && (
-                      <p style={{ fontSize: '0.7rem', color: '#64748b', margin: 0 }}>
+                      <p style={{ fontSize: '0.7rem', color: '#94a3b8', margin: 0 }}>
                         {paper.authors[0].institution}
                       </p>
                     )}
@@ -157,19 +157,19 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
                 {paper.keywords && paper.keywords.length > 0 && (
                   <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginTop: '1rem' }}>
                     {paper.keywords.slice(0, 3).map((kw: string, i: number) => (
-                      <span key={i} style={{ fontSize: '0.7rem', color: '#64748b', background: 'rgba(255,255,255,0.03)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>#{kw}</span>
+                      <span key={i} style={{ fontSize: '0.7rem', color: '#94a3b8', background: 'rgba(255,255,255,0.03)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>#{kw}</span>
                     ))}
                   </div>
                 )}
               </div>
 
               <div style={{ marginTop: 'auto', background: 'rgba(0,0,0,0.2)', padding: '1.25rem 2rem', borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.85rem', color: '#64748b' }}>
+                <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.85rem', color: '#94a3b8' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Clock size={14} /> {new Date(paper.published_at || paper.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                   </span>
                 </div>
-                <Link href={`/research/${paper.slug}`} style={{ color: '#3b82f6', fontSize: '0.875rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
+                <Link href={`/research/${paper.slug}`} style={{ color: '#60a5fa', fontSize: '0.875rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
                   Read Research <span style={{ transition: 'transform 0.2s' }}>→</span>
                 </Link>
               </div>
@@ -179,9 +179,9 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
       </div>
 
       <div style={{ marginTop: '3rem', padding: '3rem 2rem', background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.8))', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}>
-        <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'white', marginBottom: '1rem' }}>Have Research to Share?</h3>
+        <h3 aria-level={2} style={{ fontSize: '1.75rem', fontWeight: 800, color: 'white', marginBottom: '1rem' }}>Have Research to Share?</h3>
         <p style={{ color: '#94a3b8', marginBottom: '2rem', maxWidth: '600px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
-          Have relevant cybersecurity or technology research to share? Submit your work for consideration in the Elitech Hub Research Repository. Submissions are administratively reviewed.
+          Have you written about cybersecurity or technology? Send us your paper. We check every one before we publish it.
         </p>
         <Link href="/researcher/submit" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0.85rem 2rem', borderRadius: '0.5rem', background: '#3b82f6', color: 'white', fontWeight: 600, textDecoration: 'none', transition: 'background 0.2s' }}>
           Submit Research
