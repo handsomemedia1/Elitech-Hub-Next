@@ -579,6 +579,726 @@ function splitForChannelCta(html: string | null): [string | null, string | null]
     metaDescription:
       "Free cybersecurity training can take you far. See what you can learn without paying, when a paid class is worth it and a simple plan to use both.",
   },
+  // Cluster M — Learning Questions (2027)
+  "ai-in-cybersecurity": {
+    seoTitle: "AI in Cybersecurity: Every Tool I've Used Got It Wrong",
+    metaDescription:
+      "AI in cybersecurity can read logs and write scripts fast, but every tool I've used has been wrong. See what to trust, what to check and how to start.",
+  },
+  "how-to-learn-ethical-hacking": {
+    seoTitle: "How to Learn Ethical Hacking: I Began With My Own Laptop",
+    metaDescription:
+      "How to learn ethical hacking from scratch in 6 legal steps: networks, Linux, your own lab, one tool, fixing and reporting. You don't need an IT degree.",
+  },
+  "is-cybersecurity-hard-to-learn": {
+    seoTitle: "Is Cybersecurity Hard to Learn With No IT Background?",
+    metaDescription:
+      "Is cybersecurity hard to learn? At first, yes, because everything is new. See which parts confuse beginners, how long it takes and how to make it easier.",
+  },
+  "cybersecurity-internship-in-nigeria": {
+    seoTitle: "Cybersecurity Internship in Nigeria With No Experience",
+    metaDescription:
+      "Looking for a cybersecurity internship in Nigeria? See where to look, what to send with no experience, what week one is like and how to avoid fake offers.",
+  },
+  "online-cybersecurity-certificate-recognised-in-nigeria": {
+    seoTitle: "Is an Online Cybersecurity Certificate Valid in Nigeria?",
+    metaDescription:
+      "Is an online cybersecurity certificate valid in Nigeria? About five employers and schools have contacted me about my students. Here's what they asked.",
+  },
+  // Cluster N — January Searches (2027)
+  "what-is-a-cybersecurity-course-about": {
+    seoTitle: "What Is a Cybersecurity Course About? See Every Week",
+    metaDescription:
+      "What is a cybersecurity course about? Networks, Linux, scripting, attack and defence. See a real 6-week plan, what homework looks like and who should wait.",
+  },
+  "cybersecurity-cv-with-no-experience": {
+    seoTitle: "Cybersecurity CV With No Experience (Sample Included)",
+    metaDescription:
+      "How to write a cybersecurity CV with no experience. Put projects before schools, turn your old job into proof, and use this one-page sample for Nigeria.",
+  },
+  "what-is-ai-security": {
+    seoTitle: "What Is AI Security? Why Nigerians Are Searching for It",
+    metaDescription:
+      "What is AI security? It means protecting AI tools and the data they can reach. See five simple examples, how to learn it and what to know before you start.",
+  },
+  "clicked-on-a-phishing-link": {
+    seoTitle: "Clicked on a Phishing Link? Do This in the First Hour",
+    metaDescription:
+      "Clicked on a phishing link? Don't panic. What to do depends on whether you only opened it, typed a password, shared a bank code or installed an app.",
+  },
+  "use-ai-to-learn-cybersecurity": {
+    seoTitle: "Use AI to Learn Cybersecurity (Without Fooling Yourself)",
+    metaDescription:
+      "Use AI to learn cybersecurity the right way: seven prompts that teach you, the mistakes to catch, and why I tell students to learn function before syntax.",
+  },
+  // Cluster O (Getting Hired, Getting Unstuck and Staying Safe - Jan 2027)
+  "cv-mistakes-to-avoid": {
+    seoTitle: "CV Mistakes to Avoid: 7 I See on Beginners' CVs",
+    metaDescription:
+      "The CV mistakes I see most from beginners in Nigeria: old formats, 8-page CVs, duties instead of results, no keywords and photos nobody asked for.",
+  },
+  "how-to-get-a-job-through-linkedin": {
+    seoTitle: "How to Get a Job on LinkedIn: How My First Job Found Me",
+    metaDescription:
+      "How to get a job through LinkedIn: most jobs I applied for, I didn't get. My first paid tech work found me there after a free 10-minute call.",
+  },
+  "cybersecurity-final-year-project-topics": {
+    seoTitle: "Cybersecurity Final Year Project Topics AI Can't Do for You",
+    metaDescription:
+      "Cybersecurity final year project topics that solve real problems, the topics to avoid, and one rule: if AI can do the project for you, choose another.",
+  },
+  "stuck-as-a-cybersecurity-beginner": {
+    seoTitle: "Stuck as a Cybersecurity Beginner? How to Move On",
+    metaDescription:
+      "Still a cybersecurity beginner after months of intro courses? Why new terms keep pulling you back, and how to know you're ready to move on.",
+  },
+  "election-scams-in-nigeria": {
+    seoTitle: "Election Scams in Nigeria: The ₦50,000 \"Pledge\" Link",
+    metaDescription:
+      "Election scams in Nigeria: a link offering ₦50,000 to pledge your vote is a scam. What to expect before 16 January, and how to check any INEC message.",
+  },
+  "why-your-website-is-not-bringing-customers": {
+    seoTitle: "Why Your Website Isn't Bringing Customers in Nigeria",
+    metaDescription:
+      "Website isn't bringing customers? It doesn't feed itself. Why most business websites in Nigeria stay quiet, and how one simple site grew into orders.",
+  },
+  "is-public-wifi-safe": {
+    seoTitle: "Is Public Wi-Fi Safe? What to Do Before You Connect",
+    metaDescription:
+      "Is public Wi-Fi safe at airports, hotels and campuses in Nigeria? The real risks, why I avoid it, and five steps to take if you must connect.",
+  },
+  "phishing-email-examples": {
+    seoTitle: "Phishing Email Examples: Two Real Ones From My Spam Folder",
+    metaDescription:
+      "Real phishing email examples from my own inbox: a fake \"United Nations compensation\" PDF and a fake Proton security email. The signs that gave them away.",
+  },
+  // Cluster P (Practical Guides - 1 to 9 Jan 2027)
+  "how-to-turn-on-two-step-verification": {
+    seoTitle: "Two-Step Verification: Set It Up on WhatsApp and Gmail Today",
+    metaDescription:
+      "How to turn on two-step verification on WhatsApp, Gmail, Facebook and Instagram in five minutes, and why an authenticator app beats SMS codes.",
+  },
+  "how-to-create-a-strong-password": {
+    seoTitle: "Strong Password Ideas: Why password123 Leaked 2.2M Times",
+    metaDescription:
+      "How to create a strong password: use a long passphrase, never reuse it, and check it hasn't leaked. Includes a tested way to check leaked passwords.",
+  },
+  "check-devices-logged-into-your-accounts": {
+    seoTitle: "Is Someone Else in Your WhatsApp? Check Logged-In Devices",
+    metaDescription:
+      "How to check devices logged into your Google, WhatsApp, Facebook, Instagram and Telegram accounts, and how to remove one you don't recognise.",
+  },
+  "how-to-back-up-your-phone": {
+    seoTitle: "Back Up Your Phone Before It's Stolen: Android and iPhone",
+    metaDescription:
+      "How to back up your phone on Android and iPhone, including photos, contacts and WhatsApp chats, so a lost, stolen or broken phone doesn't take everything.",
+  },
+  "how-to-lock-your-sim-card-with-a-pin": {
+    seoTitle: "SIM PIN: The Lock That Stops Thieves Getting Your Codes",
+    metaDescription:
+      "How to lock your SIM card with a PIN so a thief can't use your number for bank and WhatsApp codes. Steps for Android and iPhone, and what a PUK is.",
+  },
+  "facebook-account-hacked-and-password-changed": {
+    seoTitle: "Facebook Hacked and Password Changed? Do This First",
+    metaDescription:
+      "Facebook account hacked and password changed? Start at facebook.com/hacked, use Facebook's security email, and what to do if your email changed too.",
+  },
+  "instagram-account-hacked": {
+    seoTitle: "Instagram Hacked? How the Video Selfie Check Gets It Back",
+    metaDescription:
+      "Instagram account hacked? Use Instagram's security email, instagram.com/hacked and the video selfie check to get it back, then lock it down.",
+  },
+  "gmail-account-hacked": {
+    seoTitle: "Gmail Hacked? Recover It, Then Check These 5 Hidden Settings",
+    metaDescription:
+      "Gmail account hacked? Use Google's account recovery at g.co/recover, then check forwarding rules, devices and recovery details the hacker may have changed.",
+  },
+  "lost-your-phone-in-nigeria": {
+    seoTitle: "Lost Your Phone in Nigeria? The Step That Cost ₦2.8m",
+    metaDescription:
+      "Lost your phone in Nigeria? Block your SIM and get the same number back, call your bank, lock or erase the phone remotely and change key passwords.",
+  },
+  "how-to-report-a-scammer-in-nigeria": {
+    seoTitle: "How to Report a Scammer in Nigeria: Bank, Police, EFCC",
+    metaDescription:
+      "How to report a scammer in Nigeria: your bank first, then the Nigeria Police cybercrime portal, the EFCC Eagle Eye app and the platform the scam used.",
+  },
+  "best-linux-for-cybersecurity-beginners": {
+    seoTitle: "Best Linux for Cybersecurity Beginners (Hint: Not Kali)",
+    metaDescription:
+      "Which Linux is best for cybersecurity beginners? Why Ubuntu or Linux Mint comes first, where Kali fits, and why you should run it in a virtual machine.",
+  },
+  "linux-commands-for-cybersecurity": {
+    seoTitle: "15 Linux Commands for Cybersecurity, Tested on a Real Log",
+    metaDescription:
+      "The Linux commands for cybersecurity beginners should learn first, with tested examples: finding failed logins with grep and counting attackers.",
+  },
+  "linux-vs-windows-for-cybersecurity": {
+    seoTitle: "Linux vs Windows for Cybersecurity: Why You Need Both",
+    metaDescription:
+      "Linux vs Windows for cybersecurity: you need both. Where each one is used, what attackers target, and the order to learn them in as a beginner.",
+  },
+  "linux-file-permissions-explained": {
+    seoTitle: "Linux File Permissions Explained: Why chmod 777 Is Risky",
+    metaDescription:
+      "Linux file permissions explained: what rwx means, how to read ls -l, what chmod 600, 644 and 755 do, and why chmod 777 is a security risk.",
+  },
+  "what-is-ssh": {
+    seoTitle: "What Is SSH? And Why Attackers Try Port 22 First",
+    metaDescription:
+      "What is SSH? A secure way to control another computer over the internet. How to connect, create a key (tested), and lock SSH down against attackers.",
+  },
+  "what-is-network-security": {
+    seoTitle: "What Is Network Security? The Open Door Most Offices Miss",
+    metaDescription:
+      "What is network security? How networks get attacked, the layers that protect them, and the open services and missing firewalls found in real offices.",
+  },
+  "what-is-a-firewall": {
+    seoTitle: "What Is a Firewall? Check If Yours Is On in 10 Seconds",
+    metaDescription:
+      "What is a firewall? How it decides what traffic gets in and out, the difference between hardware and software firewalls, and a tested check for Windows.",
+  },
+  "what-is-a-vpn-used-for": {
+    seoTitle: "What Is a VPN Used For? 4 Real Uses and 3 Myths",
+    metaDescription:
+      "What is a VPN used for? Protecting you on public Wi-Fi, remote work and privacy from your network. What a VPN can't do, and how to pick a safe one.",
+  },
+  "how-to-find-your-network-security-key": {
+    seoTitle: "Network Security Key: Where to Find It (Windows, Router)",
+    metaDescription:
+      "The network security key is your Wi-Fi password. How to find it on your router label, in Windows settings and on Android, and when to change it.",
+  },
+  "types-of-computer-networks": {
+    seoTitle: "Types of Computer Networks: LAN, WAN and the One You Use",
+    metaDescription:
+      "The types of computer networks explained simply: PAN, LAN, WLAN, MAN, WAN and VPN, with Nigerian examples, and why each matters for cybersecurity.",
+  },
+  "how-to-verify-a-file-hash": {
+    seoTitle: "How to Verify a File Hash (Tested Commands, All Systems)",
+    metaDescription:
+      "How to verify a file hash so you know a download wasn't changed: tested Get-FileHash, sha256sum and shasum commands, and how to compare the result.",
+  },
+  "how-to-find-your-ip-address": {
+    seoTitle: "How to Find Your IP Address: Private vs Public, Explained",
+    metaDescription:
+      "How to find your IP address on Windows, phone and router, the difference between private and public IP addresses, and what yours reveals.",
+  },
+  "how-to-check-if-a-link-is-safe": {
+    seoTitle: "How to Check If a Link Is Safe Before You Click (5 Checks)",
+    metaDescription:
+      "How to check if a link is safe: read the real domain, expand short links, use Google's Safe Browsing check and spot lookalike addresses.",
+  },
+  "what-is-https": {
+    seoTitle: "What Is HTTPS? Why the Padlock Doesn't Mean a Site Is Safe",
+    metaDescription:
+      "What is HTTPS? How it encrypts your connection to a website, why scam sites have padlocks too, and how to check a business site is set up right.",
+  },
+  "automate-file-tasks-with-powershell": {
+    seoTitle: "Automate File Tasks With PowerShell: Rename 100 Files Fast",
+    metaDescription:
+      "Automate file tasks with PowerShell: rename, sort and clean up files with tested commands, and use -WhatIf to preview changes before anything moves.",
+  },
+  "how-to-back-up-business-data": {
+    seoTitle: "How to Back Up Business Data: The 3-2-1 Rule, Simply",
+    metaDescription:
+      "How to back up business data with the 3-2-1 rule: what to back up, where to keep copies, how often, and how to test that a backup actually restores.",
+  },
+  "spf-dkim-dmarc-explained": {
+    seoTitle: "SPF, DKIM and DMARC Explained (Check Yours in 1 Minute)",
+    metaDescription:
+      "SPF, DKIM and DMARC explained simply: how they stop scammers faking your business email, how to check your records with one command, and what to fix.",
+  },
+  "how-to-accept-payments-on-your-website-in-nigeria": {
+    seoTitle: "Accept Payments on Your Website in Nigeria: How It Works",
+    metaDescription:
+      "How to accept payments on your website in Nigeria with Paystack or Flutterwave: what you need to register, how checkout works and how to keep it secure.",
+  },
+  "whatsapp-chatbot-for-business": {
+    seoTitle: "WhatsApp Chatbot for Business: What It Can Really Do",
+    metaDescription:
+      "A WhatsApp chatbot for business answers questions, takes orders and books appointments around the clock. What it can do, what it can't, and how to start.",
+  },
+  "how-schools-can-protect-student-data": {
+    seoTitle: "How Schools Can Protect Student Data (NDPA Checklist)",
+    metaDescription:
+      "How schools can protect student data: what to collect, who can see results and records, safer portals and passwords, and what Nigeria's NDPA expects.",
+  },
+  "how-to-install-virtualbox-on-windows": {
+    seoTitle: "How to Install VirtualBox on Windows (and Fix the 2 Errors)",
+    metaDescription:
+      "How to install VirtualBox on Windows 10 and 11: download it safely, check your laptop is ready, and fix the two errors beginners hit most.",
+  },
+  "what-is-a-virtual-machine": {
+    seoTitle: "What Is a Virtual Machine? A Computer Inside Your Computer",
+    metaDescription:
+      "What is a virtual machine? A full computer running inside yours, so you can practise and break things safely. How VMs work and what to pick.",
+  },
+  "how-to-enable-virtualization-in-bios": {
+    seoTitle: "Enable Virtualization in BIOS: Keys for HP, Dell, Lenovo",
+    metaDescription:
+      "How to enable virtualization in BIOS: check if it's on, the BIOS key for HP, Dell and Lenovo laptops, and where Intel VT-x and AMD-V settings hide.",
+  },
+  "github-for-cybersecurity-portfolio": {
+    seoTitle: "GitHub for a Cybersecurity Portfolio: What to Put on It",
+    metaDescription:
+      "How to use GitHub for a cybersecurity portfolio: tested git commands to publish a project, what to include in a README, and what you must never upload.",
+  },
+  "cybersecurity-terms-for-beginners": {
+    seoTitle: "Cybersecurity Terms for Beginners: 30 Words, Plain English",
+    metaDescription:
+      "Cybersecurity terms for beginners explained in plain English: phishing, malware, firewall, VPN, SOC, SIEM, pentest and more, with everyday examples.",
+  },
+  "how-to-check-voter-registration-status": {
+    seoTitle: "Check Your Voter Registration Status (Official INEC Only)",
+    metaDescription:
+      "How to check your voter registration status and polling unit on INEC's official portal before 16 January, and how to spot the fake links going round.",
+  },
+  "how-to-spot-a-deepfake-video": {
+    seoTitle: "How to Spot a Deepfake Video: 7 Signs, and the Real Test",
+    metaDescription:
+      "How to spot a deepfake video or cloned voice: 7 visual and audio signs, why they're getting harder to see, and the one check that always works.",
+  },
+  "how-to-check-if-news-is-fake": {
+    seoTitle: "How to Check If News Is Fake: A 2-Minute Test Before Sharing",
+    metaDescription:
+      "How to check if news is fake before forwarding it: check the source, search for it, reverse-search images, and use Nigerian fact-checkers like Dubawa.",
+  },
+  "how-to-stop-spam-calls-and-sms-in-nigeria": {
+    seoTitle: "Stop Spam Calls and SMS in Nigeria: Text STOP to 2442",
+    metaDescription:
+      "How to stop spam calls and SMS in Nigeria: activate NCC's Do-Not-Disturb by texting STOP to 2442, turn on phone spam filters, and report scam numbers.",
+  },
+  "how-to-secure-your-whatsapp": {
+    seoTitle: "How to Secure Your WhatsApp: 8 Settings to Change Today",
+    metaDescription:
+      "How to secure your WhatsApp: two-step verification, privacy settings, who can add you to groups, linked devices, silencing unknown callers and more.",
+  },
+  "how-to-use-a-password-manager": {
+    seoTitle: "How to Use a Password Manager (Set It Up in 15 Minutes)",
+    metaDescription:
+      "How to use a password manager: choose one, create a strong master password, import saved passwords, and replace reused ones, starting with email and bank.",
+  },
+  "how-to-remove-malware-from-android": {
+    seoTitle: "How to Remove Malware From Android (Safe Mode Trick)",
+    metaDescription:
+      "How to remove malware from Android: boot into safe mode, remove the app and its admin rights, scan with Play Protect, and when to factory reset.",
+  },
+  "who-should-own-your-domain-name": {
+    seoTitle: "Who Should Own Your Domain Name? Check Yours in 1 Minute",
+    metaDescription:
+      "Who should own your domain name? Why the business must control it, how to check who's listed with a WHOIS lookup, and what to ask your web designer.",
+  },
+  "how-to-check-website-speed": {
+    seoTitle: "How to Check Website Speed: Our Logo Was 1,215KB",
+    metaDescription:
+      "How to check website speed with Google PageSpeed Insights, what the Core Web Vitals scores mean, and the fixes that matter most for Nigerian mobile users.",
+  },
+  "how-to-secure-your-home-wifi-router": {
+    seoTitle: "How to Secure Your Home Wi-Fi Router: 7 Steps, 20 Minutes",
+    metaDescription:
+      "How to secure your home Wi-Fi router: change the admin password, use WPA2 or WPA3, update firmware, turn off WPS and set up a guest network.",
+  },
+  // Cluster W (10 to 19 Jan 2027 - 80 posts)
+  "ethical-hacking-course-what-it-covers": {
+    seoTitle: "Ethical Hacking Course: What a Good One Covers (and Skips)",
+    metaDescription:
+      "Before you pay for an ethical hacking course, see what a good one covers week by week, what's missing from weak ones, and what you need first.",
+  },
+  "cyber-security-school-in-lagos": {
+    seoTitle: "Cyber Security School in Lagos: 9 Checks Before You Pay",
+    metaDescription:
+      "Looking for a cyber security school in Lagos? Check these 9 things first: registration, live labs, who teaches, internships and what \"certificate\" means.",
+  },
+  "cyber-security-training-in-abuja": {
+    seoTitle: "Cyber Security Training in Abuja: Price and What You Get",
+    metaDescription:
+      "What cyber security training in Abuja costs, what each price should include, and how to tell a real course from a cheap advert before you pay.",
+  },
+  "how-to-choose-a-website-designer-in-nigeria": {
+    seoTitle: "Choosing a Website Designer in Nigeria? Ask These 8 First",
+    metaDescription:
+      "How to choose a website designer in Nigeria: 8 questions to ask before you pay, and the mistake that took one site down after 3 months.",
+  },
+  "how-to-create-a-website-for-your-business": {
+    seoTitle: "How to Create a Website for Your Business, Step by Step",
+    metaDescription:
+      "How to create a website for your business in Nigeria: the 6 steps, what to prepare first, and when it makes sense to pay someone to build it.",
+  },
+  "how-to-become-a-cybersecurity-analyst-in-nigeria": {
+    seoTitle: "How to Become a Cybersecurity Analyst in Nigeria (Real Path)",
+    metaDescription:
+      "How to become a cybersecurity analyst in Nigeria: the skills, the order to learn them, how banks really hire, and what a normal day looks like.",
+  },
+  "someone-is-using-my-whatsapp-account": {
+    seoTitle: "Someone Is Using My WhatsApp? Check This Setting First",
+    metaDescription:
+      "Think someone is using my WhatsApp account? Check Linked devices first, log them out, and turn on two-step verification. Here's how, step by step.",
+  },
+  "laptop-prices-in-nigeria": {
+    seoTitle: "Laptop Prices in Nigeria 2027: What ₦250k to ₦500k Buys",
+    metaDescription:
+      "Laptop prices in Nigeria for 2027, by budget: what ₦250,000, ₦300,000 to ₦400,000 and ₦500,000+ really get you, and the specs to check before you pay.",
+  },
+  "ethical-hacking-tools-for-beginners": {
+    seoTitle: "Ethical Hacking Tools for Beginners: 8 Worth Learning First",
+    metaDescription:
+      "The ethical hacking tools beginners should learn first, what each one is for, and why knowing why a tool works matters more than running it.",
+  },
+  "soc-analyst-salary-and-jobs-in-nigeria": {
+    seoTitle: "SOC Analyst Salary in Nigeria, and Why Jobs Go Unposted",
+    metaDescription:
+      "SOC analyst salary in Nigeria, from what I've seen paid, plus why banks rarely post SOC analyst jobs and how people actually get hired.",
+  },
+  "which-tech-skill-is-in-high-demand-in-nigeria": {
+    seoTitle: "Which Tech Skill Is in High Demand in Nigeria? (Honest Take)",
+    metaDescription:
+      "Which tech skill is in high demand in Nigeria? The honest answer depends on who's paying. Here's how to choose, and why my own path was crooked.",
+  },
+  "how-to-sell-online-in-nigeria": {
+    seoTitle: "Sell Online in Nigeria: Website, Instagram or WhatsApp?",
+    metaDescription:
+      "How to sell online in Nigeria: compare a website, Instagram and WhatsApp, how to take payment safely, and how to make buyers trust you.",
+  },
+  "website-hacked-what-to-do": {
+    seoTitle: "Website Hacked? What to Do in the First Hour (7 Steps)",
+    metaDescription:
+      "Website hacked? What to do in the first hour: 7 steps in order, from changing passwords to checking Google, and when to rebuild instead of patch.",
+  },
+  "vulnerability-assessment-vs-penetration-testing": {
+    seoTitle: "Vulnerability Assessment vs Penetration Test: Which First?",
+    metaDescription:
+      "Vulnerability assessment vs penetration testing: one lists your weaknesses, the other proves what an attacker could do. Which does your business need?",
+  },
+  "how-to-recover-deleted-whatsapp-messages": {
+    seoTitle: "Recover Deleted WhatsApp Messages: What Works, What's a Scam",
+    metaDescription:
+      "How to recover deleted WhatsApp messages from a backup on Android or iPhone, what can't be brought back, and why \"recovery apps\" are a risk.",
+  },
+  "best-laptop-for-coding-and-programming-in-nigeria": {
+    seoTitle: "Best Laptop for Coding and Programming in Nigeria, by Budget",
+    metaDescription:
+      "The best laptop for coding and programming in Nigeria isn't the most expensive. Here are the specs that matter, by budget, and the mistakes to avoid.",
+  },
+  "ethical-hacking-salary-in-nigeria": {
+    seoTitle: "Ethical Hacking Salary in Nigeria: What Actually Pays",
+    metaDescription:
+      "Ethical hacking salary in Nigeria: what full-time, remote, contract and bug bounty work really pays, from what I've seen, and what moves the number.",
+  },
+  "cybersecurity-jobs-in-nigeria": {
+    seoTitle: "Cybersecurity Jobs in Nigeria: Where They Really Are",
+    metaDescription:
+      "Cybersecurity jobs in Nigeria hide behind vague titles and referrals. Here's where they really are, what employers ask for, and the scams to avoid.",
+  },
+  "easiest-tech-skill-to-learn-in-nigeria": {
+    seoTitle: "Easiest Tech Skill to Learn in Nigeria? The Honest Answer",
+    metaDescription:
+      "Looking for the easiest tech skill to learn in Nigeria? None stays easy once you want to be paid. Here's how to find the one that's easiest for you.",
+  },
+  "how-to-create-an-online-store-in-nigeria": {
+    seoTitle: "How to Create an Online Store in Nigeria, Step by Step",
+    metaDescription:
+      "How to create an online store in Nigeria: products, payments with Paystack or Flutterwave, delivery, trust and security, in the right order.",
+  },
+  "school-management-software-in-nigeria": {
+    seoTitle: "School Management Software in Nigeria: 10 Checks First",
+    metaDescription:
+      "Choosing school management software in Nigeria? Check these 10 things first: who owns the data, results, fees, security, and what happens if you leave.",
+  },
+  "phishing-training-for-employees": {
+    seoTitle: "Phishing Training for Employees: Run a Test Staff Learn From",
+    metaDescription:
+      "Phishing training for employees works when it teaches, not when it shames. How to run a safe phishing test, what to teach, and how to measure it.",
+  },
+  "why-does-my-data-finish-so-fast": {
+    seoTitle: "Why Does My Data Finish So Fast? 8 Causes and Fixes",
+    metaDescription:
+      "Why does my data finish so fast? Check these 8 causes, from background apps to a shared hotspot, and how to see which app is using your data.",
+  },
+  "thinkpad-t480-in-nigeria": {
+    seoTitle: "ThinkPad T480 in Nigeria: Still Worth Buying in 2027?",
+    metaDescription:
+      "Is a ThinkPad T480 still worth buying in Nigeria in 2027? What it does well, its limits, and what to check before you pay for a UK-used one.",
+  },
+  "bug-bounty-for-beginners": {
+    seoTitle: "Bug Bounty for Beginners: Is It Realistic From Nigeria?",
+    metaDescription:
+      "Bug bounty for beginners in Nigeria: how it works, why most first months pay nothing, the skills to build first, and how to get paid when you find a bug.",
+  },
+  "how-to-become-a-cybersecurity-engineer": {
+    seoTitle: "How to Become a Cybersecurity Engineer: The Builder's Path",
+    metaDescription:
+      "How to become a cybersecurity engineer: what the role builds, how it differs from an analyst, the skills in order, and how long it takes.",
+  },
+  "ai-red-teaming-for-beginners": {
+    seoTitle: "AI Red Teaming for Beginners: What It Is and How to Start",
+    metaDescription:
+      "AI red teaming for beginners: what it means to test an AI for weaknesses, the main risks testers look for, and the skills you need first.",
+  },
+  "web-app-vs-website": {
+    seoTitle: "Web App vs Website: Which Does Your Business Need?",
+    metaDescription:
+      "Web app vs website: a website shows information, a web app lets people do things like log in, book or pay. Here's which your business needs, with costs.",
+  },
+  "website-not-showing-on-google": {
+    seoTitle: "Website Not Showing on Google? 8 Reasons and Fixes",
+    metaDescription:
+      "Website not showing on Google? Check these 8 reasons, from a hidden noindex tag to a new site Google hasn't found yet, and how to fix each one.",
+  },
+  "ai-for-business-owners-in-nigeria": {
+    seoTitle: "AI for Business Owners in Nigeria: 10 Real Uses, 3 Mistakes",
+    metaDescription:
+      "AI for business owners in Nigeria: 10 practical uses that save time, from customer replies to reports, and 3 mistakes that put your data at risk.",
+  },
+  "tiktok-account-hacked": {
+    seoTitle: "TikTok Account Hacked? How to Get It Back (Step by Step)",
+    metaDescription:
+      "TikTok account hacked? Try password reset first, then TikTok's hacked-account report, and lock it with 2-step verification. Here's each step.",
+  },
+  "best-laptop-for-students-in-nigeria": {
+    seoTitle: "Best Laptop for Students in Nigeria, by Course (Not Brand)",
+    metaDescription:
+      "The best laptop for students in Nigeria depends on your course. What a law, business, engineering, design or computing student really needs, by budget.",
+  },
+  "penetration-testing-roadmap-for-beginners": {
+    seoTitle: "Penetration Testing Roadmap for Beginners (5 Stages)",
+    metaDescription:
+      "A penetration testing roadmap for beginners in 5 stages: foundations, labs, web testing, reports and first paid work, with what to learn at each.",
+  },
+  "cyber-security-training-in-ibadan": {
+    seoTitle: "Cyber Security Training in Ibadan: What to Look For",
+    metaDescription:
+      "Looking for cyber security training in Ibadan? What a good course should include, the questions to ask before paying, and how live online classes fit.",
+  },
+  "llm-security-top-risks": {
+    seoTitle: "LLM Security: The Top Risks Explained in Plain English",
+    metaDescription:
+      "LLM security explained simply: the top risks when businesses use AI chatbots and agents, from prompt injection to data leaks, and how each is reduced.",
+  },
+  "portfolio-for-job-application": {
+    seoTitle: "Portfolio for Job Application: What to Include, by Role",
+    metaDescription:
+      "What a portfolio for job application should include for data, design, writing, tech and cybersecurity roles, and the mistakes that make recruiters skip it.",
+  },
+  "result-checking-portal-for-schools": {
+    seoTitle: "Result Checking Portal for Schools: How It Works",
+    metaDescription:
+      "How a result checking portal for schools works, from teachers entering scores to parents logging in, what it costs, and the security it needs.",
+  },
+  "hiring-a-cybersecurity-company-in-nigeria": {
+    seoTitle: "Hiring a Cybersecurity Company in Nigeria? Ask These 10",
+    metaDescription:
+      "Hiring a cybersecurity company in Nigeria? Ask these 10 questions first, about scope, reports, data handling and who does the work, before you sign.",
+  },
+  "someone-is-using-my-number-on-whatsapp": {
+    seoTitle: "Someone Is Using My Number on WhatsApp? What It Means",
+    metaDescription:
+      "Someone is using my number on WhatsApp? It can mean a hijack, a SIM swap or a recycled old number. Here's how to tell which, and what to do.",
+  },
+  "what-is-email-spoofing": {
+    seoTitle: "Email Spoofing: How Scammers Fake Your Business Email",
+    metaDescription:
+      "Email spoofing is when scammers send emails that look like they're from your business. How it works, how to spot it, and the 3 records that stop it.",
+  },
+  "from-it-support-to-cybersecurity": {
+    seoTitle: "From IT Support to Cybersecurity: Closer Than You Think",
+    metaDescription:
+      "Moving from IT support to cybersecurity? You already do parts of the job. What carries over, what to add, and how to show it on your CV.",
+  },
+  "which-tech-skill-pays-the-most": {
+    seoTitle: "Which Tech Skill Pays the Most? It's Not the Skill",
+    metaDescription:
+      "Which tech skill pays the most? Pay depends less on the skill than on depth, proof and who pays you. Here's what actually raises tech pay in Nigeria.",
+  },
+  "prompt-injection-vs-jailbreak": {
+    seoTitle: "Prompt Injection vs Jailbreak: What's the Difference?",
+    metaDescription:
+      "Prompt injection vs jailbreak: a jailbreak talks an AI out of its rules; prompt injection hides instructions in what it reads. Why it matters.",
+  },
+  "wordpress-or-custom-website": {
+    seoTitle: "WordPress or Custom Website? An Honest Comparison",
+    metaDescription:
+      "WordPress or custom website? A fair comparison of cost, speed, security and control, from a developer who builds from scratch.",
+  },
+  "business-website-examples": {
+    seoTitle: "Business Website Examples: What Good Nigerian Sites Include",
+    metaDescription:
+      "Business website examples by type, from caterers to clinics and churches, and the sections every good Nigerian business website includes.",
+  },
+  "whatsapp-automation-for-business": {
+    seoTitle: "WhatsApp Automation for Business: Allowed vs Banned",
+    metaDescription:
+      "WhatsApp automation for business: what the free app can automate, what the official platform allows, and the bulk-sending tools that get numbers banned.",
+  },
+  "forgot-gmail-password": {
+    seoTitle: "Forgot Gmail Password? How to Recover It (and What Helps)",
+    metaDescription:
+      "Forgot your Gmail password? How to recover it with Google's official steps, what improves your chances, and the \"recovery services\" to avoid.",
+  },
+  "thinkpad-t14-vs-t490": {
+    seoTitle: "ThinkPad T14 vs T490: Which Used ThinkPad to Buy?",
+    metaDescription:
+      "ThinkPad T14 vs T490: processors, RAM, battery and price compared for UK-used buyers in Nigeria, and which one suits study, coding or labs.",
+  },
+  "how-to-write-a-security-incident-report": {
+    seoTitle: "How to Write a Security Incident Report (Free Sample)",
+    metaDescription:
+      "How to write a security incident report: the 8 sections, a short sample you can copy, and the mistakes that make managers stop reading.",
+  },
+  "cybersecurity-vs-software-engineering": {
+    seoTitle: "Cybersecurity vs Software Engineering: Which to Learn?",
+    metaDescription:
+      "Cybersecurity vs software engineering: one builds, one protects. Compare the daily work, skills, pay and who each suits, from someone who has done both.",
+  },
+  "church-website-cost-and-features": {
+    seoTitle: "Church Website in Nigeria: What It Costs, What to Put On It",
+    metaDescription:
+      "A church website helps visitors find you and members stay connected. What to put on it, what it costs in Nigeria, and what can wait.",
+  },
+  "portfolio-website-examples-for-students": {
+    seoTitle: "Portfolio Website Examples for Students and Graduates",
+    metaDescription:
+      "Portfolio website examples for students and graduates, by course, with the 5 sections every student portfolio needs and what to show with no experience.",
+  },
+  "excel-automation-for-small-businesses": {
+    seoTitle: "Excel Automation for Small Businesses (Tested Examples)",
+    metaDescription:
+      "Excel automation for small businesses: formulas that total sales for you, and a tested PowerShell script that summarises a sales sheet in seconds.",
+  },
+  "someone-is-using-my-google-account": {
+    seoTitle: "Someone Is Using My Google Account? Check These 2 Pages",
+    metaDescription:
+      "Think someone is using my Google account? Check Your devices and Recent security activity, sign them out, and close the doors they left open.",
+  },
+  "is-this-website-safe-to-buy-from": {
+    seoTitle: "Is This Website Safe to Buy From? 6 Checks Before You Pay",
+    metaDescription:
+      "Is this website safe to buy from? Six checks before you pay, from the domain's age to how it takes payment, plus what to do if you've already paid.",
+  },
+  "automate-invoices-and-receipts": {
+    seoTitle: "Automate Invoices and Receipts for a Small Business (Tested)",
+    metaDescription:
+      "How to automate invoices and receipts for a small business: what payment gateways do, and a tested script that numbers invoices for you.",
+  },
+  "start-cybersecurity-at-30-35-or-40": {
+    seoTitle: "Start Cybersecurity at 30, 35 or 40? Yes, and Here's How",
+    metaDescription:
+      "Can you start cybersecurity at 30, 35 or 40? Most people I've taught were already working, some near 50. Here's what helps, what's harder, and how to plan.",
+  },
+  "cybersecurity-vs-computer-science": {
+    seoTitle: "Cybersecurity vs Computer Science: Which Should You Study?",
+    metaDescription:
+      "Cybersecurity vs computer science for JAMB candidates and graduates: what each degree covers, where each leads, and why your choice isn't final.",
+  },
+  "ai-security-certifications": {
+    seoTitle: "AI Security Certifications: Which Ones Matter in 2027?",
+    metaDescription:
+      "AI security certifications are new and changing fast. Which kinds matter, who they suit, and why skills you can show still count for more.",
+  },
+  "ngo-website": {
+    seoTitle: "NGO Website: What Donors Check Before They Give",
+    metaDescription:
+      "An NGO website should prove you're real, show your impact and make giving easy. What donors check first, what to include, and what it costs.",
+  },
+  "what-parents-look-for-on-a-school-website": {
+    seoTitle: "What Parents Look For on a School Website",
+    metaDescription:
+      "What parents look for on a school website: fees, safety, results, real photos and an easy way to ask questions. Here's how to give them all of it.",
+  },
+  "cybersecurity-training-for-school-staff": {
+    seoTitle: "Cybersecurity Training for School Staff: What to Cover",
+    metaDescription:
+      "Cybersecurity training for school staff: the 7 topics teachers and admin staff need, from phishing to protecting student records, and how to run it.",
+  },
+  "company-leaked-my-data-what-to-do": {
+    seoTitle: "A Company Leaked My Data: What to Do Next in Nigeria",
+    metaDescription:
+      "A company leaked my data: what now? What to change first, the scams that follow a breach, and your rights under Nigeria's Data Protection Act.",
+  },
+  "domain-security-checklist": {
+    seoTitle: "Domain Security Checklist for Small Businesses (9 Checks)",
+    metaDescription:
+      "A domain security checklist for small businesses: 9 checks to stop your domain expiring, being stolen or used to fake your email.",
+  },
+  "cybersecurity-vs-cloud-computing": {
+    seoTitle: "Cybersecurity vs Cloud Computing: Which to Learn First?",
+    metaDescription:
+      "Cybersecurity vs cloud computing: what each job does, how they overlap in cloud security, and which to learn first if you're starting out in Nigeria.",
+  },
+  "cybersecurity-course-requirements-in-nigeria": {
+    seoTitle: "Cybersecurity Course Requirements in Nigeria",
+    metaDescription:
+      "Cybersecurity course requirements in Nigeria for a university degree (JAMB and O'level) and for private courses, plus how to check the official rules.",
+  },
+  "real-estate-website-features": {
+    seoTitle: "Real Estate Website: 8 Features That Bring Enquiries",
+    metaDescription:
+      "A real estate website should turn visitors into enquiries. The 8 features that matter for Nigerian agents and developers, and the extras that can wait.",
+  },
+  "cv-website-vs-pdf-cv": {
+    seoTitle: "CV Website vs PDF CV: Which Gets You Noticed?",
+    metaDescription:
+      "CV website vs PDF CV: when a PDF is what employers need, when a website helps you stand out, and why most job seekers should have both.",
+  },
+  "how-to-hire-a-web-developer-in-nigeria": {
+    seoTitle: "How to Hire a Web Developer in Nigeria Without Getting Burnt",
+    metaDescription:
+      "How to hire a web developer in Nigeria: what to prepare, how to judge their work, what to put in writing, and what to ask before you pay.",
+  },
+  "chatbot-for-business-website": {
+    seoTitle: "Chatbot for Business Website: What It Should Do",
+    metaDescription:
+      "A chatbot for business website visitors should answer common questions and hand people to a human. What it should and shouldn't do, and how to stay safe.",
+  },
+  "what-a-penetration-test-report-should-contain": {
+    seoTitle: "What a Penetration Test Report Should Contain: 9 Parts",
+    metaDescription:
+      "What a penetration test report should contain: the 9 parts, how findings should be ranked, and the signs you've been handed a scan printout.",
+  },
+  "fake-scholarship-offers-in-nigeria": {
+    seoTitle: "Fake Scholarship Offers in Nigeria: 7 Signs Before You Pay",
+    metaDescription:
+      "Fake scholarship offers in Nigeria ask for fees, rush you and use free email addresses. Seven signs to check, and how to confirm a real scholarship.",
+  },
+  "cybersecurity-or-data-analysis": {
+    seoTitle: "Cybersecurity or Data Analysis: Which Should You Learn?",
+    metaDescription:
+      "Cybersecurity or data analysis? Compare the daily work, tools, entry route and who each suits, from someone who did data analysis before security.",
+  },
+  "how-to-choose-a-cybersecurity-mentor": {
+    seoTitle: "How to Choose a Cybersecurity Mentor: 7 Questions to Ask",
+    metaDescription:
+      "How to choose a cybersecurity mentor: what a good mentor does, 7 questions to ask, the warning signs, and why good mentors are rarely free.",
+  },
+  "ecommerce-website-features": {
+    seoTitle: "Ecommerce Website Features Nigerian Buyers Expect (12)",
+    metaDescription:
+      "The ecommerce website features Nigerian buyers expect: clear prices with delivery, trusted payment, WhatsApp help and fast pages. Twelve to check.",
+  },
+  "start-an-online-business-in-nigeria-with-little-money": {
+    seoTitle: "Start an Online Business in Nigeria With Little Money",
+    metaDescription:
+      "How to start an online business in Nigeria with little money: what to sell, where to sell, how to get paid safely, and the scams that target new sellers.",
+  },
+  "what-a-school-portal-should-do": {
+    seoTitle: "What a School Portal Should Do: A Guide for Proprietors",
+    metaDescription:
+      "What a school portal should do for proprietors: the 8 core features, who uses each, how to roll it out without chaos, and what to avoid.",
+  },
+  "website-maintenance-cost-in-nigeria": {
+    seoTitle: "Website Maintenance Cost in Nigeria: What You Pay For",
+    metaDescription:
+      "Website maintenance cost in Nigeria, with our real monthly prices, what a plan should cover, and what happens to websites nobody maintains.",
+  },
+  "security-awareness-topics-for-employees": {
+    seoTitle: "Security Awareness Topics for Employees: A 12-Month Plan",
+    metaDescription:
+      "Security awareness topics for employees, one a month for a year: phishing, passwords, WhatsApp, payments, phones and more, with real Nigerian examples.",
+  },
+  "python-automation-scripts-for-business": {
+    seoTitle: "Python Automation Scripts for Business Tasks (3 Tested)",
+    metaDescription:
+      "Three tested Python automation scripts for everyday business tasks: totalling sales files, finding duplicate files and renaming receipts by date.",
+  },
 };
 
 /**
@@ -1122,7 +1842,7 @@ export default async function BlogPostPage({
           {/* Tags */}
           {post.tags && post.tags.length > 0 && (
             <div className={styles.tagsSection}>
-              <h4>Tags</h4>
+              <p className={styles.blockLabel}>Tags</p>
               <div className={styles.tagsList}>
                 {post.tags.slice(0, 6).map((tag: string, i: number) => (
                   <span key={i} className={styles.tagPill}>{tag}</span>
@@ -1135,7 +1855,7 @@ export default async function BlogPostPage({
 
           {/* Share */}
           <div className={styles.shareSection}>
-            <h4>Share this article</h4>
+            <p className={styles.blockLabel}>Share this article</p>
             <div className={styles.shareButtons}>
               <a href={`https://wa.me/?text=${encodeURIComponent(post.title + " " + `https://www.elitechub.com/blog/${slug}`)}`} target="_blank" rel="noopener noreferrer" className={styles.shareBtn}>
                 <IconWhatsappLogo size="1em" aria-hidden="true" /> WhatsApp
@@ -1262,7 +1982,7 @@ export default async function BlogPostPage({
       {/* ===== CTA ===== */}
       <section className={styles.ctaSection}>
         <h2>Ready to start your cybersecurity journey?</h2>
-        <p>Join 300+ students who have already transformed their careers with Elitech Hub.</p>
+        <p>Live online classes, hands-on labs and a real person to ask when you get stuck.</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", justifyContent: "center" }}>
           <Link href="/apply" className="premium-button">Apply Now →</Link>
           <WhatsAppLink message={whatsappMessage} source="blog_footer_cta" className="premium-button-outline">

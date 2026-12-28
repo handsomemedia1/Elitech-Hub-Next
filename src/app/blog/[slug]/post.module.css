@@ -427,7 +427,7 @@
 
 /* === TAGS === */
 .tagsSection { margin: 2.5rem 0 1.5rem; }
-.tagsSection h4 { color: white; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.tagsSection .blockLabel { color: white; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
 .tagsList { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .tagPill {
   background: rgba(255,255,255,0.06);
@@ -446,7 +446,7 @@
   border-radius: 12px; 
   border: 1px solid var(--color-border); 
 }
-.shareSection h4 { color: white; margin-bottom: 1.5rem; font-size: 1.1rem; font-weight: 800; }
+.shareSection .blockLabel { color: white; margin-bottom: 1.5rem; font-size: 1.1rem; font-weight: 800; }
 .shareButtons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .shareBtn {
   display: inline-flex; align-items: center; gap: 0.5rem;
