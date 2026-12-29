@@ -112,7 +112,7 @@ export default function LeadPopup() {
           <p className={styles.phoneDone} role="status">{message}</p>
         ) : (
           <>
-            <p className={styles.phoneTitle}>Get scam alerts and security tips by email</p>
+            <p className={styles.phoneTitle}>Free scam alerts by email</p>
             <form onSubmit={handleSubmit} className={styles.phoneForm}>
               <input
                 type="email"
@@ -123,7 +123,7 @@ export default function LeadPopup() {
                 autoComplete="email"
                 required
               />
-              <button type="submit" disabled={loading}>{loading ? 'Wait...' : 'Join free'}</button>
+              <button type="submit" disabled={loading}>{loading ? 'Wait' : 'Join'}</button>
             </form>
             {message && <p className={styles.error} role="alert">{message}</p>}
           </>

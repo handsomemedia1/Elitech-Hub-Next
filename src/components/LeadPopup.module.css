@@ -174,9 +174,9 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   color: #fff;
   left: 0.75rem;
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.8rem;
   position: fixed;
-  right: 0.75rem;
+  right: 5.5rem; /* leaves room for the WhatsApp and chat buttons */
   z-index: 998;
 }
 
@@ -186,7 +186,7 @@
   font-weight: 600;
   line-height: 1.4;
   margin: 0;
-  padding-right: 2.5rem;
+  padding-right: 1.9rem;
 }
 
 .phoneForm {
@@ -204,7 +204,7 @@
   font-size: 1rem;
   min-height: 46px;
   min-width: 0;
-  padding: 0 0.8rem;
+  padding: 0 0.65rem;
 }
 
 .phoneForm button {
@@ -217,7 +217,7 @@
   font-size: 0.95rem;
   font-weight: 700;
   min-height: 46px;
-  padding: 0 1rem;
+  padding: 0 0.85rem;
 }
 
 .phoneClose {
