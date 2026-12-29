@@ -1,0 +1,123 @@
+.card {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-light);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--color-accent-bright);
+}
+
+.picture {
+  background: #0a0a0a;
+  height: 230px;
+  position: relative;
+}
+
+.picture img {
+  object-fit: cover;
+}
+
+.tag,
+.status {
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  position: absolute;
+}
+
+.tag {
+  background: rgba(0, 0, 0, 0.78);
+  bottom: 0.9rem;
+  left: 0.9rem;
+}
+
+.status {
+  background: #b45309;
+  right: 0.9rem;
+  top: 0.9rem;
+}
+
+.sold {
+  background: #b91c1c;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.35rem;
+}
+
+.body h3 {
+  color: var(--color-text-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+}
+
+.body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card opens the laptop's page. */
+.body h3 a::after {
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.body h3 a:focus-visible::after {
+  border-radius: 1rem;
+  outline: 3px solid var(--color-accent-bright);
+  outline-offset: -3px;
+}
+
+.specs {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 0.9rem;
+}
+
+.bestFor {
+  color: var(--color-text-primary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 1.1rem;
+}
+
+.foot {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.price {
+  color: var(--color-text-primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.see {
+  align-items: center;
+  color: var(--color-text-primary);
+  display: inline-flex;
+  font-weight: 600;
+  gap: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

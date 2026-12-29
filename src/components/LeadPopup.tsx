@@ -1,12 +1,19 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import styles from './LeadPopup.module.css';
 import { X } from '@/components/icons';
 import { ChannelButtons } from './ChannelJoin';
 import { track } from "@/lib/analytics";
 
+// Pages where someone is about to buy, apply or pay. Nothing should interrupt them there.
+const QUIET_PAGES = ['/laptops', '/apply', '/payment', '/newsletter'];
+
 export default function LeadPopup() {
+  const pathname = usePathname();
+  const quiet = QUIET_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const [isPhone, setIsPhone] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -15,6 +22,7 @@ export default function LeadPopup() {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
+    if (quiet) return;
     let hasSeenPopup = false;
     try {
       hasSeenPopup = !!localStorage.getItem('elitech_popup_seen');
@@ -23,8 +31,9 @@ export default function LeadPopup() {
     }
     if (hasSeenPopup) return;
     // On phones a full-screen popup covers the article, which Google treats
-    // as an intrusive interstitial. Phones get the small channel bar instead.
-    if (window.matchMedia('(max-width: 767px)').matches) return;
+    // as an intrusive interstitial. Phones get a small card at the bottom
+    // instead: the page stays readable and scrollable behind it.
+    const phone = window.matchMedia('(max-width: 767px)').matches;
 
     // Only interrupt people who are clearly engaged: they have read most of
     // the page, or stayed a full minute. Popping up after 10 seconds covered
@@ -33,6 +42,7 @@ export default function LeadPopup() {
     const open = () => {
       if (opened) return;
       opened = true;
+      setIsPhone(phone);
       setIsOpen(true);
       cleanup();
     };
@@ -47,11 +57,15 @@ export default function LeadPopup() {
       window.removeEventListener('scroll', onScroll);
     };
     return cleanup;
-  }, []);
+  }, [quiet]);
 
   const handleClose = () => {
     setIsOpen(false);
-    localStorage.setItem('elitech_popup_seen', 'true');
+    try {
+      localStorage.setItem('elitech_popup_seen', 'true');
+    } catch {
+      /* private mode: just close it */
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -63,13 +77,13 @@ export default function LeadPopup() {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, whatsapp, source: 'lead-popup' })
+        body: JSON.stringify(isPhone ? { email, source: 'lead-card-phone' } : { email, whatsapp, source: 'lead-popup' })
       });
 
       const data = await res.json();
       
       if (res.ok) {
-        track('sign_up', { method: 'newsletter', form: 'lead_popup' });
+        track('sign_up', { method: 'newsletter', form: isPhone ? 'lead_card_phone' : 'lead_popup' });
         setSuccess(true);
         setMessage(data.message || 'Thank you for subscribing!');
         localStorage.setItem('elitech_popup_seen', 'true');
@@ -86,7 +100,37 @@ export default function LeadPopup() {
     }
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || quiet) return null;
+
+  if (isPhone) {
+    return (
+      <aside className={styles.phoneCard} aria-label="Join our newsletter">
+        <button type="button" className={styles.phoneClose} onClick={handleClose} aria-label="Close">
+          <X size={18} />
+        </button>
+        {success ? (
+          <p className={styles.phoneDone} role="status">{message}</p>
+        ) : (
+          <>
+            <p className={styles.phoneTitle}>Get scam alerts and security tips by email</p>
+            <form onSubmit={handleSubmit} className={styles.phoneForm}>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your email"
+                aria-label="Your email address"
+                autoComplete="email"
+                required
+              />
+              <button type="submit" disabled={loading}>{loading ? 'Wait...' : 'Join free'}</button>
+            </form>
+            {message && <p className={styles.error} role="alert">{message}</p>}
+          </>
+        )}
+      </aside>
+    );
+  }
 
   return (
     <div className={styles.overlay} onClick={handleClose}>

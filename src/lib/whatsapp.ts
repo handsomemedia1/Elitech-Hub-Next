@@ -14,6 +14,14 @@ export function blogWhatsAppMessage(title?: string | null): string {
     : `Hi Elitech Hub, I found you through your blog and I'm interested in learning cybersecurity. Can you tell me how to get started?`;
 }
 
+/** Pre-filled opener from one laptop's page, so we know exactly which laptop the buyer means. */
+export function laptopWhatsAppMessage(laptop: { name: string; price: string; slug: string; sold?: boolean }): string {
+  const link = `https://www.elitechub.com/laptops/${laptop.slug}`;
+  return laptop.sold
+    ? `Hi Elitech Hub, I saw the ${laptop.name} on your website but it is sold. Do you have a similar laptop? ${link}`
+    : `Hi Elitech Hub, I'm interested in the ${laptop.name} at ${laptop.price}. Is it still available? ${link}`;
+}
+
 /** Pre-filled opener chosen from the page the visitor is on. */
 export function pageWhatsAppMessage(pathname: string): string {
   if (pathname.startsWith('/programs') || pathname.startsWith('/apply') || pathname.startsWith('/payment')) {

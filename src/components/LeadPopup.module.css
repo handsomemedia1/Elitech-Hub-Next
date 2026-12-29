@@ -163,3 +163,74 @@
 .channelButtons {
   justify-content: center;
 }
+
+/* Phones: a small card at the bottom. It never covers the page like the popup does. */
+.phoneCard {
+  animation: slideUp 0.3s ease-out;
+  background: #0f172a;
+  border: 1px solid var(--color-border-light);
+  border-radius: 14px;
+  bottom: 0.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  left: 0.75rem;
+  padding: 0.9rem 1rem 1rem;
+  position: fixed;
+  right: 0.75rem;
+  z-index: 998;
+}
+
+.phoneTitle,
+.phoneDone {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  padding-right: 2.5rem;
+}
+
+.phoneForm {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.phoneForm input {
+  background: #fff;
+  border: 0;
+  border-radius: 8px;
+  color: #0f172a;
+  flex: 1;
+  font-size: 1rem;
+  min-height: 46px;
+  min-width: 0;
+  padding: 0 0.8rem;
+}
+
+.phoneForm button {
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0 1rem;
+}
+
+.phoneClose {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  position: absolute;
+  right: 0.2rem;
+  top: 0.1rem;
+  width: 44px;
+}

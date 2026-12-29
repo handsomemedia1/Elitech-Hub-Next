@@ -1,201 +1,310 @@
-import type { Metadata } from "next";
-import PageLayout from "@/components/PageLayout";
-import layoutStyles from "@/components/PageLayout.module.css";
-import { getSupabaseServerClient } from "@/lib/supabase";
-import AnimateOnScroll from "@/components/AnimateOnScroll";
-import { LaptopCard } from "@/components/LaptopCard";
-import { Laptop } from "@/types/laptop";
-import { Brain as IconBrain, Laptop as IconLaptop, Settings as IconSettings } from '@/components/icons';
+import type { Metadata } from 'next';
+import { cache } from 'react';
+import Link from 'next/link';
+import PageLayout from '@/components/PageLayout';
+import LaptopAdvisor from '@/components/LaptopAdvisor';
+import { LaptopCard } from '@/components/LaptopCard';
+import ReviewStrip from '@/components/ReviewStrip';
+import { WhatsAppLink } from '@/components/WhatsApp';
+import { CheckCircle2, WhatsappLogo } from '@/components/icons';
+import money from '@/components/money/money.module.css';
+import { getLaptops, LAPTOP_ARTICLES, laptopAvailability, laptopImages, laptopPrice, liveArticles, SITE } from '@/lib/laptops';
+import { COURSE_REVIEWS } from '@/lib/reviews';
+import type { Laptop } from '@/types/laptop';
+import styles from './laptops.module.css';
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: 'Best Laptops for Cybersecurity in Nigeria',
-  description: 'Find the right laptop for cybersecurity, programming, and technology. Brand new and UK-used laptops optimized for performance and actual use cases.',
-  openGraph: {
-    title: 'Best Laptops for Cybersecurity | Elitech Hub Nigeria',
-    description: 'Find the right laptop for cybersecurity, programming, and technology. Brand new and UK-used laptops optimized for performance and actual use cases.',
-    url: 'https://www.elitechub.com/laptops',
-    siteName: 'Elitech Hub',
-    locale: 'en_NG',
-    images: [{ url: 'https://www.elitechub.com/images/og-default.jpg', width: 1200, height: 630 }],
-    type: 'website',
-  },
-  alternates: { canonical: 'https://www.elitechub.com/laptops' },
-};
+const URL = `${SITE}/laptops`;
+const HELP_MESSAGE = 'Hi Elitech Hub, please help me choose a laptop. My budget is: . I will use it for: ';
+const loadLaptops = cache(getLaptops);
 
-export default async function LaptopsPage(props: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
-  const searchParams = await props.searchParams;
-  const supabase = getSupabaseServerClient();
-  
-  // Extract filters from URL
-  const brand = typeof searchParams.brand === 'string' ? searchParams.brand : null;
-  const condition = typeof searchParams.condition === 'string' ? searchParams.condition : null;
-  
-  let query = supabase
-    .from("laptops")
-    .select("*, laptop_images(*)")
-    .eq("published", true)
-    .eq("archived", false);
-    
-  if (brand) query = query.ilike("brand", brand);
-  if (condition) query = query.eq("condition", condition);
-  
-  query = query.order("created_at", { ascending: false });
-  
-  const { data: laptopsData, error } = await query;
-  const laptops = (laptopsData || []) as Laptop[];
+function cheapest(laptops: Laptop[]): string | null {
+  const open = laptops.filter((l) => l.availability !== 'sold').sort((a, b) => a.price - b.price);
+  return open[0] ? laptopPrice(open[0]) : null;
+}
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "url": "https://www.elitechub.com/laptops",
-    "name": "Laptops for Cybersecurity and Programming",
-    "description": "Catalog of recommended brand new and UK-used laptops for technology professionals and students.",
-    "itemListElement": laptops.map((laptop, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "Product",
-        "name": laptop.name,
-        "url": `https://www.elitechub.com/laptops/${laptop.slug}`,
-        "image": laptop.laptop_images?.find(img => img.is_primary)?.image_url,
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": laptop.currency || "NGN",
-          "price": laptop.price,
-          "availability": laptop.availability === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'
-        }
-      }
-    }))
+export async function generateMetadata(): Promise<Metadata> {
+  const from = cheapest((await loadLaptops()).filter((l) => l.condition === 'uk-used'));
+  const title = `UK Used Laptops in Nigeria for Cybersecurity${from ? `, From ${from}` : ''}`;
+  const description = 'UK-used and new laptops in Nigeria, chosen by a cybersecurity teacher. See the price, what each one can run, and who should not buy it.';
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: URL },
+    openGraph: {
+      title,
+      description,
+      url: URL,
+      siteName: 'Elitech Hub',
+      locale: 'en_NG',
+      images: [{ url: `${SITE}/images/og-default.jpg`, width: 1200, height: 630 }],
+      type: 'website',
+    },
+    twitter: { card: 'summary_large_image', title, description, site: '@ElitechHub' },
   };
+}
+
+const REASONS = [
+  { title: 'We ask what you will use it for', text: 'A shop sells what is on the shelf. We teach cybersecurity, so we start with your course, your work and your budget, then match the laptop to it.' },
+  { title: 'We tell you who should not buy it', text: 'Each UK-used laptop here says what it can run and where it struggles. If a cheaper one is enough for you, we will say so.' },
+  { title: 'We list what the laptop shows', text: 'If a seller says Core i7 but the sticker on the laptop says Core i5, we write Core i5. It has happened, and you should not pay for the difference.' },
+  { title: 'We show you how to check it yourself', text: 'Our free guide has the exact checks for RAM, storage, processor and battery. Run them before you pay, with us or with any other seller.' },
+];
+
+const NEEDS = [
+  ['School work, browsing and learning Python', '8GB', '256GB SSD', '8th Gen Core i5 is fine'],
+  ['Starting cybersecurity with Kali Linux', '16GB', '256GB SSD', '8th Gen Core i5 or newer'],
+  ['Several practice machines at once', '16GB, with room to add more', '512GB SSD', '10th Gen Core i5 or newer'],
+  ['Big security labs or many servers', '32GB', '1TB SSD', 'A newer Core i7 or Ryzen 7'],
+] as const;
+
+const NEXT = [
+  'Tell us your budget and what you will use the laptop for.',
+  'We suggest what fits, from this page or by looking for one for you.',
+  'Ask for the battery health and a photo of the processor details before you pay.',
+];
+
+export default async function LaptopsPage() {
+  const [laptops, articles] = await Promise.all([loadLaptops(), liveArticles(LAPTOP_ARTICLES)]);
+  const used = laptops.filter((l) => l.condition === 'uk-used');
+  const brandNew = laptops.filter((l) => l.condition === 'new');
+  const onSale = used.filter((l) => l.availability !== 'sold');
+  const from = cheapest(used);
+
+  const faqs = [
+    onSale.length > 0 && {
+      q: 'How much is a UK-used laptop in Nigeria?',
+      a: `It depends on the model, the processor generation and the RAM. Here, ${[...onSale].sort((a, b) => a.price - b.price).slice(0, 4).map((l) => `the ${l.name.replace(/ \(UK Used\)$/i, '')} with ${l.ram_gb}GB RAM is ${laptopPrice(l)}`).join(', ')}.`,
+    },
+    { q: 'Is a UK-used laptop good for cybersecurity?', a: 'Yes, if you choose well. A UK-used business laptop such as a ThinkPad often gives you more RAM and a better keyboard than a new laptop at the same price. Check the battery, the processor generation and the RAM before you pay.' },
+    { q: 'Is 8GB RAM enough to learn cybersecurity?', a: 'It is enough to start: networking basics, Linux commands and one light virtual machine. If you want to run Kali Linux together with practice machines, go for 16GB, or buy a laptop with a free RAM slot and add more later.' },
+    { q: 'Is Core i7 always better than Core i5?', a: 'No. The generation matters as much as the number. An 11th Gen Core i5 is usually a better choice than a 6th Gen Core i7.' },
+    { q: 'Can you find a laptop that is not on this page?', a: 'Yes. We look for UK-used business laptops on request. Send us your budget and what you need it for on WhatsApp.' },
+    { q: 'Where are you, and can I get the laptop in my state?', a: 'We are based in Ibadan. Tell us your location on WhatsApp and we will confirm pickup or delivery, and the cost, before you pay anything.' },
+  ].filter((f) => !!f);
+
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: 'Laptops', item: URL },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'UK-used and new laptops in Nigeria',
+      url: URL,
+      numberOfItems: laptops.length,
+      itemListElement: [...used, ...brandNew].map((l, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Product',
+          name: l.name,
+          url: `${URL}/${l.slug}`,
+          image: laptopImages(l),
+          description: l.short_description || undefined,
+          brand: { '@type': 'Brand', name: l.brand },
+          offers: {
+            '@type': 'Offer',
+            url: `${URL}/${l.slug}`,
+            price: l.price,
+            priceCurrency: l.currency || 'NGN',
+            availability: laptopAvailability(l.availability),
+            itemCondition: `https://schema.org/${l.condition === 'new' ? 'NewCondition' : 'UsedCondition'}`,
+          },
+        },
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ];
 
   return (
     <PageLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
-      {/* ===== PAGE HERO ===== */}
-      <section className={layoutStyles.pageHero} style={{ backgroundImage: "linear-gradient(135deg, rgba(10, 10, 10, 0.6) 0%, rgba(10, 10, 10, 0.9) 100%), url('/assets/images/programs-hero.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <AnimateOnScroll direction="fade" delay={200}>
-          <span className={layoutStyles.pageHeroLabel} style={{ color: '#06b6d4' }}>Hardware Resources</span>
-          <h1 className={layoutStyles.pageHeroTitle}>
-            Laptops for <span className="text-gradient-primary">Cybersecurity</span> &amp; Programming
-          </h1>
-          <p className={layoutStyles.pageHeroSub}>
-            We help cybersecurity students, programmers, and technology users in Nigeria find reliable laptops suited for their actual technical needs.
+      <section className={money.hero}>
+        <div className={money.heroInner}>
+          <nav aria-label="Breadcrumb" className={money.crumbs}>
+            <Link href="/">Home</Link> / <span aria-current="page">Laptops</span>
+          </nav>
+          <h1>UK-used laptops in Nigeria, chosen by a cybersecurity teacher</h1>
+          <p className={money.intro}>
+            Most sellers tell you what they have. We tell you what each laptop can really run, from school work to Kali Linux, so you buy once and buy right.
           </p>
-        </AnimateOnScroll>
-      </section>
-      
-      {/* ===== EDUCATIONAL HUB SECTION ===== */}
-      <section style={{ padding: '3rem 5%', maxWidth: '1280px', margin: '0 auto' }}>
-        <AnimateOnScroll direction="up" delay={100}>
-          <div style={{ marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'white', marginBottom: '0.75rem' }}>
-              Before You Browse: Know What You Actually Need
-            </h2>
-            <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.7, maxWidth: '72ch' }}>
-              Choosing the wrong laptop for cybersecurity is a common and expensive mistake. The laptop that works fine for browsing and coding can choke immediately when you start running virtual machines for your lab environment. Our guides below will help you understand exactly what specifications matter — and which ones don&apos;t — before you spend your money.
-            </p>
+          <ul className={money.facts}>
+            {from && (
+              <li>
+                <CheckCircle2 size={17} aria-hidden="true" /> UK-used from {from}
+              </li>
+            )}
+            <li>
+              <CheckCircle2 size={17} aria-hidden="true" /> Honest advice before you pay
+            </li>
+            <li>
+              <CheckCircle2 size={17} aria-hidden="true" /> We can look for a model you want
+            </li>
+          </ul>
+          <div className={money.actions}>
+            <a href="#uk-used" className={money.primary}>See the laptops</a>
+            <WhatsAppLink message={HELP_MESSAGE} source="laptops_hero" className={money.secondary}>
+              <WhatsappLogo size={20} aria-hidden="true" /> Help me choose
+            </WhatsAppLink>
           </div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))',
-            gap: '1.25rem',
-            marginTop: '1.5rem'
-          }}>
-            <a href="/blog/what-laptop-do-i-need-to-learn-cybersecurity" style={{ textDecoration: 'none' }}>
-              <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(6, 182, 212, 0.2)', borderRadius: '0.75rem', padding: '1.5rem', height: '100%' }}>
-                <div style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}><IconLaptop size="1em" className="inline-icon" aria-hidden="true" /></div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'white', marginBottom: '0.5rem' }}>
-                  What Laptop Do I Need for Cybersecurity?
-                </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                  The beginner&apos;s complete guide to CPU, RAM, storage, and virtualization requirements — with realistic scenarios for different learning stages.
-                </p>
-                <span style={{ color: '#06b6d4', fontSize: '0.85rem', marginTop: '1rem', display: 'inline-block' }}>Read guide →</span>
-              </div>
-            </a>
-
-            <a href="/blog/how-much-ram-do-i-need-for-cybersecurity" style={{ textDecoration: 'none' }}>
-              <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(6, 182, 212, 0.2)', borderRadius: '0.75rem', padding: '1.5rem', height: '100%' }}>
-                <div style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}><IconBrain size="1em" className="inline-icon" aria-hidden="true" /></div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'white', marginBottom: '0.5rem' }}>
-                  How Much RAM Do I Need for Cybersecurity?
-                </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                  8GB, 16GB, or 32GB? Understand what your virtual machines actually consume and when upgrading your RAM becomes necessary.
-                </p>
-                <span style={{ color: '#06b6d4', fontSize: '0.85rem', marginTop: '1rem', display: 'inline-block' }}>Read guide →</span>
-              </div>
-            </a>
-
-            <a href="/blog/best-laptop-for-virtualization-cybersecurity" style={{ textDecoration: 'none' }}>
-              <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(6, 182, 212, 0.2)', borderRadius: '0.75rem', padding: '1.5rem', height: '100%' }}>
-                <div style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}><IconSettings size="1em" className="inline-icon" aria-hidden="true" /></div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'white', marginBottom: '0.5rem' }}>
-                  Best Laptop for Virtualization in Cybersecurity
-                </h3>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', lineHeight: 1.6, margin: 0 }}>
-                  Why running virtual machines changes your entire hardware decision — covering CPU cores, thermal throttling, storage, and VM disk consumption.
-                </p>
-                <span style={{ color: '#06b6d4', fontSize: '0.85rem', marginTop: '1rem', display: 'inline-block' }}>Read guide →</span>
-              </div>
-            </a>
-          </div>
-        </AnimateOnScroll>
+        </div>
       </section>
 
-      {/* ===== DIVIDER ===== */}
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 5%' }}>
-        <div style={{ borderTop: '1px solid var(--color-border)' }} />
-      </div>
-
-      {/* ===== CATALOG SECTION ===== */}
-      <section style={{ padding: '4rem 5%', maxWidth: '1280px', margin: '0 auto', minHeight: '60vh' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-          
-          {/* Informational Notice */}
-          <div style={{ background: 'rgba(6, 182, 212, 0.1)', borderLeft: '4px solid #06b6d4', padding: '1.5rem', borderRadius: '0 0.5rem 0.5rem 0', color: 'var(--color-text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-            <strong style={{ color: 'white', display: 'block', marginBottom: '0.5rem' }}>Looking for a UK-used laptop?</strong>
-            Availability can change quickly as individual devices sell. Tell us your budget and what you need the laptop for, and we'll help you find what's currently available.
-          </div>
-
-          {/* Simple Filters Row */}
-          <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', borderBottom: '1px solid var(--color-border)', paddingBottom: '1.5rem' }}>
-             {/* A real app would have client-side routing for these filters, using basic links for now to stay server-side clean */}
-             <a href="/laptops" style={{ padding: '0.5rem 1rem', background: !brand && !condition ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)', borderRadius: '999px', textDecoration: 'none', color: 'white', fontSize: '0.85rem' }}>All Laptops</a>
-             <a href="/laptops?condition=new" style={{ padding: '0.5rem 1rem', background: condition === 'new' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)', borderRadius: '999px', textDecoration: 'none', color: 'white', fontSize: '0.85rem' }}>Brand New</a>
-             <a href="/laptops?condition=uk-used" style={{ padding: '0.5rem 1rem', background: condition === 'uk-used' ? 'var(--color-primary)' : 'rgba(255,255,255,0.05)', borderRadius: '999px', textDecoration: 'none', color: 'white', fontSize: '0.85rem' }}>UK Used</a>
-          </div>
-
-          {error && (
-            <div style={{ textAlign: "center", color: "var(--color-text-secondary)", padding: "2rem" }}>
-              Unable to load laptops at this time.
+      {used.length > 0 && (
+        <section className={money.section} id="uk-used" style={{ scrollMarginTop: '5rem' }}>
+          <div className={money.container}>
+            <div className={money.heading}>
+              <h2>UK-used laptops and prices</h2>
+              <p>UK-used laptops sell one by one, so ask if the one you want is still here.</p>
             </div>
-          )}
-
-          {!error && laptops.length === 0 && (
-            <div style={{ textAlign: "center", color: "var(--color-text-secondary)", padding: "4rem 2rem" }}>
-              No laptops found matching your criteria.
+            <div className={styles.shop}>
+              {used.map((l) => (
+                <LaptopCard key={l.id} laptop={l} />
+              ))}
             </div>
-          )}
+          </div>
+        </section>
+      )}
 
-          {/* Grid */}
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', 
-            gap: '2rem' 
-          }}>
-            {laptops.map(laptop => (
-              <LaptopCard key={laptop.id} laptop={laptop} />
+      <section className={money.section}>
+        <div className={money.container}>
+          <div className={money.heading}>
+            <h2>Why buy your laptop from us</h2>
+          </div>
+          <div className={money.grid}>
+            {REASONS.map((r) => (
+              <div key={r.title} className={money.card}>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+                {r === REASONS[3] && <Link href="/blog/new-laptop-checks-powershell">See the free laptop checks</Link>}
+              </div>
             ))}
           </div>
+        </div>
+      </section>
 
+      <LaptopAdvisor />
+
+      <section className={money.section}>
+        <div className={money.container}>
+          <div className={money.heading}>
+            <h2>Which laptop do you need?</h2>
+            <p>Start from what you will do with it, not from the brand.</p>
+          </div>
+          <div className={money.tableWrap} tabIndex={0} role="region" aria-label="Laptop specs by use">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">You want to do</th>
+                  <th scope="col">RAM</th>
+                  <th scope="col">Storage</th>
+                  <th scope="col">Processor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {NEEDS.map(([use, ram, storage, cpu]) => (
+                  <tr key={use}>
+                    <th scope="row">{use}</th>
+                    <td data-label="RAM:">{ram}</td>
+                    <td data-label="Storage:">{storage}</td>
+                    <td data-label="Processor:">{cpu}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className={money.note}>
+            Want the full explanation? Read <Link href="/blog/what-laptop-do-i-need-to-learn-cybersecurity" style={{ color: 'var(--color-text-primary)', textDecoration: 'underline' }}>laptop requirements for cybersecurity students</Link>.
+          </p>
+        </div>
+      </section>
+
+      {brandNew.length > 0 && (
+        <section className={money.section} id="brand-new" style={{ scrollMarginTop: '5rem' }}>
+          <div className={money.container}>
+            <div className={money.heading}>
+              <h2>Brand new laptops</h2>
+              <p>For anyone who prefers a new laptop and has a bigger budget.</p>
+            </div>
+            <div className={styles.shop}>
+              {brandNew.map((l) => (
+                <LaptopCard key={l.id} laptop={l} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <ReviewStrip services={COURSE_REVIEWS} title="What our students say about learning with us" />
+
+      <section className={money.section}>
+        <div className={money.container}>
+          <div className={money.closing}>
+            <h2>Not sure which one to buy?</h2>
+            <p>Many people pay for power they never use, or save a little and buy a laptop that cannot do the work. Ask us first. It costs you nothing.</p>
+            <h3>What happens when you message us</h3>
+            <ol className={money.next}>
+              {NEXT.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ol>
+            <div className={money.actions}>
+              <WhatsAppLink message={HELP_MESSAGE} source="laptops_closing" className={money.primary}>
+                <WhatsappLogo size={20} aria-hidden="true" /> Ask us on WhatsApp
+              </WhatsAppLink>
+              <Link href="/contact" className={money.secondary}>Other ways to reach us</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={money.section}>
+        <div className={money.container}>
+          <div className={money.heading}>
+            <h2>Common questions</h2>
+          </div>
+          <div className={money.faqs}>
+            {faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className={money.more}>
+            {articles.length > 0 && (
+              <div>
+                <h2>Read before you buy</h2>
+                <ul>
+                  {articles.map((a) => (
+                    <li key={a.slug}>
+                      <Link href={`/blog/${a.slug}`}>{a.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div>
+              <h2>Learn with the laptop you have</h2>
+              <ul>
+                <li><Link href="/ai-training">6-week cybersecurity course for beginners</Link></li>
+                <li><Link href="/programs/ai-security">8-week AI Security course</Link></li>
+                <li><Link href="/consultation">Book a one-to-one consultation</Link></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
     </PageLayout>
