@@ -8,7 +8,7 @@ import ReviewStrip from '@/components/ReviewStrip';
 import { WhatsAppLink } from '@/components/WhatsApp';
 import { CheckCircle2, WhatsappLogo } from '@/components/icons';
 import money from '@/components/money/money.module.css';
-import { getLaptops, LAPTOP_ARTICLES, laptopAvailability, laptopImages, laptopPrice, liveArticles, SITE } from '@/lib/laptops';
+import { BUYING_TERMS, getLaptops, LAPTOP_ARTICLES, laptopAvailability, laptopImages, laptopPrice, liveArticles, SITE } from '@/lib/laptops';
 import { COURSE_REVIEWS } from '@/lib/reviews';
 import type { Laptop } from '@/types/laptop';
 import styles from './laptops.module.css';
@@ -63,6 +63,7 @@ const NEXT = [
   'Tell us your budget and what you will use the laptop for.',
   'We suggest what fits, from this page or by looking for one for you.',
   'Ask for the battery health and a photo of the processor details before you pay.',
+  'Pay in full, and we deliver to you anywhere in Nigeria.',
 ];
 
 export default async function LaptopsPage() {
@@ -81,7 +82,9 @@ export default async function LaptopsPage() {
     { q: 'Is 8GB RAM enough to learn cybersecurity?', a: 'It is enough to start: networking basics, Linux commands and one light virtual machine. If you want to run Kali Linux together with practice machines, go for 16GB, or buy a laptop with a free RAM slot and add more later.' },
     { q: 'Is Core i7 always better than Core i5?', a: 'No. The generation matters as much as the number. An 11th Gen Core i5 is usually a better choice than a 6th Gen Core i7.' },
     { q: 'Can you find a laptop that is not on this page?', a: 'Yes. We look for UK-used business laptops on request. Send us your budget and what you need it for on WhatsApp.' },
-    { q: 'Where are you, and can I get the laptop in my state?', a: 'We are based in Ibadan. Tell us your location on WhatsApp and we will confirm pickup or delivery, and the cost, before you pay anything.' },
+    { q: 'Do you deliver laptops outside Ibadan?', a: 'Yes. We are based in Ibadan and we deliver anywhere in Nigeria. Tell us your location on WhatsApp and we will tell you the delivery cost before you pay.' },
+    { q: 'Can I pay small small?', a: 'No. We do not take part payments or instalments. You pay in full to get your order. If the price is too high for you now, tell us your budget and we will look for something that fits it.' },
+    { q: 'Do UK-used laptops come with a warranty?', a: 'No, there is no warranty on our UK-used laptops. That is why we ask you to get the battery health and processor details, and to ask every question you have, before you pay.' },
   ].filter((f) => !!f);
 
   const jsonLd = [
@@ -147,7 +150,7 @@ export default async function LaptopsPage() {
               </li>
             )}
             <li>
-              <CheckCircle2 size={17} aria-hidden="true" /> Honest advice before you pay
+              <CheckCircle2 size={17} aria-hidden="true" /> Delivery anywhere in Nigeria
             </li>
             <li>
               <CheckCircle2 size={17} aria-hidden="true" /> We can look for a model you want
@@ -189,6 +192,22 @@ export default async function LaptopsPage() {
                 <h3>{r.title}</h3>
                 <p>{r.text}</p>
                 {r === REASONS[3] && <Link href="/blog/new-laptop-checks-powershell">See the free laptop checks</Link>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={money.section}>
+        <div className={money.container}>
+          <div className={money.heading}>
+            <h2>Delivery, payment and warranty</h2>
+          </div>
+          <div className={money.grid}>
+            {BUYING_TERMS.map((t) => (
+              <div key={t.title} className={money.card}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
               </div>
             ))}
           </div>

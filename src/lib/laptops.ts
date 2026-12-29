@@ -39,6 +39,13 @@ export async function getLaptops(): Promise<Laptop[]> {
   return laptops.sort((a, b) => Number(a.availability === 'sold') - Number(b.availability === 'sold'));
 }
 
+/** How buying works. Confirmed by Elijah, 29 December 2026. */
+export const BUYING_TERMS = [
+  { title: 'Delivery', text: 'We are in Ibadan and we deliver anywhere in Nigeria. We tell you the delivery cost before you pay.' },
+  { title: 'Payment', text: 'You pay in full to get your order. We do not take part payments or instalments.' },
+  { title: 'Warranty', text: 'UK-used laptops do not come with a warranty, so ask your questions and check the details before you pay.' },
+];
+
 export type LaptopArticle = { slug: string; title: string };
 
 /** Keeps only the articles that are already live, so we never link to a scheduled one. */

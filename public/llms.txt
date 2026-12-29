@@ -49,6 +49,9 @@ Elitech Hub is a Nigerian cybersecurity training, research, and technical consul
 ### Laptops for Cybersecurity Students
 - Laptops recommended and sold for cybersecurity and programming students in Nigeria: https://www.elitechub.com/laptops
 - Elitech Hub also sources UK-used business laptops on request via WhatsApp (+234 708 196 8062)
+- Laptop delivery: anywhere in Nigeria, from Ibadan. The delivery cost is confirmed before the buyer pays
+- Laptop payment: full payment only. No part payments or instalments
+- UK-used laptops have no warranty. Buyers should ask for the battery health and processor details before paying
 - Recommended minimum for cybersecurity study: 16GB RAM (8GB to start), 512GB SSD, a recent CPU with virtualization (VT-x / AMD-V) enabled
 
 ### Security Solutions (B2B)

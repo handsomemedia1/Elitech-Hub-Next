@@ -9,7 +9,7 @@ import LaptopGallery from '@/components/LaptopGallery';
 import { WhatsAppLink } from '@/components/WhatsApp';
 import { WhatsappLogo } from '@/components/icons';
 import money from '@/components/money/money.module.css';
-import { getLaptops, LAPTOP_ARTICLES, laptopAvailability, laptopImages, laptopPrice, liveArticles, SITE } from '@/lib/laptops';
+import { BUYING_TERMS, getLaptops, LAPTOP_ARTICLES, laptopAvailability, laptopImages, laptopPrice, liveArticles, SITE } from '@/lib/laptops';
 import { laptopWhatsAppMessage } from '@/lib/whatsapp';
 import styles from '../laptops.module.css';
 
@@ -154,7 +154,7 @@ export default async function LaptopDetailPage({ params }: Props) {
                 </WhatsAppLink>
               </div>
               <p className={styles.askNote}>
-                {sold ? 'We can look for another one for you.' : 'Ask if it is still available, and for the battery health, before you pay.'} No WhatsApp? <Link href="/contact">Contact us here</Link>.
+                {sold ? 'We can look for another one for you.' : used ? 'Ask if it is still available, and for the battery health, before you pay. We deliver anywhere in Nigeria.' : 'Ask if it is still available. We deliver anywhere in Nigeria.'} No WhatsApp? <Link href="/contact">Contact us here</Link>.
               </p>
             </div>
           </div>
@@ -199,6 +199,24 @@ export default async function LaptopDetailPage({ params }: Props) {
               <h2>Before you buy it</h2>
             </div>
             <div className={styles.details}>{laptop.description}</div>
+          </div>
+        </section>
+      )}
+
+      {!sold && (
+        <section className={money.section}>
+          <div className={money.container}>
+            <div className={money.heading}>
+              <h2>Delivery{used ? ', payment and warranty' : ' and payment'}</h2>
+            </div>
+            <div className={money.grid}>
+              {BUYING_TERMS.filter((t) => used || t.title !== 'Warranty').map((t) => (
+                <div key={t.title} className={money.card}>
+                  <h3>{t.title}</h3>
+                  <p>{t.text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
