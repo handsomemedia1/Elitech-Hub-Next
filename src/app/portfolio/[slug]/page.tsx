@@ -85,7 +85,7 @@ export default async function CaseStudyPage({ params }: Props) {
       {/* Hero Section */}
       <section style={{ padding: '8rem 2rem 4rem', background: '#0a0f1e', color: 'white' }}>
         <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
-          <Link href="/portfolio" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#94a3b8', textDecoration: 'none', marginBottom: '2rem' }}>
+          <Link href="/portfolio" style={{ minHeight: '32px', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#94a3b8', textDecoration: 'none', marginBottom: '2rem' }}>
             <ArrowLeft size={16} /> Back to Portfolio
           </Link>
           

@@ -474,7 +474,7 @@ export default function Home({ cohort, reviews, popularPost }: { cohort: Cohort 
               </div>
               <h2 className={styles.sectionTitle} style={{ margin: 0 }}><IconFlame size="1em" className="inline-icon" aria-hidden="true" /> Most Read Article</h2>
             </div>
-            <Link href="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontWeight: 600 }}>
+            <Link href="/blog" style={{ minHeight: '32px', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontWeight: 600 }}>
               View All Articles <ChevronRight size={16} />
             </Link>
           </div>

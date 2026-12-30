@@ -355,8 +355,8 @@ export default function AboutPage() {
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Works with us on professional writing and documents.
               </p>
-              <Link href="https://ceewriting.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
-                Visit Partner <ArrowRight size={16} />
+              <Link href="https://ceewriting.com" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', minHeight: '32px', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
+                Visit Ceewritingservices <ArrowRight size={16} />
               </Link>
             </div>
           </AnimateOnScroll>
@@ -370,8 +370,8 @@ export default function AboutPage() {
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Works with us to support students and researchers.
               </p>
-              <Link href="https://optimisticscholar.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
-                Visit Partner <ArrowRight size={16} />
+              <Link href="https://optimisticscholar.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', minHeight: '32px', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
+                Visit Optimistic Scholar <ArrowRight size={16} />
               </Link>
             </div>
           </AnimateOnScroll>

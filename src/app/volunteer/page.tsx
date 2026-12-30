@@ -91,7 +91,7 @@ export default function VolunteerPage() {
           <AnimateOnScroll>
             <div style={{ textAlign: 'center', marginTop: '3rem' }}>
               <p style={{ color: '#94a3b8', marginBottom: '1rem' }}>Want to contribute in other ways?</p>
-              <Link href="/get-involved" style={{ color: 'var(--color-accent-bright)', fontWeight: 700, textDecoration: 'underline' }}>
+              <Link href="/get-involved" style={{ display: 'inline-block', padding: '0.4rem 0', color: 'var(--color-accent-bright)', fontWeight: 700, textDecoration: 'underline' }}>
                 See all ways to get involved →
               </Link>
             </div>

@@ -78,6 +78,11 @@
   margin: 0;
 }
 
+.cardContent a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
 .cardContent a:hover {
   color: var(--color-accent-bright);
 }

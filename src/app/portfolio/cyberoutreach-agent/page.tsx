@@ -24,7 +24,7 @@ export default function CyberOutreachCaseStudy() {
     <PageLayout>
       <div style={{ background: '#f8fafc', padding: '4rem 5%', minHeight: '100vh', color: '#0f172a' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <Link href="/portfolio" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#64748b', textDecoration: 'none', marginBottom: '2rem', fontWeight: 600 }}>
+          <Link href="/portfolio" style={{ minHeight: '32px', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#64748b', textDecoration: 'none', marginBottom: '2rem', fontWeight: 600 }}>
             <ArrowLeft size={16} /> Back to Portfolio
           </Link>
 
