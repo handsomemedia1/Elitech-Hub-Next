@@ -21,6 +21,20 @@ import { ArrowLeft as IconArrowLeft, Clock as IconClock, Eye as IconEye, Faceboo
 export const revalidate = 60; // Revalidate every 60 seconds
 
 /**
+ * Without this, Next.js rebuilds every article on every request and never
+ * caches it. Articles live at build time are ready straight away; ones that go
+ * live later are built on their first visit, then cached too.
+ */
+export async function generateStaticParams() {
+  const { data } = await getSupabaseServerClient()
+    .from("blog_posts")
+    .select("slug")
+    .or(getPublishedOrDueFilter())
+    .limit(1000);
+  return (data || []).map(({ slug }) => ({ slug: slug as string }));
+}
+
+/**
  * Splits article HTML just before a section heading about a third of the way
  * in, so a CTA reaches readers once they're engaged but before most of them
  * drop off. Only <h2>s between 20% and 60% of the article qualify; otherwise
@@ -1332,13 +1346,14 @@ export async function generateMetadata({
   }): Promise<Metadata> {
     const { slug } = await params;
     const supabase = getSupabaseServerClient();
-    const { data: post } = await supabase
+    const { data: post, error } = await supabase
       .from("blog_posts")
       .select("title, excerpt, thumbnail, category, author, published_at, created_at, updated_at, tags, writer_id")
       .in("slug", [slug, previousSlug(slug)].filter((x): x is string => !!x))
       .or(getPublishedOrDueFilter())
       .limit(1)
       .maybeSingle();
+    if (error) throw new Error(`Article could not be loaded: ${error.message}`);
     if (post) {
       post.title = rollYear(post.title, slug);
       post.excerpt = rollYear(post.excerpt, slug);
@@ -1531,7 +1546,9 @@ export default async function BlogPostPage({
     .limit(1)
     .maybeSingle();
 
-  if (!post || error) {
+  // A database error must not be cached as "not found": throwing keeps the last good copy.
+  if (error) throw new Error(`Article could not be loaded: ${error.message}`);
+  if (!post) {
     notFound();
   }
   post.title = rollYear(post.title, slug);
@@ -1546,9 +1563,13 @@ export default async function BlogPostPage({
     .select(RELATED_FIELDS)
     .or(visibilityFilter)
     .eq("category", post.category)
-    .neq("slug", post.slug)
-    .limit(3);
-  let related = sameCategory || [];
+    .order("id")
+    .limit(500);
+  // Take the next three after this one, going round in a circle, so every
+  // article in a category is linked from others instead of the same three.
+  const ring = sameCategory || [];
+  const here = ring.findIndex((r) => r.id === post.id);
+  let related = [...ring.slice(here + 1), ...ring.slice(0, Math.max(here, 0))].slice(0, 3);
   if (related.length < 3) {
     const { data: latest } = await supabase
       .from("blog_posts")
@@ -1565,11 +1586,12 @@ export default async function BlogPostPage({
   const writerData = (await getPublicWriter(post.writer_id)) as any;
   const isPublicWriter = writerData?.is_public === true && writerData?.status === "approved" && writerData?.slug;
   const author = resolveAuthor(post.author, writerData);
-  const { data: livePosts } = await supabase
+  const { data: livePosts, error: livePostsError } = await supabase
     .from("blog_posts")
     .select("slug")
     .or(visibilityFilter)
     .limit(1000);
+  if (livePostsError) throw new Error(`Live articles could not be loaded: ${livePostsError.message}`);
   const liveSlugs = new Set((livePosts || []).map((p) => p.slug as string));
   const cleanContent = addMissingAlt(
     fixArticleLinks(sanitizeArticleHtml(post.content), liveSlugs),
