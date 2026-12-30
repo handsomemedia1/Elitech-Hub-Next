@@ -1554,7 +1554,7 @@ export default async function BlogPostPage({
   post.title = rollYear(post.title, slug);
   post.excerpt = rollYear(post.excerpt, slug);
 
-  // Related posts: same category first, topped up with the latest articles.
+  // Related posts: same category first, topped up with other articles.
   // Categories are inconsistent (e.g. "Cybersecurity, News"), so an exact
   // category match alone often returned nothing and left readers at a dead end.
   const RELATED_FIELDS = "id, title, slug, thumbnail, category, published_at, word_count";
@@ -1567,19 +1567,20 @@ export default async function BlogPostPage({
     .limit(500);
   // Take the next three after this one, going round in a circle, so every
   // article in a category is linked from others instead of the same three.
-  const ring = sameCategory || [];
-  const here = ring.findIndex((r) => r.id === post.id);
-  let related = [...ring.slice(here + 1), ...ring.slice(0, Math.max(here, 0))].slice(0, 3);
+  const nextInCircle = <T extends { id: unknown }>(ring: T[]) => {
+    const here = ring.findIndex((r) => r.id === post.id);
+    return [...ring.slice(here + 1), ...ring.slice(0, Math.max(here, 0))];
+  };
+  let related = nextInCircle(sameCategory || []).slice(0, 3);
   if (related.length < 3) {
-    const { data: latest } = await supabase
+    const { data: all } = await supabase
       .from("blog_posts")
       .select(RELATED_FIELDS)
       .or(visibilityFilter)
-      .neq("slug", post.slug)
-      .order("published_at", { ascending: false })
-      .limit(6);
+      .order("id")
+      .limit(1000);
     const seen = new Set(related.map((r) => r.slug));
-    related = [...related, ...(latest || []).filter((r) => !seen.has(r.slug))].slice(0, 3);
+    related = [...related, ...nextInCircle(all || []).filter((r) => !seen.has(r.slug))].slice(0, 3);
   }
 
   // Display logic below still uses writerData; schema authorship uses resolveAuthor.
