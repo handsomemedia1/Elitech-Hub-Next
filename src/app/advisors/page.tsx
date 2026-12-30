@@ -10,7 +10,7 @@ import styles from './advisors.module.css';
 const SITE = 'https://www.elitechub.com';
 
 export const metadata: Metadata = {
-  title: 'Our Advisors',
+  title: 'Advisors: Academic and Industry Experts',
   description:
     'Meet the academic and industry advisors guiding Elitech Hub: experts in psychometrics, machine learning, digital transformation and natural resource management.',
   keywords: 'Elitech Hub advisors, cybersecurity advisory board, academic advisors Nigeria, cybersecurity mentors',
@@ -87,7 +87,7 @@ export default function AdvisorsPage() {
                 <article id={advisor.slug} className={`glass-panel ${styles.card}`}>
                   <div className={styles.cardTop}>
                     <div className={styles.avatar}>
-                      <Image src={advisor.image} alt={advisor.name} fill sizes="80px" style={{ objectFit: 'cover' }} />
+                      <Image src={advisor.image} alt={advisor.name} fill sizes="80px" loading={index === 0 ? 'eager' : 'lazy'} style={{ objectFit: 'cover' }} />
                     </div>
                     <div>
                       <h2 className={styles.name}>
@@ -101,6 +101,12 @@ export default function AdvisorsPage() {
                     <Building2 size={16} aria-hidden="true" /> {advisor.organization}
                   </p>
                   <p className={styles.bio}>{advisor.summary}</p>
+                  <p className={styles.bio}>
+                    <strong>Works on:</strong> {advisor.knowsAbout.join(', ')}.
+                  </p>
+                  <p className={styles.bio}>
+                    <strong>Studied at:</strong> {advisor.alumniOf.join(', ')}.
+                  </p>
 
                   <div className={styles.links}>
                     {advisor.linkedin && (
@@ -110,11 +116,11 @@ export default function AdvisorsPage() {
                     )}
                     {advisor.website && (
                       <a href={advisor.website} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                        <Globe size={18} aria-hidden="true" /> Website
+                        <Globe size={18} aria-hidden="true" /> {advisor.plainName.split(' ')[0]}&apos;s website
                       </a>
                     )}
                     <Link href={`/advisors/${advisor.slug}`} className={styles.profileLink}>
-                      Read profile <ArrowRight size={14} aria-hidden="true" />
+                      Read {advisor.plainName.split(' ')[0]}&apos;s profile <ArrowRight size={14} aria-hidden="true" />
                     </Link>
                   </div>
                 </article>

@@ -1,3 +1,4 @@
+import EmailLink from '@/components/EmailLink';
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
@@ -187,9 +188,9 @@ export default function ResearcherGuidelinesPage() {
               <p className={styles.ctaText}>
                 Join our community of researchers and share your findings with the world.
               </p>
-              <Link href="mailto:info@elitechub.com" className="btn btn-primary" style={{ background: '#7C3AED' }}>
+              <EmailLink className="btn btn-primary" style={{ background: '#7C3AED' }}>
                 <IconMail size="1em" className="inline-icon" aria-hidden="true" /> Email Your Submission
-              </Link>
+              </EmailLink>
             </div>
           </AnimateOnScroll>
 

@@ -1,3 +1,4 @@
+import EmailLink from '@/components/EmailLink';
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
@@ -117,7 +118,7 @@ export default function SecurityPage() {
               
               <div style={{ marginTop: '2rem', padding: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '8px' }}>
                 <p className={styles.cardText} style={{ margin: 0, fontSize: '0.9rem' }}>
-                  If you experience any difficulty accessing any part of this website, please email us at <a href="mailto:info@elitechub.com" style={{ textDecoration: 'underline', color: 'var(--color-accent-bright)' }}>info{'@'}elitechub.com</a>.
+                  If you experience any difficulty accessing any part of this website, please email us at <EmailLink style={{ textDecoration: 'underline', color: '#f87171' }}>info{'@'}elitechub.com</EmailLink>.
                 </p>
               </div>
             </div>

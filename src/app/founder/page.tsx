@@ -1,3 +1,5 @@
+import EmailLink from '@/components/EmailLink';
+import { WhatsAppLink } from '@/components/WhatsApp';
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
 import ReviewStrip from '@/components/ReviewStrip';
@@ -72,6 +74,8 @@ export default function FounderPage() {
                     src="/assets/images/elijah-adeyeye.webp" 
                     alt="Elijah Adeyeye" 
                     fill
+                    sizes="250px"
+                    preload
                     style={{ objectFit: 'cover' }}
                   />
                 </div>
@@ -80,9 +84,9 @@ export default function FounderPage() {
                   Founder & Lead Instructor
                 </div>
                 <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                  <a href="mailto:elijah@elitechub.com" className="premium-button" style={{ padding: '0.6rem 1.5rem' }}>
+                  <EmailLink email="elijah@elitechub.com" className="premium-button" style={{ padding: '0.6rem 1.5rem' }}>
                     <Mail size={16} /> Contact
-                  </a>
+                  </EmailLink>
                   <a href="https://elijahadeyeye.vercel.app/" target="_blank" rel="noopener noreferrer" className="premium-button-outline">
                     <PhosphorGlobe size={16} /> Portfolio
                   </a>
@@ -142,6 +146,12 @@ export default function FounderPage() {
           <li><Link href="/programs/professional" style={{ textDecoration: 'underline' }}>Cybersecurity training with internship</Link>, 16 weeks</li>
           <li><Link href="/coaching" style={{ textDecoration: 'underline' }}>One-to-one cybersecurity mentorship</Link></li>
         </ul>
+        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
+          <Link href="/programs" className="premium-button">See courses, fees and dates</Link>
+          <WhatsAppLink source="founder_page" className="premium-button-outline" message="Hello Elijah, I read your page and I'd like to ask about learning cybersecurity with you.">
+            Ask Elijah on WhatsApp
+          </WhatsAppLink>
+        </div>
       </section>
 
       <ReviewStrip services={COURSE_REVIEWS} title="What his students say" />

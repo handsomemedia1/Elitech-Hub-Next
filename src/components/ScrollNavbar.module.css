@@ -188,6 +188,8 @@
   border: none;
   cursor: pointer;
   padding: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
   z-index: 10001;
 }
 

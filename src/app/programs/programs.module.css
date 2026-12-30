@@ -369,7 +369,7 @@
   font-size: 1.25rem;
 }
 
-.weekNumberRed { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+.weekNumberRed { background: rgba(239, 68, 68, 0.2); color: #f87171; }
 .weekNumberBlue { background: rgba(6, 182, 212, 0.2); color: #06B6D4; }
 .weekNumberGreen { background: rgba(16, 185, 129, 0.2); color: #10B981; }
 

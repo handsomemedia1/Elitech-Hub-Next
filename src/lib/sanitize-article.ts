@@ -1,4 +1,6 @@
 import sanitizeHtml from 'sanitize-html';
+import externalImageSizes from '@/data/externalImageSizes.json';
+import imageSizes from '@/data/imageSizes.json';
 
 /**
  * Cleans writer-submitted article HTML before it is rendered with
@@ -94,5 +96,26 @@ export function addMissingAlt(html: string, title: string): string {
     if (/\balt="[^"]+"/i.test(tag)) return tag;
     const alt = heading ? `${heading}: ${plain(title)}` : plain(title);
     return tag.replace(/\salt(?:="")?(?=[\s/>])/i, '').replace(/^<img/i, `<img alt="${alt}"`);
+  });
+}
+
+/**
+ * Give article images their real width and height, so the browser keeps
+ * the space free and the text doesn't jump. Also serves the WebP copy of older
+ * JPG images. Our own files are listed before every build by tools/image-sizes.mjs;
+ * externalImageSizes.json holds the ones older articles load from elsewhere.
+ */
+export function addImageSizes(html: string): string {
+  const sizes = { ...imageSizes, ...externalImageSizes } as unknown as Record<string, [number, number, string?]>;
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    const src = tag.match(/\ssrc="([^"]+)"/i)?.[1];
+    if (!src) return tag;
+    const key = src.replace(/&amp;/g, '&').replace(/^https?:\/\/(?:www\.)?elitechub\.com/i, '');
+    const known = sizes[key];
+    if (!known) return tag;
+    const [width, height, webp] = known;
+    const lighter = webp ? tag.replace(src, webp) : tag;
+    if (/\s(?:width|height)=/i.test(tag)) return lighter;
+    return lighter.replace(/^<img/i, `<img width="${width}" height="${height}"`);
   });
 }

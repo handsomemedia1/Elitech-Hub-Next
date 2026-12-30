@@ -1,3 +1,4 @@
+import EmailLink from '@/components/EmailLink';
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
 import styles from './about.module.css';
@@ -245,9 +246,9 @@ export default function AboutPage() {
               </div>
 
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                <a href="mailto:elijah@elitechub.com" className="premium-button">
+                <EmailLink email="elijah@elitechub.com" className="premium-button">
                   <Mail size={16} /> Email
-                </a>
+                </EmailLink>
                 <a href="https://wa.me/2347081968062" className="premium-button-outline">
                   <Phone size={16} /> WhatsApp
                 </a>
@@ -292,7 +293,7 @@ export default function AboutPage() {
             },
             { 
               slug: "yemi-adeyeye", name: "Yemi Adeyeye, Ph.D.", role: "Ph.D., Forestry (University of British Columbia)",
-              location: "City Forester, City of Windsor", color: "#10b981", img: "yemi-adeyeye.jpg",
+              location: "City Forester, City of Windsor", color: "#10b981", img: "yemi-adeyeye.webp",
               desc: "City Forester for Windsor, Ontario, and former Global Director of YPARD, working on environmental governance and urban forestry.",
               links: [
                 { icon: Mail, url: "mailto:adeyeye_yemi@yahoo.com", label: "Email" },
@@ -305,7 +306,7 @@ export default function AboutPage() {
               <div className={styles.advisorCard}>
                 <div className={styles.advisorHeader}>
                   <div className={styles.advisorAvatar} style={{ borderColor: adv.color }}>
-                    <img src={`/assets/images/${adv.img}`} alt={adv.name} />
+                    <Image src={`/assets/images/${adv.img}`} alt={adv.name} width={128} height={128} />
                   </div>
                   <div>
                     <h3 className={styles.advisorName}><Link href={`/advisors/${adv.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>{adv.name}</Link></h3>
@@ -317,8 +318,12 @@ export default function AboutPage() {
                 </p>
                 <p className={styles.advisorDesc}>{adv.desc}</p>
                 <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1rem' }}>
-                  {adv.links.map((link, idx) => (
-                    <a key={idx} href={link.url} target="_blank" rel="noopener noreferrer" 
+                  {adv.links.map((link, idx) => link.url.startsWith("mailto:") ? (
+                    <EmailLink key={idx} email={link.url.slice(7)} className={styles.advisorLink} title={link.label} aria-label={`Email ${adv.name}`}>
+                      <link.icon size={16} />
+                    </EmailLink>
+                  ) : (
+                    <a key={idx} aria-label={`${adv.name}: ${link.label}`} href={link.url} target="_blank" rel="noopener noreferrer" 
                        className={styles.advisorLink}
                        title={link.label}>
                       <link.icon size={16} />
@@ -346,7 +351,7 @@ export default function AboutPage() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text-secondary)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1rem', textTransform: 'uppercase' }}>
                 <Building2 size={16} /> Partner
               </div>
-              <img src="/assets/images/cee-partner.png" alt="Ceewritingservices Logo" style={{ maxWidth: '180px', maxHeight: '60px', objectFit: 'contain', marginBottom: '1rem' }} />
+              <Image src="/assets/images/cee-partner.png" alt="Ceewritingservices Logo" width={225} height={225} style={{ maxWidth: '180px', maxHeight: '60px', objectFit: 'contain', marginBottom: '1rem' }} />
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Works with us on professional writing and documents.
               </p>
@@ -361,7 +366,7 @@ export default function AboutPage() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text-secondary)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '1rem', textTransform: 'uppercase' }}>
                 <Building2 size={16} /> Partner
               </div>
-              <img src="https://optimisticscholar.com/wp-content/uploads/2022/01/OptimisticScholar-logo-White-1.png" alt="Optimistic Scholar Logo" style={{ maxWidth: '200px', marginBottom: '1rem' }} />
+              <h3 style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '1rem' }}>Optimistic Scholar</h3>
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Works with us to support students and researchers.
               </p>

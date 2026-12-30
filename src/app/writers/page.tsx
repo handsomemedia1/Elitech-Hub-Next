@@ -102,7 +102,7 @@ export default async function WritersIndexPage() {
                   <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.25rem" }}>
                     <div style={{ width: "72px", height: "72px", borderRadius: "50%", overflow: "hidden", border: "2px solid var(--color-border)", flexShrink: 0, background: "var(--color-bg-raised)" }}>
                       {writer.avatar_url ? (
-                        <img src={writer.avatar_url} alt={writer.display_name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <img src={writer.avatar_url} alt={writer.display_name} width={72} height={72} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                       ) : (
                         <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.5rem", fontWeight: "bold", color: "var(--color-text-muted)" }}>
                           {writer.display_name?.charAt(0).toUpperCase()}

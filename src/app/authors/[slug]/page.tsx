@@ -121,7 +121,7 @@ export default async function AuthorProfilePage({ params }: { params: Promise<{ 
         <div className={styles.card}>
           <div className={styles.avatar}>
             {writer.avatar_url ? (
-              <img src={writer.avatar_url} alt={writer.display_name} />
+              <img src={writer.avatar_url} alt={writer.display_name} width={160} height={160} />
             ) : (
               writer.display_name?.charAt(0).toUpperCase()
             )}

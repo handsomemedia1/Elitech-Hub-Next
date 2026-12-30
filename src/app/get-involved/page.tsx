@@ -1,3 +1,4 @@
+import EmailLink from '@/components/EmailLink';
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
@@ -152,9 +153,9 @@ export default function GetInvolvedPage() {
               ))}
             </div>
             <div className={styles.partnerCta}>
-              <a href="mailto:info@elitechub.com" className={styles.btnOutline}>
+              <EmailLink className={styles.btnOutline}>
                 <IconMail size="1em" className="inline-icon" aria-hidden="true" /> Email Us to Partner
-              </a>
+              </EmailLink>
             </div>
           </div>
         </section>
@@ -228,7 +229,7 @@ export default function GetInvolvedPage() {
                   </div>
                 </div>
                 <div className={styles.actionButtons}>
-                  <a href="mailto:info@elitechub.com" className={styles.btnPrimary}>Contact Us to Host Interns</a>
+                  <EmailLink className={styles.btnPrimary}>Contact Us to Host Interns</EmailLink>
                 </div>
               </div>
               <div className={styles.contentCard}>
@@ -240,9 +241,9 @@ export default function GetInvolvedPage() {
                     <span className={styles.sponsorNumber}>$100</span>
                     <span>sponsors one complete cybersecurity education</span>
                   </div>
-                  <a href="mailto:info@elitechub.com" className={styles.btnOutline} style={{ display: 'block', textAlign: 'center', marginTop: '1.5rem' }}>
+                  <EmailLink className={styles.btnOutline} style={{ display: 'block', textAlign: 'center', marginTop: '1.5rem' }}>
                     Become a Sponsor
-                  </a>
+                  </EmailLink>
                 </div>
               </div>
             </div>

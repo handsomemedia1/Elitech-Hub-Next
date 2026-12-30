@@ -122,7 +122,7 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
                   <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(16, 185, 129, 0.1)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.2)' }}>Published</span>
                   <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(59, 130, 246, 0.1)', color: '#93c5fd', border: '1px solid rgba(59, 130, 246, 0.2)' }}>{paper.category}</span>
                   {paper.type === 'pdf' && (
-                    <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)', display: 'flex', alignItems: 'center', gap: '4px' }}><Download size={10} /> PDF</span>
+                    <span style={{ padding: '0.25rem 0.75rem', borderRadius: '2rem', fontSize: '0.75rem', fontWeight: 600, background: 'rgba(239, 68, 68, 0.1)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.2)', display: 'flex', alignItems: 'center', gap: '4px' }}><Download size={10} /> PDF</span>
                   )}
                 </div>
                 
@@ -183,7 +183,7 @@ export default function ResearchList({ initialPapers }: { initialPapers?: any[] 
         <p style={{ color: '#94a3b8', marginBottom: '2rem', maxWidth: '600px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
           Have you written about cybersecurity or technology? Send us your paper. We check every one before we publish it.
         </p>
-        <Link href="/researcher/submit" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0.85rem 2rem', borderRadius: '0.5rem', background: '#3b82f6', color: 'white', fontWeight: 600, textDecoration: 'none', transition: 'background 0.2s' }}>
+        <Link href="/researcher/submit" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0.85rem 2rem', borderRadius: '0.5rem', background: '#2563eb', color: 'white', fontWeight: 600, textDecoration: 'none', transition: 'background 0.2s' }}>
           Submit Research
         </Link>
       </div>

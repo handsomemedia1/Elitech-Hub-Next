@@ -90,6 +90,11 @@ export default function AdminBotCaseStudy() {
                     ))}
                   </div>
                 </div>
+
+                <div style={{ textAlign: 'center', marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e2e8f0' }}>
+                  <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: '#0f172a' }}>Want a system like this for your team?</h2>
+                  <Link href="/services/web-development" style={{ display: 'inline-block', background: '#c3151c', color: 'white', padding: '0.85rem 1.75rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>See website and web app prices</Link>
+                </div>
               </div>
             </div>
           </AnimateOnScroll>

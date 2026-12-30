@@ -131,7 +131,7 @@ export default function RootLayout({
               '@type': 'Organization',
               '@id': 'https://www.elitechub.com/#organization',
               name: 'Elitech Hub',
-              legalName: 'Elitech Hub',
+              legalName: 'Elitech Hub Limited',
               url: 'https://www.elitechub.com',
               logo: {
                 '@type': 'ImageObject',
@@ -213,7 +213,7 @@ export default function RootLayout({
               openingHoursSpecification: [
                 {
                   '@type': 'OpeningHoursSpecification',
-                  dayOfWeek: ['Saturday', 'Sunday'],
+                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
                   opens: '09:00',
                   closes: '18:00',
                 },
@@ -290,13 +290,6 @@ export default function RootLayout({
         <link rel="alternate" type="application/rss+xml" title="Elitech Hub Blog" href="/rss.xml" />
         <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
 
-        {/* Impact affiliate network (TryHackMe etc.): site verification and link tracking. */}
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A8454573-f155-430e-89a4-a41b482bbaf61.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');`,
-          }}
-        />
         {/* Sections fade in with JavaScript. Without it (Opera Mini, old phones) show them straight away. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>

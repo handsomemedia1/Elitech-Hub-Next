@@ -1,3 +1,4 @@
+import EmailLink from '@/components/EmailLink';
 import PageLayout from '@/components/PageLayout';
 import ContactForm from './ContactForm';
 import styles from './contact.module.css';
@@ -6,7 +7,7 @@ import AnimateOnScroll from '@/components/AnimateOnScroll';
 import { MapPin, MessageCircle, Mail, Send, Clock } from '@/components/icons';
 
 export const metadata = {
-  title: 'Contact Elitech Hub',
+  title: 'Contact Us on WhatsApp, Phone or Email',
   description: 'Reach Elitech Hub by WhatsApp, phone or email for cybersecurity training enquiries, corporate training and security services. Based in Ibadan, Nigeria.',
   keywords: ['contact Elitech Hub', 'cybersecurity training enquiry Nigeria', 'enroll cybersecurity Nigeria', 'Elitech Hub WhatsApp', 'cybersecurity school contact Lagos', 'cybersecurity Ibadan contact', 'pentesting Nigeria contact'],
   openGraph: {
@@ -107,7 +108,7 @@ export default function ContactPage() {
                 </div>
                 <div className={styles.cardContent}>
                   <h3 aria-level={2}>Email</h3>
-                  <a href="mailto:info@elitechub.com">info{'@'}elitechub.com</a>
+                  <EmailLink>info{'@'}elitechub.com</EmailLink>
                 </div>
               </div>
             </AnimateOnScroll>
@@ -151,7 +152,7 @@ export default function ContactPage() {
         <AnimateOnScroll direction="fade">
           <section className={styles.mapSection}>
             <h2>Find Us</h2>
-            <p>We operate from Ibadan, Nigeria, serving students globally through our robust virtual learning platform.</p>
+            <p>We are based in Ibadan. All classes are online, so you can join from anywhere.</p>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.46310243552!2d3.7350720448107954!3d7.377524956895315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10398d0e9c6b3f3d%3A0x4c7c35a0b5a5e7a0!2sIbadan%2C%20Oyo!5e0!3m2!1sen!2sng!4v1721865600000!5m2!1sen!2sng"
               width="100%"
@@ -172,15 +173,15 @@ export default function ContactPage() {
             <div className={styles.faqGrid}>
               <div className={styles.faqCard}>
                 <h4 aria-level={3}>Do you offer physical classes?</h4>
-                <p>Currently, all our programs are 100% virtual, allowing you to learn from anywhere in the world at your own pace with live instructor-led sessions.</p>
+                <p>No. All classes are live and online, and each one is recorded in case you miss it. Your class votes together on the days and times.</p>
               </div>
               <div className={styles.faqCard}>
                 <h4 aria-level={3}>What are the payment options?</h4>
-                <p>We accept bank transfers, mobile money, and major credit cards. Installment plans are available for our comprehensive 16-Week Professional programs.</p>
+                <p>You pay by bank transfer or card. The 16-week programme can be paid in 2 parts. The shorter courses are paid in full.</p>
               </div>
               <div className={styles.faqCard}>
                 <h4 aria-level={3}>Do I need prior experience?</h4>
-                <p>Not at all! Our programs are expertly designed to take you from absolute beginner to competent professional, with thorough foundational modules.</p>
+                <p>No. The 6-week course starts from the basics. If you are not sure which course fits you, send us a message and we will tell you honestly.</p>
               </div>
             </div>
           </AnimateOnScroll>

@@ -70,7 +70,7 @@
 }
 
 .footerColTitle {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -101,13 +101,14 @@
 .footerLinks a:hover { color: var(--color-text-primary); }
 
 .footerContact {
+  min-height: 32px;
   display: flex;
   align-items: center;
   gap: 0.7rem;
   color: var(--color-text-secondary);
   text-decoration: none;
   font-size: 0.85rem;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.2rem;
   transition: color 0.2s;
 }
 
@@ -133,6 +134,7 @@
   flex-wrap: wrap;
 }
 
+.footerBottomLinks a, .footerBottomLinks button { min-height: 28px; display: inline-flex; align-items: center; }
 .footerBottomLinks a { color: var(--color-text-muted); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
 .footerBottomLinks a:hover { color: var(--color-text-primary); }
 .footerBottomLinks button { padding: 0; color: var(--color-text-muted); font: inherit; font-size: 0.8rem; background: none; border: none; cursor: pointer; transition: color 0.2s; }

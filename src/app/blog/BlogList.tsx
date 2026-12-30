@@ -100,6 +100,7 @@ function BlogImage({
       src={src!}
       alt={alt}
       fill
+      loading={isFeatured ? "eager" : "lazy"}
       className={isFeatured ? styles.featuredImage : undefined}
       style={!isFeatured ? { objectFit: "cover" } : {}}
       sizes={isFeatured ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 768px) 100vw, 400px"}

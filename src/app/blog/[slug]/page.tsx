@@ -10,7 +10,7 @@ import { createServiceClient } from "@/lib/supabase-server";
 import { Send, Briefcase, GraduationCap, MessageCircle, BookOpen } from '@/components/icons';
 import { ArticleFeedback } from "@/components/ArticleFeedback";
 import { ViewTracker } from "@/components/ViewTracker";
-import { addMissingAlt, fixArticleLinks, sanitizeArticleHtml } from "@/lib/sanitize-article";
+import { addImageSizes, addMissingAlt, fixArticleLinks, sanitizeArticleHtml } from "@/lib/sanitize-article";
 import { getPublishedOrDueFilter } from "@/lib/blog-visibility";
 import { ArticleNextStep } from "./ArticleNextStep";
 import { WhatsAppArticleCTA, WhatsAppLink } from "@/components/WhatsApp";
@@ -1377,7 +1377,7 @@ export async function generateMetadata({
 
     return {
       // " | Elitech Hub" is added to titles; drop it when it would push the title past what Google shows.
-      title: metaTitle.length > 48 ? { absolute: metaTitle } : metaTitle,
+      title: metaTitle.length > 46 ? { absolute: metaTitle } : metaTitle,
       description: metaDescription,
       keywords: post.tags || ["cybersecurity", "tech", "elitech hub", "training", "Zero Trust"],
       openGraph: {
@@ -1594,9 +1594,8 @@ export default async function BlogPostPage({
     .limit(1000);
   if (livePostsError) throw new Error(`Live articles could not be loaded: ${livePostsError.message}`);
   const liveSlugs = new Set((livePosts || []).map((p) => p.slug as string));
-  const cleanContent = addMissingAlt(
-    fixArticleLinks(sanitizeArticleHtml(post.content), liveSlugs),
-    post.title,
+  const cleanContent = addImageSizes(
+    addMissingAlt(fixArticleLinks(sanitizeArticleHtml(post.content), liveSlugs), post.title),
   );
   const wordCount = post.word_count || countWords(cleanContent);
   const [contentFirstHalf, contentSecondHalf] = splitForInlineCta(cleanContent);
@@ -1720,7 +1719,7 @@ export default async function BlogPostPage({
                 <Link href={`/authors/${writerData.slug}`} className="flex items-start gap-4 hover:opacity-90 transition" style={{ textDecoration: 'none' }}>
                   <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '64px', height: '64px', flexShrink: 0, borderRadius: '50%' }}>
                     {writerData.avatar_url ? (
-                      <img src={writerData.avatar_url} alt={writerData.display_name || writerData.name || post.author} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={writerData.avatar_url} alt={writerData.display_name || writerData.name || post.author} width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
                       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-raised)', fontSize: '1.2rem', fontWeight: 'bold' }}>
                         {getAuthorInitials(writerData.display_name || writerData.name || post.author)}
@@ -1745,7 +1744,7 @@ export default async function BlogPostPage({
                 <div className="flex items-start gap-4" style={{ textDecoration: 'none' }}>
                   <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '64px', height: '64px', flexShrink: 0, borderRadius: '50%' }}>
                     {writerData.avatar_url ? (
-                      <img src={writerData.avatar_url} alt={writerData.display_name || writerData.name || post.author} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img src={writerData.avatar_url} alt={writerData.display_name || writerData.name || post.author} width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
                       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-raised)', fontSize: '1.2rem', fontWeight: 'bold' }}>
                         {getAuthorInitials(writerData.display_name || writerData.name || post.author)}
@@ -1771,7 +1770,7 @@ export default async function BlogPostPage({
               <Link href={author.url.replace(SITE, "") || "/founder"} style={{ display: 'flex', alignItems: 'center', gap: '1rem', textDecoration: 'none', textAlign: 'left', flexWrap: 'wrap' }}>
                 <div className={styles.authorAvatar} style={{ overflow: 'hidden', width: '56px', height: '56px', flexShrink: 0, borderRadius: '50%' }}>
                   {post.author?.toLowerCase().includes('elijah') ? (
-                    <img src="/assets/images/elijah-adeyeye.webp" alt="Elijah Adeyeye" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src="/assets/images/elijah-adeyeye.webp" alt="Elijah Adeyeye" width={48} height={48} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   ) : (
                     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-raised)', fontSize: '1.2rem', fontWeight: 'bold' }}>
                       {getAuthorInitials(post.author || 'Elijah Adeyeye')}

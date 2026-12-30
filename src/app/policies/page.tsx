@@ -1,3 +1,4 @@
+import EmailLink from '@/components/EmailLink';
 import type { Metadata } from 'next';
 import PageLayout from '@/components/PageLayout';
 import layoutStyles from '@/components/PageLayout.module.css';
@@ -10,6 +11,11 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.elitechub.com/policies' },
   title: 'Terms of Service & Privacy Policy',
   description: 'Elitech Hub Terms of Service and Privacy Policy. Learn about our data practices, user rights, and platform guidelines.',
+  openGraph: {
+    title: 'Terms of Service & Privacy Policy | Elitech Hub',
+    url: 'https://www.elitechub.com/policies',
+    images: [{ url: 'https://www.elitechub.com/images/og-default.jpg' }],
+  },
   robots: { index: true, follow: true },
 };
 
@@ -127,7 +133,7 @@ export default function PoliciesPage() {
               <li>Withdraw consent at any time, without affecting earlier processing</li>
               <li>Not be subject to decisions based solely on automated processing that significantly affect you</li>
             </ul>
-            <p className={styles.policyText}>To exercise these rights, or to reach our data protection contact, email <a href="mailto:info@elitechub.com" style={{ textDecoration: 'underline', color: 'var(--color-accent-bright)' }}>info{'@'}elitechub.com</a>. If you are not satisfied with our response, you may complain to the <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent-bright)', textDecoration: 'underline' }}>Nigeria Data Protection Commission</a>.</p>
+            <p className={styles.policyText}>To exercise these rights, or to reach our data protection contact, email <EmailLink style={{ textDecoration: 'underline', color: 'var(--color-accent-bright)' }}>info{'@'}elitechub.com</EmailLink>. If you are not satisfied with our response, you may complain to the <a href="https://ndpc.gov.ng" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent-bright)', textDecoration: 'underline' }}>Nigeria Data Protection Commission</a>.</p>
 
             <h3 className={styles.subTitle}>Children</h3>
             <p className={styles.policyText}>Our services are for people aged 16 and over. Anyone under 18 needs the consent of a parent or guardian. If you believe a child has given us data without that consent, contact us and we will address it.</p>
@@ -143,6 +149,7 @@ export default function PoliciesPage() {
             <ul className={styles.policyList}>
               <li><strong>Strictly necessary (always on):</strong> keep you logged in and protect the site, including our login cookies and Cloudflare security cookies.</li>
               <li><strong>Preferences (always on):</strong> browser storage that remembers your cookie choice, pricing region, dismissed banners and assessment or reading progress.</li>
+              <li><strong>Partner links (only if you accept):</strong> Impact, an affiliate network, counts clicks on links to products we recommend.</li>
               <li><strong>Analytics (only if you accept):</strong> Google Tag Manager and Google Analytics, such as <code>_ga</code> cookies; Microsoft Clarity, such as <code>_clck</code> and <code>_clsk</code>, which records interactions like clicks, scrolling and pages visited; plus Vercel Analytics and Cloudflare Web Analytics, which measure site traffic.</li>
             </ul>
             <p className={styles.policyText}>You can change your mind at any time using <strong>Cookie Settings</strong> in the website footer. We do not currently use advertising cookies. If that changes, we will update this policy and ask for your consent first.</p>
@@ -162,7 +169,7 @@ export default function PoliciesPage() {
           {/* Contact */}
           <div className={styles.contactBox}>
             <h3>Questions About These Policies?</h3>
-            <p>Contact our team at <a href="mailto:info@elitechub.com">info{'@'}elitechub.com</a> or via WhatsApp at +234 708 196 8062.</p>
+            <p>Contact our team at <EmailLink>info{'@'}elitechub.com</EmailLink> or via WhatsApp at +234 708 196 8062.</p>
           </div>
 
         </div>

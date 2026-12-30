@@ -43,11 +43,16 @@ export async function generateMetadata(
       ? paper.authors.map((a: any) => a.name || a.full_name).join(', ')
       : paper.author || 'Elitech Research Labs';
 
-  const description =
+  const fullDescription =
     paper.seo_description ||
     (paper.abstract ? paper.abstract.substring(0, 150).trim() + '...' : `Read "${paper.title}" — a cybersecurity research paper published by Elitech Hub.`);
 
-  const title = paper.seo_title || paper.title;
+  // Google cuts descriptions at about 160 characters and titles at about 60, so
+  // end the description on a whole word and use the part of a long title before the colon.
+  const description =
+    fullDescription.length > 158 ? `${fullDescription.slice(0, 155).replace(/[\s,;:.]+\S*$/, '')}...` : fullDescription;
+  const longTitle: string = paper.seo_title || paper.title;
+  const title = longTitle.length > 60 && longTitle.indexOf(':') > 20 ? longTitle.slice(0, longTitle.indexOf(':')) : longTitle;
 
   const ogImage = paper.og_image || 'https://www.elitechub.com/images/og-default.jpg';
 

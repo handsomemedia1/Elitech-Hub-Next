@@ -56,7 +56,7 @@ export default function LoginPage() {
           <div className={styles.logoIcon}>
             <ShieldCheck size={24} />
           </div>
-          <h2>Welcome Back</h2>
+          <h1>Welcome Back</h1>
           <p>Sign in to Elitech Hub</p>
         </div>
 

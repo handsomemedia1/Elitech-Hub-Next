@@ -409,7 +409,7 @@ export default function Home({ cohort, reviews, popularPost }: { cohort: Cohort 
             <p className={styles.sectionLabel} style={{ color: 'var(--color-success)', fontFamily: 'var(--font-mono)' }}>[AUTH] VERIFIABLE CREDENTIALS</p>
             <h2 className={styles.sectionTitle}>Certificates employers can verify online</h2>
             <p className={styles.sectionBody}>
-              Upon completion of our professional programs, you earn a unique, cryptographically-verifiable certificate. Scan the QR code or use the unique ID to instantly prove your credentials to employers globally.
+              Finish your programme and project, and you get a certificate with its own ID and QR code. An employer can scan the code or type the ID on our website to confirm that it is yours.
             </p>
           </div>
         </AnimateOnScroll>
@@ -418,10 +418,12 @@ export default function Home({ cohort, reviews, popularPost }: { cohort: Cohort 
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4rem', padding: '0 1rem' }}>
             {/* Certificate Image Mockup */}
             <div className="glass-panel" style={{ padding: '10px', display: 'inline-block', maxWidth: '100%' }}>
-              <img 
-                src="/images/certificate-placeholder.png" 
-                alt="Elitech Hub Certificate of Learning" 
-                loading="lazy"
+              <Image
+                src="/images/certificate-placeholder.png"
+                alt="Sample Elitech Hub certificate with its ID and QR code"
+                width={841}
+                height={688}
+                sizes="(max-width: 680px) 90vw, 600px"
                 style={{ 
                   width: '100%', 
                   maxWidth: '600px', 

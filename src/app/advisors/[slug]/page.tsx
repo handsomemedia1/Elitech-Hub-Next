@@ -116,7 +116,7 @@ export default async function AdvisorProfilePage({ params }: { params: Promise<{
                   )}
                   {advisor.website && (
                     <a href={advisor.website} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                      <Globe size={18} aria-hidden="true" /> Website
+                      <Globe size={18} aria-hidden="true" /> {advisor.plainName.split(' ')[0]}&apos;s website
                     </a>
                   )}
                 </div>

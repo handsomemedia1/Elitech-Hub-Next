@@ -204,6 +204,8 @@ export default function PortfolioPage() {
                     <img
                       src={project.image}
                       alt={project.title}
+                      width={1024}
+                      height={576}
                       className={styles.portfolioImage}
                       loading="lazy"
                     />
