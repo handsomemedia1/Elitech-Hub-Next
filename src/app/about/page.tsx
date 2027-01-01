@@ -288,7 +288,7 @@ export default function AboutPage() {
               links: [
                 { icon: Mail, url: "mailto:ayoalonge@gmail.com", label: "Email" },
                 { icon: LinkedinLogo, url: "https://www.linkedin.com/in/ayodele-john-alonge", label: "LinkedIn" },
-                { icon: PhosphorGlobe, url: "https://optimisticscholar.com", label: "Website" }
+                { icon: PhosphorGlobe, url: "https://optimisticscholar.vercel.app", label: "Website" }
               ]
             },
             { 
@@ -370,7 +370,7 @@ export default function AboutPage() {
               <p style={{ color: 'var(--color-text-secondary)', lineHeight: 1.6, flexGrow: 1, marginBottom: '1.5rem' }}>
                 Works with us to support students and researchers.
               </p>
-              <Link href="https://optimisticscholar.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', minHeight: '32px', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
+              <Link href="https://optimisticscholar.vercel.app" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', minHeight: '32px', color: 'var(--color-accent-bright)', fontSize: '0.9rem', fontWeight: 600 }}>
                 Visit Optimistic Scholar <ArrowRight size={16} />
               </Link>
             </div>

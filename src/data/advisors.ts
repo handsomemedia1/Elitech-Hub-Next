@@ -64,7 +64,7 @@ export const ADVISORS: Advisor[] = [
     ],
     image: '/assets/images/ayodele-alonge.png',
     linkedin: 'https://www.linkedin.com/in/ayodele-john-alonge',
-    website: 'https://optimisticscholar.com',
+    website: 'https://optimisticscholar.vercel.app',
     alumniOf: ['University of Nairobi', 'University of Ibadan'],
     knowsAbout: ['Library and Information Science', 'Digital Libraries', 'Publishing', 'Health Communication', 'Digital Transformation'],
   },

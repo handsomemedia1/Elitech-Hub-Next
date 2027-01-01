@@ -96,7 +96,7 @@ Official Active Programmes:
 2. AI Security and Reverse Engineering (8 Weeks): Prompt injection, AI red teaming, securing AI agents, reverse engineering basics with Ghidra, and finding vulnerabilities. Two live classes and one guided lab each week (2 hours each), plus 2 optional live hours. One-to-one mentoring included. Needs basic Linux, networking and a little Python, so complete beginners should take the 6-week programme first. Full weekly plan: https://www.elitechub.com/programs/ai-security. 6 weeks of training, then 2 weeks of unpaid internship experience. Cost: ${aiSecurityPrice}. 100% virtual live.
 3. 16-Week Professional Cybersecurity Programme: Comprehensive career training, advanced hands-on labs, 1-on-1 mentorship. 12 weeks of training, then 4 weeks of unpaid internship experience. Cost: ${professionalPrice}. 100% virtual live. Split payments allowed (Maximum of exactly 2 installments).
 The internship weeks are included in the programme length, not added after it.
-Class days and times are not fixed: each class votes together on what suits everyone, often weekends. All classes are live and recorded for anyone who misses one.
+Class days and times are not fixed: each class votes together on what suits everyone, usually 3 to 4 days a week, and many classes include weekends. All classes are live and recorded for anyone who misses one.
 One-to-one mentoring is included in every programme, but only while it is running. Mentoring after the programme ends is paid for separately.
 ${cohortLine}
 Note: The traditional general bootcamp is retired and upgraded into the AI-Powered Cybersecurity Programme.

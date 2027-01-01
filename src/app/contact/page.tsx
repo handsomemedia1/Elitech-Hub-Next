@@ -173,7 +173,7 @@ export default function ContactPage() {
             <div className={styles.faqGrid}>
               <div className={styles.faqCard}>
                 <h4 aria-level={3}>Do you offer physical classes?</h4>
-                <p>No. All classes are live and online, and each one is recorded in case you miss it. Your class votes together on the days and times.</p>
+                <p>No. All classes are live and online, and each one is recorded in case you miss it. Your class votes together on the days and times, usually 3 to 4 days a week.</p>
               </div>
               <div className={styles.faqCard}>
                 <h4 aria-level={3}>What are the payment options?</h4>

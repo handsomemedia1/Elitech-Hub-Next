@@ -50,7 +50,7 @@ export default function FAQPage() {
         },
         {
           q: 'When are classes held?',
-          a: "Classes are live and online. Days and times aren't fixed: your class votes together on what suits everyone, often weekends, so you can keep your job or school. Classes are recorded in case you miss one."
+          a: "Classes are live and online. Days and times aren't fixed: your class votes together on what suits everyone, usually 3 to 4 days a week, so you can keep your job or school. Classes are recorded in case you miss one."
         },
         {
           q: 'Will I get a certificate?',

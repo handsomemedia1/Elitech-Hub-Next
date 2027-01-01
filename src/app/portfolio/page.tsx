@@ -157,7 +157,7 @@ const projects: Project[] = [
     id: 13,
     title: 'Rusty Threads Bot',
     tag: 'Agentic AI / Rust',
-    description: 'A high-performance autonomous agentic AI built in Rust. It manages complex content generation and publishing workflows across Threads and LinkedIn.',
+    description: 'A social media manager bot built in Rust. It writes and publishes posts for Threads, LinkedIn and Meta accounts.',
     image: '/assets/images/portfolio/rusty-threads-bot.webp',
     link: '/portfolio/rusty-threads-bot',
     external: false
