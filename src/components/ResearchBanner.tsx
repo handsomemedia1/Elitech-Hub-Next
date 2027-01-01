@@ -96,7 +96,7 @@ export default function ResearchBanner() {
     if (typeof window !== 'undefined' && (window as any).dataLayer) {
       (window as any).dataLayer.push({
         event: eventName,
-        source: 'research_banner'
+        click_source: 'research_banner'
       });
     }
   };

@@ -60,7 +60,11 @@ function firstTouch(): Partial<FirstTouch> {
   }
 }
 
-/** Pushes an event to the dataLayer. Never throws, never sends personal data. */
+/**
+ * Pushes an event to the dataLayer. Never throws, never sends personal data.
+ * Don't name a parameter source, medium or campaign: Google Analytics reads
+ * those as where the visitor came from. Use click_source for the button.
+ */
 export function track(event: string, params: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
   const w = window as unknown as { dataLayer?: unknown[] };

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { track } from '@/lib/analytics';
 import styles from './security-check.module.css';
 import { Shield, Mail, Globe, CheckCircle, AlertTriangle, Loader2 } from '@/components/icons';
 
@@ -19,12 +20,7 @@ export default function SecurityCheckPage() {
     setReport(null);
 
     try {
-      if (typeof window !== 'undefined' && (window as any).dataLayer) {
-        (window as any).dataLayer.push({
-          event: 'health_check_start',
-          domain: domain
-        });
-      }
+      track('health_check_start');
 
       const res = await fetch('/api/security-check', {
         method: 'POST',
@@ -39,16 +35,8 @@ export default function SecurityCheckPage() {
 
       setReport(data.report);
       
-      if (typeof window !== 'undefined' && (window as any).dataLayer) {
-        (window as any).dataLayer.push({
-          event: 'health_check_complete',
-          domain: data.report.domain
-        });
-        (window as any).dataLayer.push({
-          event: 'generate_lead',
-          source: 'security-check'
-        });
-      }
+      track('health_check_complete');
+      track('generate_lead', { form: 'security_check' });
     } catch (err: any) {
       setError(err.message);
     } finally {

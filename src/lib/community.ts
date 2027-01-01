@@ -31,5 +31,5 @@ export function activeChannels(): Channel[] {
 
 /** Records a channel-join click (dataLayer is only filled after analytics consent). */
 export function trackChannelClick(channel: ChannelKey, source: string) {
-  track('channel_join_click', { channel, source });
+  track('channel_join_click', { channel, click_source: source });
 }

@@ -26,7 +26,7 @@ export default function ConversionTracking() {
         });
       } else if (url.hostname === "wa.me" && url.pathname.length > 1) {
         // wa.me/ without a number is the "share this article" button.
-        track("whatsapp_click", { source: a.dataset.waSource || "link", link_text: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 80) });
+        track("whatsapp_click", { click_source: a.dataset.waSource || "link", link_text: (a.getAttribute("aria-label") || a.textContent || "").trim().slice(0, 80) });
       }
     };
     document.addEventListener("click", onClick, { capture: true });
